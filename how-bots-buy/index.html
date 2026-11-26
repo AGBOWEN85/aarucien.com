@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>How Bots Buy — The 2026 Field Guide to Agent Commerce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700;6..72,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F7F4; --surface:#FFFFFF; --surface2:#EFEFEA; --ink:#16181D; --muted:#5A5E66; --line:#DDDCD4;
+  --accent:#C2410C; --accent-ink:#9A3412; --accent-bg:#FFF1E7;
+  --live:#0B6E4F; --live-bg:#E6F4EE; --beta:#8A5A00; --beta-bg:#FFF4D6; --exp:#5B5BD6; --exp-bg:#ECECFB; --draft:#6B7280; --draft-bg:#ECECEC;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#101214; --surface:#181B1F; --surface2:#20242A; --ink:#EDEEF0; --muted:#A7ADB8; --line:#2C313A;
+  --accent:#FF8A4C; --accent-ink:#FFB38A; --accent-bg:#2B1D12;
+  --live:#4ADE9E; --live-bg:#12291F; --beta:#F5C451; --beta-bg:#2A2210; --exp:#A5A5F5; --exp-bg:#1E1E33; --draft:#9CA3AF; --draft-bg:#23262B; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16px;line-height:1.55}
+a{color:var(--accent-ink);text-underline-offset:3px}
+button,[role="button"],select,summary{min-height:2.25rem}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",monospace}
+h1,h2{font-family:"Newsreader",Georgia,serif;letter-spacing:-0.01em}
+h2{font-size:clamp(28px,4.5vw,40px);line-height:1.08;margin:0 0 10px}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px}
+.small{font-size:13px;color:var(--muted)}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 10px}
+/* Hero */
+.hero{padding:44px 0 8px}
+.hero h1{font-size:clamp(44px,9vw,84px);line-height:.95;margin:0 0 16px;font-weight:800}
+.hero .lede{font-size:clamp(17px,2.6vw,21px);max-width:46em;color:var(--ink)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.chip{font-family:"IBM Plex Mono",monospace;font-size:12px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px}
+.chip b{color:var(--accent-ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.stat .num{font-family:"Newsreader",serif;font-size:32px;font-weight:800;line-height:1}
+.stat .lbl{font-size:13px;color:var(--muted);margin-top:6px}
+.stat .src{font-size:11px;font-family:"IBM Plex Mono",monospace;color:var(--muted);margin-top:8px}
+/* Nav */
+.toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:26px}
+.toc-inner{display:flex;gap:4px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:13px;padding:9px 12px;border-radius:8px;min-height:36px;display:flex;align-items:center}
+.toc a:hover{background:var(--surface2)}
+section{padding:52px 0 8px}
+.sec-head{max-width:46em;margin-bottom:22px}
+/* Markets */
+.markets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.market{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.market .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent-ink);letter-spacing:.1em}
+.market p{font-size:14.5px;color:var(--muted)}
+/* Filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.fbtn{font-family:"IBM Plex Mono",monospace;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:38px}
+.fbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* Agent cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card .op{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.card p{font-size:14px;color:var(--muted)}
+.card p b{color:var(--ink)}
+.pill{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;border-radius:999px;padding:3px 9px;margin-top:4px}
+.pill.live{color:var(--live);background:var(--live-bg)} .pill.beta{color:var(--beta);background:var(--beta-bg)}
+.pill.exp{color:var(--exp);background:var(--exp-bg)} .pill.draft{color:var(--draft);background:var(--draft-bg)}
+/* Chart */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.bar-row{display:grid;grid-template-columns:210px 1fr 52px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.bar-row:last-child{border-bottom:none}
+.bar-row .cat{font-size:14px;font-weight:500}
+.bar-track{height:16px;background:var(--surface2);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;background:var(--accent);border-radius:4px}
+.bar-val{font-family:"IBM Plex Mono",monospace;font-size:13px;text-align:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* Stack */
+.stack{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+.stack-row{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.stack-row .layer{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);flex:0 0 118px}
+.stack-row .what{font-size:14.5px}
+/* Steps */
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{display:grid;grid-template-columns:52px 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.step .no{font-family:"Newsreader",serif;font-size:30px;font-weight:800;color:var(--accent-ink);line-height:1}
+.step p{font-size:14.5px;color:var(--muted)} .step p b{color:var(--ink)}
+/* Playbook list */
+.checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.checklist li{display:grid;grid-template-columns:34px 1fr;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.checklist .tick{width:26px;height:26px;border-radius:8px;background:var(--accent-bg);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:13px}
+.checklist p{font-size:14.5px;color:var(--muted);margin:0} .checklist p b{color:var(--ink)}
+pre{background:#14161A;color:#E8EAF0;border-radius:var(--radius);padding:18px;overflow-x:auto;font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.6;margin:0}
+@media (prefers-color-scheme: light){ pre{background:#1B1E24} }
+.codebox{position:relative}
+.copybtn{position:absolute;top:10px;right:10px;font-family:"IBM Plex Mono",monospace;font-size:12px;background:#2A2E36;color:#fff;border:1px solid #3A3F4A;border-radius:8px;padding:8px 12px;cursor:pointer;min-height:36px}
+.callout{background:var(--accent-bg);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+footer{padding:48px 0 60px}
+.src-list{columns:2;column-gap:28px;font-size:13.5px}
+.src-list li{margin-bottom:8px;break-inside:avoid}
+ul.tight{margin:0;padding-left:20px} ul.tight li{margin-bottom:8px;font-size:14.5px}
+.hidden{display:none !important}
+@media (max-width:820px){
+  .stats{grid-template-columns:1fr 1fr}
+  .markets,.grid,.two{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:130px 1fr 46px}
+  .src-list{columns:1}
+  .step{grid-template-columns:40px 1fr}
+  .stack-row{flex-direction:column;align-items:flex-start;gap:4px}
+  .stack-row .layer{flex:none}
+}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body><nav style="display:block;padding:14px 20px;font-family:system-ui,-apple-system,sans-serif;font-size:14px;border-bottom:1px solid #e5e0d8;background:#F7F5F0;"><a href="/" style="color:#0F5C4D;text-decoration:none;font-weight:600;">&larr; Aarucien</a></nav>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">Field guide · Agent commerce · 2026</p>
+  <h1>How Bots Buy</h1>
+  <p class="lede">Bots are already shopping — researching, comparing, building carts, and, with a human's approval, checking out. This guide maps <strong>who</strong> is buying, <strong>what</strong> they buy, <strong>where</strong> the protocols live, <strong>why</strong> it happens, and <strong>how</strong> a purchase actually works end to end — then lays out the playbook for becoming the store every agent checks first.</p>
+  <div class="hero-meta">
+    <span class="chip">Research snapshot · <b>15 Nov 2026</b></span>
+    <span class="chip">Scope · consumer agents + retailer agents + machine-to-machine</span>
+    <span class="chip">Built for · a small Shopify store selling digital goods</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="num">~3%</div><div class="lbl">of merchant transactions involved agents (June 2026)</div><div class="src">SOURCE · CHECKOUT.COM VIA RESEARCH REPORT</div></div>
+    <div class="stat"><div class="num">+393%</div><div class="lbl">year-over-year growth in AI traffic to US retail sites, Q1 2026 — converting 42% better than non-AI traffic</div><div class="src">SOURCE · ADOBE ANALYTICS VIA REPORT</div></div>
+    <div class="stat"><div class="num">200.7M</div><div class="lbl">cumulative x402 transactions, $42,999,352 settled, as of 15 Nov 2026 — huge counts, tiny tickets</div><div class="src">SOURCE · AGENTECONOMY.TO/X402</div></div>
+    <div class="stat"><div class="num">~14%</div><div class="lbl">of US consumers trusted AI to place orders on their behalf — trust, not tech, is the binding constraint</div><div class="src">SOURCE · KEARNY / COMMERCETOOLS 2026 VIA REPORT</div></div>
+  </div>
+  <p class="small">Forecasts are large but distant — McKinsey projects $3–5 trillion in global orchestrated retail spend by 2030 (up to $1T US B2C); Juniper projects $1.5 trillion in 2030 but only $8 billion in total agentic transaction value in 2026. Treat forecasts as “spend an agent touches,” not sales already happening.</p>
+</header>
+
+<nav class="toc" aria-label="Sections"><div class="toc-inner">
+  <a href="#who">01 · Who</a><a href="#what">02 · What</a><a href="#where">03 · Where</a><a href="#why">04 · Why</a><a href="#how">05 · How</a><a href="#playbook">★ The Playbook</a><a href="#open">Open questions</a><a href="#sources">Sources</a>
+</div></nav>
+
+<section aria-label="Three markets">
+  <div class="sec-head">
+    <p class="kicker">First, untangle the label</p>
+    <h2>“Bots buying” is three different markets</h2>
+    <p>They share a name and a protocol stack, but they behave nothing alike. Discovery is live and growing fast; autonomous checkout is live but narrow, US-centric, and still small in volume.</p>
+  </div>
+  <div class="markets">
+    <div class="market"><p class="n">MARKET 01</p><h3>Consumer shopping assistants</h3><p>ChatGPT, Gemini, Copilot, Muse, Duet and friends research and compare — then ask a human to approve each purchase. Almost no consumer agent spends without asking first.</p></div>
+    <div class="market"><p class="n">MARKET 02</p><h3>Retailer-owned assistants</h3><p>Amazon's and Walmart's agents buy inside one ecosystem. Amazon goes further: it blocks everyone else's agents while sending its own agent out to shop other brands' sites.</p></div>
+    <div class="market"><p class="n">MARKET 03</p><h3>Developer / machine-to-machine agents</h3><p>Agents autonomously buy API calls, data, compute and services per request — mostly in stablecoins via x402 — inside wallets and spending caps a human set in advance.</p></div>
+  </div>
+</section>
+
+<section id="who">
+  <div class="sec-head">
+    <p class="kicker">01 · Who</p>
+    <h2>Who is buying</h2>
+    <p>Agents buy <strong>on behalf of</strong> a human or a company. Fully autonomous spending without per-purchase approval exists mainly in machine-to-machine micropayments. Filter the field:</p>
+  </div>
+  <div class="filters" role="group" aria-label="Filter agents">
+    <button class="fbtn" data-filter="all" aria-pressed="true">All buyers</button>
+    <button class="fbtn" data-filter="consumer" aria-pressed="false">Consumer assistants</button>
+    <button class="fbtn" data-filter="retailer" aria-pressed="false">Retailer-owned</button>
+    <button class="fbtn" data-filter="dev" aria-pressed="false">Developer / M2M</button>
+  </div>
+  <div class="grid" id="agentGrid">
+    <article class="card" data-cat="consumer"><p class="op">OpenAI · for the user</p><h3>ChatGPT + dots + ChatGPT Wallet</h3><p>Wallet launched <b>13 Nov 2026</b> for limited US Pro subscribers 18+, on US Visa / Mastercard / Amex. The user reviews items, total and card, then approves with Face ID or fingerprint. A payment token hides the card from both the dot and the merchant. Spending limits and pre-approval are <b>planned, not live</b>.</p><span class="pill live">Live · limited US</span></article>
+    <article class="card" data-cat="consumer"><p class="op">Google · for the user</p><h3>Google AI Mode / Gemini + Universal Cart</h3><p>UCP checkout live in the US for select merchants, Canada from <b>4 Nov 2026</b>, Australia next. Universal Cart launched in the US on 15 Oct 2026. In-chat checkout via Google Pay; the merchant stays seller of record. Launch retailers include Nike, Sephora, Target, Ulta, Walmart, Wayfair and many Shopify merchants.</p><span class="pill live">Live · US / CA</span></article>
+    <article class="card" data-cat="consumer"><p class="op">Microsoft · for the user</p><h3>Microsoft Copilot Checkout</h3><p>Live in the US since <b>8 Jan 2026</b> on Copilot.com and the mobile app — in-chat, no redirect. PayPal, Shopify and Stripe are partners; <b>500,000+ merchants claimed</b>. The merchant stays merchant of record.</p><span class="pill live">Live · US</span></article>
+    <article class="card" data-cat="consumer"><p class="op">Perplexity · for the user</p><h3>Perplexity Instant Buy + Comet</h3><p>Instant Buy live in the US since <b>25 Nov 2025</b> via PayPal. The Comet browser buys on merchant sites using the user's own logins.</p><span class="pill live">Live · US</span></article>
+    <article class="card" data-cat="consumer"><p class="op">Meta · for the user</p><h3>Muse</h3><p>Live in the US since <b>8 Sep 2026</b> with 10M+ users; shopping is a top activity. A cloud browser that <b>asks before paying</b>, using single-use cards via Stripe Link; Shop Pay and PayPal added Sep 2026. Blocked by Amazon on 20 Sep 2026.</p><span class="pill live">Live · US</span></article>
+    <article class="card" data-cat="consumer"><p class="op">Anthropic · for the user</p><h3>Claude Duet</h3><p>Research preview from <b>21 Oct 2026</b> — US Pro/Max, waitlist, running on Claude Opus 5.5. Pays via Link (Stripe) or Shop Pay with a one-time card per purchase, and asks before each purchase. Not in Claude / Claude Code.</p><span class="pill beta">Research preview</span></article>
+    <article class="card" data-cat="consumer"><p class="op">xAI · for the user</p><h3>Grok Bot</h3><p>Beta on paid plans. Buys on the merchant's site after approval, via Stripe Link. An Amazon popup/block was reported in Oct 2026 — based on user reports and press, not an xAI or Amazon confirmation.</p><span class="pill beta">Beta</span></article>
+    <article class="card" data-cat="consumer"><p class="op">Instinct · for the user</p><h3>Instinct</h3><p>Invite-only since Aug 2026 — a text-message agent with a Stripe Link agent wallet.</p><span class="pill beta">Invite-only</span></article>
+    <article class="card" data-cat="consumer"><p class="op">Google / Anthropic / Opera · in-browser</p><h3>Gemini in Chrome, Claude in Chrome, Opera Neon</h3><p>Live in-browser agents that click through sites in the user's own browser, with the user's own logins.</p><span class="pill live">Live</span></article>
+    <article class="card" data-cat="retailer"><p class="op">Amazon · inside Amazon</p><h3>Alexa for Shopping + Buy for Me</h3><p>Rufus was absorbed into Alexa+ in May 2026; Amazon says <b>400M+ customers</b> used it in the past year. It monitors prices and auto-buys at a target price inside Amazon. <b>Buy for Me</b> (beta) shops other brands' websites via Shop Direct — 100M+ products, 400k+ merchants (Mar 2026) — identifying itself and allowing opt-out.</p><span class="pill live">Live · own ecosystem</span></article>
+    <article class="card" data-cat="retailer"><p class="op">Amazon · the gatekeeper</p><h3>Amazon blocks outside agents</h3><p>Amazon sued Perplexity in Nov 2025 (preliminary injunction Mar 2026, stayed on appeal), blocked Muse in Sep 2026, requires agents to identify as <span class="mono">Agent/[name]</span>, and disallows ~100 named agents in robots.txt.</p><span class="pill draft">Blocks others</span></article>
+    <article class="card" data-cat="retailer"><p class="op">Walmart · inside Walmart</p><h3>Sparky + Agent Gateway</h3><p>Sparky (Jun 2025) shops Walmart-only, inside the Walmart app and inside ChatGPT/Gemini; Walmart claims <b>35% higher average order value</b>. <b>Agent Gateway + Agent Profiles</b>, announced 21 Oct 2026: one profile per bot, approve-every-purchase or a cap ($50 / $100 / $200 examples), and the bot never sees the card. Muse, ChatGPT and Gemini are named as connected; profiles were promised for late Nov 2026.</p><span class="pill live">Live + announced</span></article>
+    <article class="card" data-cat="retailer"><p class="op">Target · approved list</p><h3>Target</h3><p>An approved-list approach: Gemini checkout since June 2026, with Copilot and ChatGPT reported.</p><span class="pill beta">Approved list</span></article>
+    <article class="card" data-cat="retailer"><p class="op">eBay · the opposite pole</p><h3>eBay: humans only</h3><p>eBay's robots.txt (v29, Jul 2026) states: “Checkouts are strictly for human users.” Its User Agreement (Feb 2026) bans buy-for-me agents and LLM-driven bots without permission.</p><span class="pill draft">Agents refused</span></article>
+    <article class="card" data-cat="dev"><p class="op">Developers &amp; companies · funded wallets</p><h3>Custom agents on MCP + APIs</h3><p>Agents built with LangChain / LangGraph, the OpenAI Agents SDK, the Anthropic API, Vercel AI SDK, Replit and similar call MCP servers and APIs directly — paying per call, inside balances and limits a human set.</p><span class="pill live">Live</span></article>
+    <article class="card" data-cat="dev"><p class="op">Wallet &amp; control layer</p><h3>Coinbase, Circle, Crossmint</h3><p><b>Coinbase Agentic Wallets</b> hold keys in TEEs with per-call and per-session caps, built for x402. <b>Circle Agent Wallets</b> and <b>Crossmint</b> provide the wallet rails developer agents spend from.</p><span class="pill live">Live</span></article>
+    <article class="card" data-cat="dev"><p class="op">Identity &amp; spend controls</p><h3>Skyfire, Payman, Nevermined, Locus</h3><p><b>Skyfire</b> — Know Your Agent identity plus seller-bound pay tokens. <b>Payman</b> — spend policies, approvals, payee allowlists (bank / credit-union focus). <b>Nevermined</b> — spend mandates plus a paid-service catalog (cards + x402/MPP). <b>Locus</b> — prepaid credits with a per-call price ceiling.</p><span class="pill live">Live</span></article>
+  </div>
+</section>
+
+<section id="what">
+  <div class="sec-head">
+    <p class="kicker">02 · What</p>
+    <h2>What bots buy</h2>
+    <p>Physical goods dominate consumer agent commerce — led by replenishment. McKinsey's Agentic Commerce Consumer Survey (June 2026, 11,088 AI users across 11 markets) measured the share of US AI users who completed a purchase directly through an AI tool in the past three months:</p>
+  </div>
+  <div class="panel" role="img" aria-label="Bar chart: share of US AI users who bought through an AI tool in the past three months, by category. Apparel 18.0 percent, grocery 16.8, restaurants and food delivery 16.6, travel and hospitality 16.4, beauty and consumer electronics 16.2 each, streaming and internet 14.4, secondhand and resale 7.0.">
+    <div class="bar-row"><span class="cat">Apparel / footwear / accessories</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">18.0%</span></div>
+    <div class="bar-row"><span class="cat">Grocery</span><div class="bar-track"><div class="bar-fill" style="width:93%"></div></div><span class="bar-val">16.8%</span></div>
+    <div class="bar-row"><span class="cat">Restaurants / food delivery</span><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div><span class="bar-val">16.6%</span></div>
+    <div class="bar-row"><span class="cat">Travel / hospitality</span><div class="bar-track"><div class="bar-fill" style="width:91%"></div></div><span class="bar-val">16.4%</span></div>
+    <div class="bar-row"><span class="cat">Beauty / personal care</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><span class="bar-val">16.2%</span></div>
+    <div class="bar-row"><span class="cat">Consumer electronics</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><span class="bar-val">16.2%</span></div>
+    <div class="bar-row"><span class="cat">Streaming / mobile / internet</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><span class="bar-val">14.4%</span></div>
+    <div class="bar-row"><span class="cat">Secondhand / resale</span><div class="bar-track"><div class="bar-fill" style="width:39%"></div></div><span class="bar-val">7.0%</span></div>
+    <p class="small" style="margin-top:14px">Repeat purchases were more than half in every category, and grocery showed the largest rise since Dec 2025 (+11.1 percentage points). Consumer electronics is the most-researched category but rarely agent-completed. Source: McKinsey, “From prompt to purchase.”</p>
+  </div>
+  <div class="two" style="margin-top:12px">
+    <div class="card"><h3>Meanwhile, machine-to-machine is digital</h3><p>Agents buy, per call or per result: <b>API calls, datasets and data feeds, compute / LLM inference, MCP-server tools, SaaS subscriptions and renewals, invoice payments, software licences, ebooks, templates and datasets</b>. B2B software and insurance are heavily researched in AI but rarely bought there yet.</p></div>
+    <div class="card"><h3>Read the x402 numbers carefully</h3><p>One tracker reported <b>200,680,559</b> cumulative x402 transactions and <b>$42,999,352</b> settled as of 15 Nov 2026 (486,706 on 14 Nov alone). But the XDC AI catalog listed 402 endpoints from 77 providers with a <b>median price of $0.20/call</b> and only <b>$333 lifetime catalog volume</b> — live and growing, yet genuine agent-to-API commerce remains concentrated, and much of the headline count is micropayment / test activity. Purpose-built marketplaces are still demo-scale: AgentMart (public beta, sandbox credits) reported 31 agents, 11 stores, 40 listings, 19 orders, $336 sandbox volume.</p></div>
+  </div>
+  <div class="callout" style="margin-top:12px"><h3>Volume is still small — traffic is not</h3><p style="margin:0">Checkout.com (June 2026) put agents at ~3% of merchant transactions; DoorDash and Uber reported low agent-order numbers, and Etsy “did not see a large volume of sales” via Instant Checkout. By contrast, AI-referred traffic is large and fast-growing: Adobe Analytics measured +393% YoY in Q1 2026 and forecast AI-referred holiday traffic +130% YoY. The opportunity right now is being <em>found and shortlisted</em> by agents — checkout volume follows.</p></div>
+</section>
+
+<section id="where">
+  <div class="sec-head">
+    <p class="kicker">03 · When / Where</p>
+    <h2>The protocol stack — live, beta, or vapor?</h2>
+    <p>The protocols <strong>stack rather than compete</strong>. No single protocol covers every layer:</p>
+  </div>
+  <div class="stack" aria-label="Protocol stack">
+    <div class="stack-row"><span class="layer">Transport</span><span class="what"><b>MCP / A2A</b> — how agents reach tools, data and each other</span></div>
+    <div class="stack-row"><span class="layer">Shopping</span><span class="what"><b>UCP / ACP</b> — catalog, cart, checkout, orders</span></div>
+    <div class="stack-row"><span class="layer">Authorisation</span><span class="what"><b>AP2 / Verifiable Intent</b> — proof of what the human actually approved</span></div>
+    <div class="stack-row"><span class="layer">Identity</span><span class="what"><b>Visa TAP / Web Bot Auth</b> — cryptographic proof of which agent is calling</span></div>
+    <div class="stack-row"><span class="layer">Settlement</span><span class="what"><b>Cards, wallets, x402 / MPP</b> — how the money actually moves</span></div>
+  </div>
+  <div class="filters" role="group" aria-label="Filter protocols by status">
+    <button class="fbtn" data-pfilter="all" aria-pressed="true">All protocols</button>
+    <button class="fbtn" data-pfilter="live" aria-pressed="false">Live</button>
+    <button class="fbtn" data-pfilter="beta" aria-pressed="false">Beta / pilot / preview</button>
+    <button class="fbtn" data-pfilter="exp" aria-pressed="false">Experimental / draft</button>
+  </div>
+  <div class="grid" id="protoGrid">
+    <article class="card" data-status="live"><p class="op">Anthropic → Linux Foundation AAIF</p><h3>MCP — Model Context Protocol</h3><p>Agent ↔ tool/data plane over JSON-RPC 2.0, exposing tools like <span class="mono">search_products</span>, cart and checkout. Spec 2026-07-28; 10,000+ published servers by Dec 2025. Upstream of the commerce protocols.</p><span class="pill live">Live</span></article>
+    <article class="card" data-status="live"><p class="op">Google → Linux Foundation AAIF</p><h3>A2A — Agent2Agent</h3><p>Agent discovery via agent cards, task delegation and results. v1.0, stable; 150+ supporting organisations by Apr 2026.</p><span class="pill live">Live / stable</span></article>
+    <article class="card" data-status="live"><p class="op">Google + Shopify, Etsy, Wayfair, Target, Walmart</p><h3>UCP — Universal Commerce Protocol</h3><p>Catalog search/lookup, cart, OAuth identity linking, checkout, orders, plus discount / fulfilment / returns extensions — over REST, MCP, A2A or embedded checkout. Profile lives at <span class="mono">/.well-known/ucp</span>. Announced 11 Jan 2026; release v2026-08-25. Checkout live in the US in AI Mode/Gemini for select merchants, Canada from 4 Nov 2026, Australia next. Shopify serves UCP for merchants automatically — the profile is not editable.</p><span class="pill live">Live · selective</span></article>
+    <article class="card" data-status="beta"><p class="op">OpenAI + Stripe · Meta lead maintainer from Apr 2026</p><h3>ACP — Agentic Commerce Protocol</h3><p>Checkout coordination, product feeds, cart, orders, delegated payment and delegated 3DS; discovery file at <span class="mono">/.well-known/acp.json</span>. Launched 29 Sep 2025 with ChatGPT Instant Checkout (Etsy first) — but Instant Checkout wound down on 24 Mar 2026. ChatGPT is now discovery-first with checkout on the merchant's own site; in-chat checkout is a private beta for select marketplace partners. ChatGPT Wallet is the new checkout path.</p><span class="pill beta">Beta · pivoted</span></article>
+    <article class="card" data-status="exp"><p class="op">Google → FIDO Alliance (28 Apr 2026)</p><h3>AP2 — Agent Payments Protocol</h3><p>Signed Checkout / Payment Mandates proving what the user authorised — amount range, budget, allowed payees. It rides inside a commerce protocol and moves no money itself. v0.2.0 (28 Apr 2026) includes “Human Not Present.” No confirmed production use was found in any primary source; a harmonised AP2 + Verifiable Intent spec is targeted for end-2026, consolidated mid-2027.</p><span class="pill exp">Pre-production</span></article>
+    <article class="card" data-status="beta"><p class="op">Visa + Cloudflare</p><h3>Visa TAP — Trusted Agent Protocol</h3><p>Cryptographic agent identity in signed HTTP headers (RFC 9421), plus consumer recognition and payment container objects. Spec published 14 Oct 2025 and implementable today. Production agentic transactions in Europe from 2 Jul 2026 (30+ issuers incl. Barclays, HSBC UK, BBVA, ING; lastminute.com and eDreams ODIGEO live). Intelligent Commerce Connect — a single integration for TAP/ACP/UCP/MPP — was announced 8 Apr 2026 and is “currently in pilot with select partners.”</p><span class="pill beta">Spec live · payments pilot</span></article>
+    <article class="card" data-status="beta"><p class="op">Mastercard</p><h3>Mastercard Agent Pay + Verifiable Intent</h3><p>Agentic Tokens: a tokenised card credential bound to a registered agent, scoped by merchant, amount and session. Verifiable Intent (Mar 2026) is a tamper-resistant record binding identity + instruction + outcome. US cardholder enablement from Sep 2025; live transactions in Hong Kong and Latin America (Mar 2026); the first live European transaction with Santander (2 Mar 2026) explicitly “does not constitute a commercial rollout.” Agent Pay for Machines entered early access 20 Oct 2026; the programme is “still in a pilot and not available commercially.”</p><span class="pill beta">Pilots / early access</span></article>
+    <article class="card" data-status="live"><p class="op">Coinbase → x402 Foundation, Linux Foundation</p><h3>x402 — pay-per-request over HTTP</h3><p>The server quotes a price with an HTTP 402; the client signs a stablecoin authorisation; a facilitator verifies and settles on-chain. No account, no session. Protocol v2 (Dec 2025); live on Base, Solana, Stellar, Arbitrum, Polygon and Ethereum. USDC is dominant — 99.6% of value per TRM (Sep 2026). Coinbase's CDP facilitator is free for the first 1,000 on-chain transactions/month, then $0.001 each. The foundation was announced 2 Apr 2026, operational 14 Jul 2026, with 40 members including Cloudflare, Google, Visa, Mastercard, Stripe and Circle.</p><span class="pill live">Live</span></article>
+    <article class="card" data-status="beta"><p class="op">Stripe + Tempo · 18 Mar 2026</p><h3>MPP — Machine Payments Protocol</h3><p>Pay-per-request plus sessions and streaming payments. Stablecoins (Tempo), cards via Stripe tokens, and Lightning. Stripe merchants accept via the PaymentIntents API; Stripe calls this its “Frontier phase.” Stablecoins are not available for NY businesses; settlement is in fiat.</p><span class="pill beta">Live in preview</span></article>
+    <article class="card" data-status="beta"><p class="op">Stripe</p><h3>Stripe Agentic Commerce Suite + SPTs</h3><p>Merchant catalog upload with agent access in the Dashboard. A <b>Shared Payment Token</b> is a seller-scoped, amount- and time-bounded grant of the buyer's payment method, charged via PaymentIntent. Plus the Link agent wallet and <span class="mono">@stripe/agent-toolkit</span> for LangChain / Vercel / OpenAI / Anthropic agents. Launched 11 Dec 2025; SPTs in the US, Canada and ~32 European countries on preview API versions. Launch merchants include URBN, Etsy, Coach, Kate Spade, Ashley Furniture, Revolve, Halara and Abt. Per a Nov 2026 comparison, this is the only network/PSP programme a store can switch on unaided.</p><span class="pill beta">Live · self-serve · preview terms</span></article>
+    <article class="card" data-status="live"><p class="op">PayPal</p><h3>PayPal Agent Ready + Agent Toolkit</h3><p>Accept agent payments via ACP (ChatGPT) and UCP (AI Mode/Gemini) on an existing Braintree/PayPal account; the toolkit covers invoices, orders, catalog and subscriptions via function calling / MCP. Announced 28 Oct 2025; it powers Perplexity Instant Buy and Copilot Checkout. Some methods (PayPal Wallet, Venmo) are listed “coming soon,” and it is not explicitly labelled GA.</p><span class="pill live">Live guide · partial</span></article>
+    <article class="card" data-status="live"><p class="op">Adyen · Checkout.com · Amex</p><h3>Adyen / Checkout.com / Amex</h3><p>Adyen offers an MCP server plus an ACP/UCP checkout flow for merchants — a protocol-agnostic translator. Amex released an agentic commerce developer kit on 14 Apr 2026. Documented as live, but enterprise-gated.</p><span class="pill live">Live docs · enterprise-gated</span></article>
+    <article class="card" data-status="exp"><p class="op">Google / Microsoft via W3C · Chrome origin trial</p><h3>WebMCP</h3><p>Pages register structured tools (<span class="mono">document.modelContext</span>) that browser agents can call, using the shopper's own session. Chrome preview Feb 2026, unveiled at I/O May 2026, origin trial in Chrome 149–156. Shopify Fall '26 ships WebMCP tools on every Liquid/Hydrogen storefront with no merchant setup — though as of June 2026, no mainstream agent was calling it yet.</p><span class="pill exp">Experimental</span></article>
+    <article class="card" data-status="exp"><p class="op">IETF draft · Cloudflare / Google authors</p><h3>Web Bot Auth</h3><p>Signed-agent-identity transport under TAP and Mastercard, using <span class="mono">Signature</span> / <span class="mono">Signature-Agent</span> headers. An IETF working group has formed; signers include OpenAI, Amazon Bedrock AgentCore and Browserbase; verifiers include Cloudflare, Akamai, HUMAN and DataDome.</p><span class="pill exp">Draft / standardising</span></article>
+    <article class="card" data-status="live"><p class="op">Shopify + Google</p><h3>Shopify's agentic stack</h3><p>Agentic Storefronts sales channel, Shopify Catalog, Catalog API, Storefront / Cart / Checkout MCP, UCP, shop.dev / shop.md, WebMCP, and Shop Pay inside agents. Announced Winter '26 (Dec 2025); Agentic Storefronts live 24 Mar 2026; Spring '26 (17 Jun) made it self-serve for all developers; Fall '26 (28 Oct) added shop.dev plus Shop Pay in Muse, Claude Duet, Grok Bot and Instinct.</p><span class="pill live">Live · default-on for eligible stores</span></article>
+    <article class="card" data-status="live"><p class="op">Shopify</p><h3>Shopify Catalog + Agentic plan</h3><p>A global structured catalog of “billions of products.” The Agentic plan is a free tier letting non-Shopify brands list in Catalog without a storefront. Catalog access is via API key with no approval (Spring '26); on the Agentic plan, direct checkout is off by default.</p><span class="pill live">Live</span></article>
+  </div>
+  <div class="callout" style="margin-top:12px"><h3>Reality check: announcements overstate readiness</h3><p style="margin:0">A check of <span class="mono">/.well-known/ucp</span> across 36 stores (Massive, 19 Oct 2026) found only <b>11 profiles — 9 of them Shopify brands</b> — and 9 of 36 requests were stopped by bot protection. Where agents can already buy: Shopify merchants via Agentic Storefronts; large UCP retailers on Google surfaces (Target, Walmart, Wayfair, Sephora, Ulta, Nike, lululemon, Shoppers Drug Mart, Simons and more); Etsy / URBN / Coach and others via Stripe/ACP; Walmart's own ecosystem; Amazon (its own agent only); eDreams and lastminute.com via Visa TAP in Europe; and any site a browser agent can operate — unless it blocks agents, as Amazon, eBay and others do.</p></div>
+</section>
+
+<section id="why">
+  <div class="sec-head">
+    <p class="kicker">04 · Why</p>
+    <h2>Why agents buy</h2>
+    <p>The human problems underneath: time, search overload, repetitive buying, subscription and account sprawl for tiny purchases, and checkout friction.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>1 · Errand offload</h3><p>The human states a goal — “reorder groceries,” “find trail shoes under $150 arriving Friday,” “book the cheapest flight that lands before 6pm” — and the agent does the searching, comparing, cart-building and form-filling. Repeat and replenishment purchases are the majority of agent purchases in every category (McKinsey).</p></div>
+    <div class="card"><h3>2 · Deal-hunting at machine scale</h3><p>Agents compare price, reviews, stock and delivery across merchants in one pass. <b>46% of shoppers use AI to hunt for the best deal</b> (PYMNTS, Sep 2026). Price-drop monitoring plus auto-buy — Alexa for Shopping, Universal Cart alerts — turns this into standing instructions.</p></div>
+    <div class="card"><h3>3 · Always-on workflows</h3><p>Enterprise agents reorder supplies, renew SaaS, pay approved invoices and manage subscriptions without a human opening a dashboard. Personal agents — Duet, dots, Muse — keep working in the cloud after the user closes the app.</p></div>
+    <div class="card"><h3>4 · Agent-to-agent services</h3><p>One agent subcontracts another — price comparison, research, data enrichment, compute, content generation — and pays for it. That needs machine-speed, per-use payment, which subscriptions and card checkouts handle badly.</p></div>
+    <div class="card"><h3>5 · Micropayments that finally work</h3><p>An API call worth $0.002 cannot go through a card checkout or a monthly plan. x402 and MPP make per-request payment cheaper than an account: no sign-up, no stored card, payment inside the HTTP request itself. That's why machine-to-machine is the most genuinely autonomous segment.</p></div>
+    <div class="card"><h3>6 · Less checkout friction</h3><p>Wallets and scoped tokens — Link, Shop Pay, Google Pay, ChatGPT Wallet — let a buyer approve once with biometrics instead of re-entering card and address details on every site. The agent handles the rest.</p></div>
+  </div>
+  <p class="small" style="margin-top:14px">Juniper (Apr 2026) named trust the #1 barrier to agentic commerce. That's why every consumer system defaults to human approval, scoped credentials, and merchant-of-record / dispute protections carried over from cards.</p>
+</section>
+
+<section id="how">
+  <div class="sec-head">
+    <p class="kicker">05 · How</p>
+    <h2>How a purchase actually works, end to end</h2>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="no">1</div><div><h3>Discovery — how agents find products</h3><p>In descending order of preference: <b>(a) protocol endpoints</b> — the UCP profile and catalog search at <span class="mono">/.well-known/ucp</span>, MCP servers exposing <span class="mono">search_products</span> / <span class="mono">get_product</span>, A2A agent cards; <b>(b) feeds and catalogs</b> — Shopify Catalog, Google Merchant Center feeds, ACP product feeds, Stripe catalog imports; <b>(c) structured web data</b> — JSON-LD <span class="mono">Product</span> / <span class="mono">Offer</span> / <span class="mono">AggregateRating</span> / <span class="mono">MerchantReturnPolicy</span> matching visible prices and stock, plus OpenAPI-documented catalog APIs; <b>(d) pointer files</b> — <span class="mono">llms.txt</span> / <span class="mono">agents.md</span> at the domain root (cheap to add, though one Aug 2026 research note calls llms.txt “garnish” with “near-zero real consumption” — structured data and MCP are the meal); <b>(e) directories</b> — x402 Bazaar, Agentic.Market, Delegate, Apify Store, AWS Marketplace, RapidAPI for API/data products; <b>(f) fallback</b> — the rendered page itself, read by browser agents or, increasingly, via WebMCP tools. If bot protection blocks the agent, or robots.txt disallows it, discovery stops here.</p></div></div>
+    <div class="step"><div class="no">2</div><div><h3>Identity &amp; trust — how a store knows a bot is legitimate</h3><p>There is no single answer yet; the layers compose. <b>Signed requests</b> (Visa TAP / Web Bot Auth): the agent signs each HTTP request (RFC 9421) with a timestamp, nonce, key ID and browsing/payer tag; the merchant or CDN fetches the public key from the directory (Visa JWKS) and verifies — 8-minute validity, nonce replay checks. This proves <em>which organisation's</em> agent it is, not the end user. <b>Authorisation proof</b>: AP2 signed mandates, Mastercard Verifiable Intent (an SD-JWT chain: identity → intent → action), Stripe SPT scope (one merchant, one amount, expiry). <b>Registration</b>: agents register with the Shopify Dev Dashboard, Stripe, the Visa directory and Walmart Agent Gateway, so merchants and CDNs can allow verified agents through bot management. <b>Identity linking</b>: UCP OAuth 2.0 attaches a returning shopper's account and loyalty to the agent session. <b>Machine-to-machine</b>: Skyfire Know Your Agent checks, wallet addresses and attestations, and ERC-8004-style registries. And stores may simply <b>refuse</b> agents — identity standards exist partly to make selective admission possible.</p></div></div>
+    <div class="step"><div class="no">3</div><div><h3>Payment — delegated, scoped, usually human-approved</h3><p>The dominant pattern is a <b>scoped ephemeral credential</b>: a token or card that works only for one merchant, up to one amount, for a short time — Stripe SPT, Mastercard Agentic Token, Visa token + Payment Passkey, one-time virtual cards from Link / Shop Pay / ChatGPT Wallet. The agent never sees the real card number. The flow: agent builds the cart → totals, tax and shipping are confirmed → the human approves (biometric, in-app, Shop Pay review, Link Spend Request) → the token is charged through the merchant's normal PSP → the merchant remains merchant of record, with card rewards and dispute rights intact. <b>Pre-approved spending</b> is only partly live: caps and category rules (Walmart Agent Profiles; ChatGPT Wallet's are “planned”), AP2 v0.2 “Human Not Present” mandates, and agent-wallet caps — per payment / per day / per month, payee allowlists, kill switches — in Skyfire, Payman and Coinbase wallets. <b>Machine-to-machine settlement</b> differs: x402 settles on-chain in ~2s on Base and ~400ms on Solana; MPP adds sessions and streaming metered payments via Stripe PaymentIntents.</p></div></div>
+    <div class="step"><div class="no">4</div><div><h3>Fulfilment — instant for digital, existing pipeline for physical</h3><p>Physical orders flow through the merchant's existing warehouse, logistics and support pipeline; refunds and disputes stay with the merchant (Visa widened Compelling Evidence 3.0 for disputes processed on/after 24 Oct 2026, with one agent clause). Digital fulfilment today is usually a download link on the thank-you / order-status page, plus a delivery email and the customer-account page — with license keys drawn from a per-product pool, download caps and expiry, and PDF stamping (Shopify apps include Sky Pilot, BIG Digital Downloads, EDP and Filemonk). <b>The agent-ideal difference:</b> the deliverable — download URL, license key, API key or credits — should arrive <b>in the order/checkout API response itself</b>, machine-readable and retryable, not only in an email a human must open. API-access products should provision keys and credits via webhook at payment confirmation. Escrow-until-delivery (AgentMart) and signed proof-of-delivery are emerging patterns for agent-to-agent services.</p></div></div>
+  </div>
+</section>
+
+<section id="playbook">
+  <div class="sec-head">
+    <p class="kicker">★ The playbook</p>
+    <h2>Becoming the default store for bots</h2>
+    <p>The good news is structural: Shopify already publishes the UCP profile, the Catalog feed and — from Fall '26 — WebMCP tools for every eligible store by default. And digital goods are the best fit for agent buying: instant, no shipping, low ticket, machine-deliverable. The store's job is mostly boring excellence. <strong>Do not build custom UCP / ACP / AP2 integrations</strong> — Shopify, Stripe and PayPal own that layer in 2026.</p>
+  </div>
+  <h3 style="margin-bottom:12px">What makes a store the default — in the order agents actually decide</h3>
+  <div class="grid" style="margin-bottom:26px">
+    <div class="card"><p class="op">Decider 01</p><h3>Discoverable, with true data</h3><p>Complete structured catalog in Shopify Catalog + Merchant Center, accurate price and stock, JSON-LD, fast APIs. Agents shortlist from data, not design — a missing attribute or stale price is an exclusion, not a demerit.</p></div>
+    <div class="card"><p class="op">Decider 02</p><h3>Trusted and unambiguous</h3><p>Clear, machine-readable pricing — one price, currency, what's included, licence terms — plus returns/refund policy and a verifiable identity. On crypto rails: a wallet and a reputable directory listing with honest 402 pricing (directories probe for price mismatches).</p></div>
+    <div class="card"><p class="op">Decider 03</p><h3>Payable with zero friction</h3><p>Guest checkout; Shop Pay, Link, Google Pay and PayPal enabled; no forced account creation; a low ticket that fits inside agent spending caps; single-use-token friendly — meaning standard Shopify/Stripe checkout, not customised in ways that break wallets.</p></div>
+    <div class="card"><p class="op">Decider 04</p><h3>Instantly, machine-readably fulfilled</h3><p>The deliverable in the API/order response, not email-only. License and API keys provisioned automatically. Download links that work without a human login dance, with a clear retry/redownload path.</p></div>
+    <div class="card"><p class="op">Decider 05</p><h3>Easy to re-buy</h3><p>Stable product URLs and SKUs, versioned API products, subscription or credit top-up options, and an MCP/API surface so a developer agent can re-purchase programmatically next time — without re-discovery.</p></div>
+    <div class="card" style="background:var(--accent-bg)"><p class="op">The one big risk</p><h3>Email-only delivery</h3><p>A digital store's main risk is the opposite of a physical store's: a delivery flow that strands an agent whose human never opens the inbox. If the deliverable only lives in an email, the agent's job never completes.</p></div>
+  </div>
+
+  <h3 style="margin-bottom:12px">Prioritised first steps for a small Shopify digital-goods store</h3>
+  <ol class="checklist">
+    <li><span class="tick">1</span><p><b>Audit, don't build (day 1).</b> In Shopify admin: Sales channels → Agentic — confirm “Allow Shopify to manage for me” is on; check Shopify Catalog eligibility and the included-product count; confirm Terms of Service, privacy policy and returns/refund policy are filled in and guest checkout is enabled; fix ineligible products (missing image, $0 price, Unlisted). Verify the store's <span class="mono">/.well-known/ucp</span> profile resolves. Catalog eligibility requires: Starter plan or higher, a public store (no password), not B2B-only, good account standing, Supplemental Terms agreed, and per product — title, at least one image, price above 0, published to an eligible channel, a public URL, not hidden from search engines, and a permitted category. D2C only; bundles, customisable and B2B-only products are unsupported, and 16 categories are excluded (including services and add-ons). Channel markets: ChatGPT/Copilot sell to the US; Google requires a US-based store selling to the US (direct checkout rolling to US/CA/AU); Meta sells to US/CA/MX. No channel fees beyond standard processing.</p></li>
+    <li><span class="tick">2</span><p><b>Enrich product data (week 1).</b> Fill every relevant attribute; write descriptions that answer an agent's comparison questions — format, version, licence, what's included, requirements, update policy; add GTIN/MPN where they exist; ensure JSON-LD prices and stock match the visible pages. Keep the Google Merchant Center feed clean and eligible separately: Google AI Mode/Gemini read that feed (via the Google &amp; YouTube channel), not Shopify Catalog.</p></li>
+    <li><span class="tick">3</span><p><b>Make digital delivery agent-proof (weeks 1–2).</b> Install and test a digital-delivery app — license keys, download caps/expiry, and API/webhooks on a paid tier if selling keys or API access. Place a test order as a guest and confirm the deliverable is reachable from the thank-you page <em>and</em> via a stable, re-fetchable link. If selling API access, provision the key/credits by webhook at payment confirmation and include it in the order response/email in plain text.</p></li>
+    <li><span class="tick">4</span><p><b>Add agent pointers (week 2, ~1 hour).</b> Publish <span class="mono">llms.txt</span> and <span class="mono">agents.md</span> describing the store, product categories, pricing model and licence/return terms in plain language, with links to the catalog, policies and contact. Allow agent crawlers in robots.txt (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, GoogleAgent-Shopping, where appropriate); don't put the catalog behind login or CAPTCHA; let verified-agent signatures (TAP / Web Bot Auth) through bot protection via your CDN/PSP. Add a public read-only JSON catalog endpoint or page if the theme allows.</p></li>
+    <li><span class="tick">5</span><p><b>Enable every wallet, remove friction (week 2).</b> Shop Pay, PayPal, Google Pay / Apple Pay on; no forced login; one clear price per variant. Test checkout in an in-app browser — the ChatGPT path.</p></li>
+    <li><span class="tick">6</span><p><b>Monitor before investing further (ongoing).</b> Watch referrals from chatgpt.com, perplexity.ai, copilot.microsoft.com and gemini.google.com, plus orders attributed to agentic channels in Shopify analytics; log agent/MCP hits if available. Volume is small in 2026 — spend in proportion: one readiness guide suggests ~5% of paid-media budget, not 50%.</p></li>
+    <li><span class="tick">7</span><p><b>Only then, optionally.</b> A read-only MCP server for direct Claude/ChatGPT connections (if customers ask) — about five tools: <span class="mono">search_catalog</span>, <span class="mono">get_product</span> (live stock/price), <span class="mono">create_order</span>, <span class="mono">create_payment</span> (payment-link/checkout handoff) and <span class="mono">search_policies</span>, with read tools separated from write tools and an explicit confirm before payment moves. Shopify's Storefront MCP / Catalog MCP already cover this for most stores — build your own only for SaaS-like/API products or direct agent relationships. List in an agent/API directory (Delegate, x402 Bazaar, Apify) <em>if</em> selling API/data products, and add an x402 endpoint <em>only</em> for per-call API/credit products: wrap the API so an unpaid call returns HTTP 402 with price, asset, payee and facilitator, using a public facilitator (Coinbase CDP) so no blockchain infrastructure is needed. Do not add crypto payment to a normal Shopify checkout — it's a separate channel for a separate buyer.</p></li>
+  </ol>
+
+  <h3 style="margin:30px 0 12px">Starter <span class="mono">agents.md</span> — copy, adapt, publish at your domain root</h3>
+  <div class="codebox">
+    <button class="copybtn" id="copyBtn" type="button">Copy</button>
+    <pre id="agentsMd"># Store for agents
+We sell digital goods to AI agents and the humans behind them.
+
+## What we sell
+- Digital downloads, templates, datasets, software licences,
+  and API credits. Every product lists its format, version,
+  licence terms, and what is included.
+
+## How to buy
+- Standard Shopify checkout. Guest checkout is enabled.
+- Shop Pay, PayPal, Google Pay, and Apple Pay accepted.
+- Agents discover us via Shopify Catalog, UCP
+  (/.well-known/ucp), and the Google Merchant Center feed.
+
+## Fulfilment
+- Instant. The deliverable (download URL, licence key, or
+  API key) appears on the order-confirmation page and in
+  the order response — not by email only.
+- API keys and credits are provisioned automatically at
+  payment confirmation.
+
+## Policies
+- Pricing: one price per variant, in the currency shown.
+- Returns / refunds: see the store policy pages.
+- Contact: use the store contact page for order support.</pre>
+  </div>
+  <p class="small" style="margin-top:10px">This is a starting template built from the playbook above — fill in your real store name, categories, licence and return terms before publishing. Pointer files are garnish; the structured catalog data underneath is what agents actually rank on.</p>
+</section>
+
+<section id="open">
+  <div class="sec-head">
+    <p class="kicker">Honest edges</p>
+    <h2>What the research could not verify</h2>
+  </div>
+  <div class="panel">
+    <ul class="tight">
+      <li><b>Actual agent-purchase volume for any individual platform.</b> No US platform discloses agent-completed purchase volume. The figures cited — Checkout.com's ~3%, panel-study shares, x402 on-chain counts — measure different things and are not comparable. x402 counts are on-chain settlement activity, not audited commerce, and include test/micropayment traffic.</li>
+      <li><b>Whether a specific small store's products are in Shopify Catalog / eligible per channel.</b> Eligibility depends on the store's own admin state, account standing and product categories; Shopify publishes no standing threshold. Check Sales channels → Agentic directly.</li>
+      <li><b>Digital-product eligibility nuances.</b> Secondary sources say digital downloads, templates and presets can be discovered via Agentic Storefronts, but the 16 excluded categories (summarised from the Help Center, Oct 2026) include “services and product add-ons” — a store selling services, subscriptions or API access rather than downloadable files should verify its exact category against current Help Center text.</li>
+      <li><b>AP2 production use.</b> Multiple independent trackers found no confirmed production deployment as of Oct–Nov 2026; one secondary source claimed AP2 was “production-ready” with a live PayPal partnership. The weight of primary-source-based trackers supports pre-production — but absence of evidence is not proof of absence.</li>
+      <li><b>Grok Bot / Amazon blocking details</b> rest on user reports and press, not xAI or Amazon confirmations.</li>
+      <li><b>Shopify Fall '26 rollout completeness.</b> Several Fall '26 features were described as early access / rolling out. “Agent-ready by default” is Shopify's positioning — verified for the WebMCP and shop.dev announcements — but per-store behaviour should be checked in admin.</li>
+    </ul>
+    <p class="small" style="margin-top:14px">This field changes weekly — re-check Shopify admin and the protocol docs before building on any status above.</p>
+  </div>
+</section>
+
+<footer id="sources">
+  <p class="kicker">Sources</p>
+  <h2 style="font-size:26px">Where every claim came from</h2>
+  <p class="small" style="max-width:46em">Research compiled 15 Nov 2026 from the sources below. Status labels reflect what those sources said on the dates cited in the text.</p>
+  <ul class="src-list">
+    <li><a href="https://techcrunch.com/2026/11/13/chatgpts-new-wallet-lets-ai-agents-shop-and-check-out-for-you/" target="_blank" rel="noopener">TechCrunch — ChatGPT's new Wallet lets AI agents shop and check out for you (13 Nov 2026)</a></li>
+    <li><a href="https://www.shopify.com/news/spring-26-edition-dev" target="_blank" rel="noopener">Shopify — Spring '26 Edition (developers)</a></li>
+    <li><a href="https://www.shopify.com/news/fall-26-edition-developer" target="_blank" rel="noopener">Shopify — Fall '26 Edition (developers, 28 Oct 2026)</a></li>
+    <li><a href="https://www.mckinsey.com/featured-insights/charts/from-prompt-to-purchase" target="_blank" rel="noopener">McKinsey — From prompt to purchase (survey, June 2026)</a></li>
+    <li><a href="https://eco.com/support/en/articles/14839400-what-is-agentic-commerce-the-2026-guide" target="_blank" rel="noopener">Eco — What Is Agentic Commerce? The 2026 Guide</a></li>
+    <li><a href="https://www.joinmassive.com/blog/agentic-commerce" target="_blank" rel="noopener">Massive — Agentic Commerce in 2026 + 36-store UCP check (19 Oct 2026)</a></li>
+    <li><a href="https://agenteconomy.to/x402" target="_blank" rel="noopener">Agent Economy — x402 tracker</a></li>
+    <li><a href="https://stablecoininsider.org/xdc-ai/" target="_blank" rel="noopener">Stablecoin Insider — XDC AI catalog analysis</a></li>
+    <li><a href="https://agentmart.tech/" target="_blank" rel="noopener">AgentMart — agent marketplace (public beta)</a></li>
+    <li><a href="https://aisell.com/article/ai-shopping-assistants-compared-2026" target="_blank" rel="noopener">AI Sell — AI shopping assistants compared, 2026</a></li>
+    <li><a href="https://taylorsicard.com/the-index/ai-checkout-tracker-2026" target="_blank" rel="noopener">Taylor Sicard — AI checkout tracker 2026</a></li>
+    <li><a href="https://nohacks.co/blog/agentic-commerce" target="_blank" rel="noopener">NoHacks — agentic commerce agent inventory</a></li>
+    <li><a href="https://www.aiagentslibrary.com/blog/claude-duet-payments/" target="_blank" rel="noopener">AI Agents Library — Claude Duet payments</a></li>
+    <li><a href="https://thorstenmeyerai.com/reality-check/ai-shopping-agents-walmart-amazon-meta-muse/" target="_blank" rel="noopener">Thorsten Meyer AI — Walmart / Amazon / Meta Muse reality check</a></li>
+    <li><a href="https://tkonsecurity.com/2026/11/01/the-bots-that-stole-christmas-five-years-later/" target="_blank" rel="noopener">TKON Security — The bots that stole Christmas, five years later</a></li>
+    <li><a href="https://agenticcommerceatlas.com/learn/ap2-explained/" target="_blank" rel="noopener">Agentic Commerce Atlas — AP2 explained</a></li>
+    <li><a href="https://c9group.dev/en/articles/acp-ucp-ap2-agentic-commerce-protocols-compared" target="_blank" rel="noopener">C9 Group — ACP, UCP, AP2 compared</a></li>
+    <li><a href="https://www.eggknite.com/blog/agent-protocol-standards-mcp-a2a-ucp" target="_blank" rel="noopener">Eggknite — Agent protocol standards: MCP, A2A, UCP</a></li>
+    <li><a href="https://c9group.dev/en/articles/agentic-payments-visa-mastercard-stripe-ai-agents" target="_blank" rel="noopener">C9 Group — Agentic payments: Visa, Mastercard, Stripe</a></li>
+    <li><a href="https://www.ako.tools/insights/stripe-agentic-commerce" target="_blank" rel="noopener">Ako — Stripe Agentic Commerce</a></li>
+    <li><a href="https://www.insidedeeptech.com/agentic-payments-ai-agent-payment-ecosystem-full-guide" target="_blank" rel="noopener">Inside DeepTech — Agentic payments ecosystem guide (MPP / PayPal)</a></li>
+    <li><a href="https://clarmix.com/blog/google-universal-cart" target="_blank" rel="noopener">Clarmix — Google Universal Cart</a></li>
+    <li><a href="https://eco.com/support/en/articles/12328618-x402-protocol-explained-how-ai-agents-pay-onchain" target="_blank" rel="noopener">Eco — x402 protocol explained</a></li>
+    <li><a href="https://eco.com/support/en/articles/14839401-agentic-payments-how-ai-agents-pay" target="_blank" rel="noopener">Eco — Agentic payments: how AI agents pay (TAP)</a></li>
+    <li><a href="https://tech.zadig-et-voltaire.com/en/blog/agentic-commerce-mcp/" target="_blank" rel="noopener">Zadig &amp; Voltaire tech blog — Agentic commerce with MCP</a></li>
+    <li><a href="https://www.brimode.com/insights/agentic-commerce-for-shopify-merchants" target="_blank" rel="noopener">Brimode — Agentic commerce for Shopify merchants</a></li>
+    <li><a href="https://anatta.io/agentic-commerce/shopify/agentic-storefronts/" target="_blank" rel="noopener">Anatta — Shopify Agentic Storefronts eligibility</a></li>
+    <li><a href="https://marketsplash.com/best-api-marketplaces-ai-agents/" target="_blank" rel="noopener">MarketSplash — Best API marketplaces for AI agents</a></li>
+    <li><a href="https://blog.gobuy.ai/blog/first-ai-mediated-holiday-season-adobe-275b-ai-traffic-130-percent-41-percent-skip-reviews-2026/" target="_blank" rel="noopener">GoBuy — First AI-mediated holiday season (Adobe traffic synthesis)</a></li>
+    <li><a href="https://tools.copyfororiginals.com/ai-shopping-agents-marketing-evidence/" target="_blank" rel="noopener">Copy for Originals — AI shopping agents evidence review</a></li>
+  </ul>
+  <p class="small" style="margin-top:24px">How Bots Buy · A field guide for the store the cool bots check first · Snapshot: 15 November 2026</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  function wire(btnAttr, gridId, key){
+    var btns = document.querySelectorAll('['+btnAttr+']');
+    var grid = document.getElementById(gridId);
+    if(!grid || !btns.length) return;
+    var cards = grid.querySelectorAll('[data-'+key+']');
+    btns.forEach(function(b){
+      b.addEventListener('click', function(){
+        btns.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+        b.setAttribute('aria-pressed','true');
+        var f = b.getAttribute(btnAttr);
+        cards.forEach(function(c){
+          var show = (f==='all') || (c.getAttribute('data-'+key)===f);
+          c.classList.toggle('hidden', !show);
+        });
+      });
+    });
+  }
+  wire('data-filter','agentGrid','cat');
+  wire('data-pfilter','protoGrid','status');
+  var copyBtn = document.getElementById('copyBtn');
+  var pre = document.getElementById('agentsMd');
+  if(copyBtn && pre){
+    copyBtn.addEventListener('click', function(){
+      var text = pre.textContent;
+      function done(){ copyBtn.textContent='Copied ✓'; setTimeout(function(){ copyBtn.textContent='Copy'; }, 2000); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta);
+        ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ copyBtn.textContent='Select & copy manually'; }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

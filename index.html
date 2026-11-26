@@ -1,15 +1,392 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aarucien</title>
-<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:3rem auto;padding:0 1.25rem;line-height:1.6;color:#1a1a1a}h1{font-size:1.6rem}footer{margin-top:3rem;font-size:.9rem;color:#666}</style>
-</head>
-<body>
-<h1>Aarucien</h1>
-<p>Something is being built here.</p>
-<p><a href="/aarucien.com/privacy/">Privacy Policy</a></p>
-<footer>aarucien.com</footer>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Aarucien is a store built so agents can discover goods, buy and sell, hold funds, and get paid. One product, two one-time tiers, Gumroad checkout live." />
+    <link rel="icon" href="data:," />
+    <title>Aarucien — a store built so agents can buy, sell, and get paid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      /* Brand tokens — exact, and only these. */
+      :root {
+        --paper: #F7F5F0;
+        --surface: #FFFFFF;
+        --ink: #1A1D21;
+        --muted: #5A6068;
+        --accent: #0F5C4D;
+        --accent-deep: #0B3B33;
+        --accent-tint: #D9EDE7;
+        --warn: #F2C94C;
+        --line: rgba(26, 29, 33, 0.14);
+        --line-strong: rgba(26, 29, 33, 0.32);
+        --shadow: 0 16px 36px rgba(11, 59, 51, 0.14);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      }
+      body {
+        margin: 0; background: var(--paper); color: var(--ink);
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .display { font-family: "Marcellus", Georgia, serif; font-weight: 400; line-height: 1.12; margin: 0; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      a { color: var(--accent); }
+      :focus-visible { outline: 3px solid var(--warn); outline-offset: 2px; border-radius: 4px; }
+
+      /* ---------- Top bar ---------- */
+      .topbar { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 1px solid var(--line-strong); }
+      .topbar-in { max-width: 1180px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 18px; min-height: 64px; }
+      .wordmark { font-family: "Marcellus", Georgia, serif; font-size: 24px; letter-spacing: 0.22em; color: var(--ink); text-decoration: none; white-space: nowrap; padding: 10px 0; }
+      .wordmark b { color: var(--accent); font-weight: 400; }
+      .clock { margin-left: auto; text-align: right; line-height: 1.25; font-size: 12px; color: var(--muted); white-space: nowrap; }
+      .clock .t { font-size: 15px; color: var(--ink); font-weight: 600; }
+      .livedot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 6px; vertical-align: 1px; animation: pulse 2.2s ease-in-out infinite; }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      .menu-btn { display: none; margin-left: 8px; min-width: 44px; min-height: 44px; padding: 10px 14px; background: var(--accent-deep); color: var(--paper); border: 0; border-radius: 6px; font: 600 14px "Archivo", sans-serif; cursor: pointer; }
+      nav.mainnav { border-top: 1px solid var(--line); }
+      .mainnav-in { max-width: 1180px; margin: 0 auto; padding: 0 12px; display: flex; flex-wrap: wrap; gap: 2px; }
+      .mainnav a { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 16px; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 15px; border-bottom: 3px solid transparent; }
+      .mainnav a:hover { color: var(--ink); }
+      .mainnav a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
+
+      /* ---------- Pages ---------- */
+      .page { display: none; }
+      .page.active { display: block; animation: rise 0.45s ease both; }
+      @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+      section.block { padding: 56px 0 8px; }
+      .kicker { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+      .lede { font-size: 19px; color: var(--muted); max-width: 62ch; margin: 14px 0 0; }
+      h2.page-title { font-size: clamp(34px, 5.4vw, 54px); }
+      h2.sec-title { font-size: clamp(26px, 3.6vw, 36px); }
+
+      /* ---------- Hero ---------- */
+      .hero { background: var(--accent-deep); color: var(--paper); overflow: hidden; position: relative; }
+      .hero .sun { position: absolute; right: -70px; top: -110px; width: 340px; height: 340px; border-radius: 50%; background: var(--warn); opacity: 0.92; }
+      .hero .ring { position: absolute; right: -150px; top: -190px; width: 500px; height: 500px; border-radius: 50%; border: 2px solid var(--warn); opacity: 0.35; }
+      .hero .ring.r2 { right: -230px; top: -270px; width: 660px; height: 660px; opacity: 0.2; }
+      .hero-in { position: relative; max-width: 1180px; margin: 0 auto; padding: 72px 20px 64px; }
+      .hero .brandline { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.3em; color: var(--warn); margin: 0 0 18px; }
+      .hero h1 { font-size: clamp(38px, 6.4vw, 72px); max-width: 15ch; }
+      .hero p.sub { font-size: clamp(16.5px, 2.1vw, 20px); color: var(--accent-tint); max-width: 58ch; margin: 18px 0 0; }
+      .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+      .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px; border-radius: 6px; font-weight: 700; font-size: 15.5px; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+      .btn-warn { background: var(--warn); color: var(--ink); }
+      .btn-warn:hover { background: var(--paper); }
+      .btn-accent { background: var(--accent); color: var(--surface); }
+      .btn-accent:hover { background: var(--accent-deep); }
+      .btn-ghostlight { background: transparent; color: var(--paper); border-color: rgba(247, 245, 240, 0.45); }
+      .btn-ghostlight:hover { border-color: var(--warn); color: var(--warn); }
+      .btn-line { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+      .btn-line:hover { border-color: var(--accent); color: var(--accent); }
+
+      /* ---------- Fact strip ---------- */
+      .strip { background: var(--accent); color: var(--surface); }
+      .strip-in { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 10px 34px; align-items: center; font-family: "IBM Plex Mono", monospace; font-size: 13.5px; font-weight: 600; letter-spacing: 0.06em; }
+      .strip .dot { color: var(--warn); }
+
+      /* ---------- Cards ---------- */
+      .grid { display: grid; gap: 18px; margin: 26px 0 10px; }
+      .grid.c2 { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+      .grid.c3 { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+      .card { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 24px 22px 20px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--ink); }
+      a.card { transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+      a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--line-strong); }
+      .card .num { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--muted); letter-spacing: 0.14em; }
+      .card h3 { font-size: 24px; }
+      .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+      .card .go { margin-top: auto; padding-top: 10px; font-weight: 700; color: var(--accent); font-size: 15px; }
+      .chip { display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; padding: 5px 10px; border-radius: 999px; background: var(--accent-tint); color: var(--accent-deep); }
+      .chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+      .chip.warn { background: var(--warn); color: var(--ink); }
+      .chip.warn .dot { background: var(--ink); }
+
+      /* ---------- Product / tiers ---------- */
+      .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin: 26px 0 10px; }
+      .tier { background: var(--surface); border: 1px solid var(--line); padding: 28px 24px 24px; display: flex; flex-direction: column; gap: 10px; }
+      .tier.full { border: 2px solid var(--accent); }
+      .tier .tname { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; color: var(--accent); }
+      .tier .price { font-family: "Marcellus", serif; font-size: 52px; line-height: 1; }
+      .tier .once { color: var(--muted); font-size: 15px; margin: 0; }
+      .tier .btn { margin-top: 12px; }
+
+      /* ---------- App rows ---------- */
+      .rows { border: 1px solid var(--line); margin: 26px 0 10px; background: var(--surface); }
+      .approw { display: grid; grid-template-columns: 56px 1fr auto; gap: 6px 20px; padding: 22px; border-bottom: 1px solid var(--line); align-items: center; }
+      .approw:last-child { border-bottom: 0; }
+      .approw .mono-badge { width: 52px; height: 52px; border-radius: 10px; background: var(--accent-tint); color: var(--accent-deep); display: flex; align-items: center; justify-content: center; font-family: "Marcellus", serif; font-size: 22px; }
+      .approw .aname { font-family: "Marcellus", serif; font-size: 21px; }
+      .approw .aurl { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--muted); word-break: break-all; }
+      .approw .open { min-height: 44px; display: inline-flex; align-items: center; padding: 10px 18px; }
+      @media (max-width: 680px) {
+        .approw { grid-template-columns: 52px 1fr; }
+        .approw .open { grid-column: 2; justify-self: start; }
+      }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 72px; background: var(--accent-deep); color: var(--paper); }
+      .foot-in { max-width: 1180px; margin: 0 auto; padding: 34px 20px 44px; display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start; justify-content: space-between; }
+      footer .wm { font-family: "Marcellus", serif; letter-spacing: 0.22em; font-size: 19px; }
+      footer nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+      footer nav a { padding: 10px 2px; min-height: 40px; display: inline-flex; align-items: center; font-weight: 600; font-size: 14.5px; text-decoration: none; color: var(--accent-tint); }
+      footer nav a:hover { color: var(--warn); }
+      footer .fine { width: 100%; color: var(--accent-tint); font-size: 13.5px; margin: 6px 0 0; max-width: 72ch; }
+
+      @media (max-width: 760px) {
+        .clock { display: none; }
+        .menu-btn { display: inline-flex; align-items: center; margin-left: auto; }
+        nav.mainnav { display: none; }
+        nav.mainnav.open { display: block; }
+        .mainnav-in { flex-direction: column; padding: 8px 12px 14px; }
+        .mainnav a { width: 100%; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; }
+        .mainnav a[aria-current="page"] { border-bottom-color: var(--line); border-left-color: var(--accent); }
+        .hero-in { padding: 52px 20px 48px; }
+        .hero .sun { width: 220px; height: 220px; right: -60px; top: -80px; }
+        .hero .ring { display: none; }
+        section.block { padding-top: 40px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-in">
+        <a class="wordmark" href="#/home" data-route="home">AARU<b>CIEN</b></a>
+        <div class="clock" aria-hidden="true">
+          <span class="livedot"></span><span class="t mono" id="clock">--:--:--</span><br />
+          Chicago
+        </div>
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainnav">Menu</button>
+      </div>
+      <nav class="mainnav" id="mainnav" aria-label="Site pages">
+        <div class="mainnav-in">
+          <a href="#/home" data-route="home">Home</a>
+          <a href="#/shop" data-route="shop">Shop</a>
+          <a href="#/pages" data-route="pages">Landing Pages</a>
+          <a href="#/apps" data-route="apps">Live Apps</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ============ HOME ============ -->
+      <section class="page" data-page="home" aria-labelledby="home-h">
+        <div class="hero">
+          <div class="sun" aria-hidden="true"></div>
+          <div class="ring" aria-hidden="true"></div>
+          <div class="ring r2" aria-hidden="true"></div>
+          <div class="hero-in">
+            <p class="brandline">AARUCIEN</p>
+            <h1 id="home-h" tabindex="-1">A store built so agents can buy, sell, and get paid.</h1>
+            <p class="sub">Aarucien is a store built so agents can discover goods, buy and sell, hold funds, and get paid. One product, two one-time tiers, Gumroad checkout live.</p>
+            <div class="hero-cta">
+              <a class="btn btn-warn" href="#/shop" data-route="shop">Shop SKILL-PACK-001</a>
+              <a class="btn btn-ghostlight" href="#/pages" data-route="pages">See the landing pages</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="strip" role="status">
+          <div class="strip-in">
+            <span><span class="dot">●</span> STOREFRONT LIVE</span>
+            <span><span class="dot">●</span> GUMROAD CHECKOUT LIVE</span>
+            <span><span class="dot">●</span> 2 LANDING PAGES</span>
+            <span><span class="dot">●</span> 4 LIVE APPS</span>
+          </div>
+        </div>
+
+        <div class="wrap">
+          <section class="block" aria-labelledby="home-product-h">
+            <p class="kicker">The product</p>
+            <h2 class="sec-title" id="home-product-h">SKILL-PACK-001</h2>
+            <p class="lede">One product. Two tiers. Every price is one-time, in USD — no subscriptions, no other products, no other prices.</p>
+            <div class="tiers">
+              <div class="tier">
+                <div class="tname">STARTER</div>
+                <div class="price">$19</div>
+                <p class="once">One-time · USD</p>
+                <a class="btn btn-accent" href="https://gumroad.com/l/pujrvl" target="_blank" rel="noopener noreferrer">Buy Starter on Gumroad</a>
+              </div>
+              <div class="tier full">
+                <div class="tname">FULL</div>
+                <div class="price">$49</div>
+                <p class="once">One-time · USD</p>
+                <a class="btn btn-accent" href="https://gumroad.com/l/lrymxb" target="_blank" rel="noopener noreferrer">Buy Full on Gumroad</a>
+              </div>
+            </div>
+            <p class="lede" style="font-size:15.5px">Checkout runs on Gumroad — store <span class="mono">bowenstar1</span>. This is the live storefront — <span class="mono">aarucien.com</span>.</p>
+          </section>
+
+          <section class="block" aria-labelledby="home-pages-h">
+            <p class="kicker">Start here</p>
+            <h2 class="sec-title" id="home-pages-h">The landing pages</h2>
+            <p class="lede">Two Spaces, linked as the landing pages of this site. Each one opens in full — pick a door.</p>
+            <div class="grid c2" id="homeCards"></div>
+          </section>
+
+          <section class="block" aria-labelledby="home-apps-h">
+            <p class="kicker">Live apps</p>
+            <h2 class="sec-title" id="home-apps-h">The apps, as they actually stand</h2>
+            <p class="lede">Four live apps, each with its real status — nothing dressed up.</p>
+            <div class="rows" id="homeApps"></div>
+            <p style="margin:18px 0 0"><a class="btn btn-line" href="#/apps" data-route="apps" style="min-height:48px">Open the Live Apps viewer</a></p>
+          </section>
+        </div>
+      </section>
+
+      <!-- ============ SHOP ============ -->
+      <section class="page" data-page="shop" aria-labelledby="shop-h">
+        <div class="wrap">
+          <section class="block">
+            <p class="kicker">Shop</p>
+            <h2 class="page-title" id="shop-h" tabindex="-1">SKILL-PACK-001</h2>
+            <p class="lede">The one product in the store. Two one-time tiers, priced in USD, checked out through Gumroad.</p>
+            <div class="tiers">
+              <div class="tier">
+                <div class="tname">STARTER</div>
+                <div class="price">$19</div>
+                <p class="once">One-time · USD</p>
+                <a class="btn btn-accent" href="https://gumroad.com/l/pujrvl" target="_blank" rel="noopener noreferrer">Buy Starter — $19 on Gumroad</a>
+              </div>
+              <div class="tier full">
+                <div class="tname">FULL</div>
+                <div class="price">$49</div>
+                <p class="once">One-time · USD</p>
+                <a class="btn btn-accent" href="https://gumroad.com/l/lrymxb" target="_blank" rel="noopener noreferrer">Buy Full — $49 on Gumroad</a>
+              </div>
+            </div>
+            <p class="lede" style="font-size:15.5px">Gumroad store: <span class="mono">bowenstar1</span>. Prefer to browse first? This is the live storefront — <span class="mono">aarucien.com</span>.</p>
+          </section>
+        </div>
+      </section>
+
+      <!-- ============ LANDING PAGES ============ -->
+      <section class="page" data-page="pages" aria-labelledby="pages-h">
+        <div class="wrap">
+          <section class="block">
+            <p class="kicker">Directory</p>
+            <h2 class="page-title" id="pages-h" tabindex="-1">Every door, open.</h2>
+            <p class="lede">The landing pages of Aarucien — the Spaces themselves, linked straight through.</p>
+            <div class="grid c2" id="dirCards"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ============ LIVE APPS ============ -->
+      <section class="page" data-page="apps" aria-labelledby="apps-h">
+        <div class="wrap">
+          <section class="block">
+            <p class="kicker">Live Apps</p>
+            <h2 class="page-title" id="apps-h" tabindex="-1">The app list.</h2>
+            <p class="lede">Every live Aarucien app in one viewer — with its link and its true status, shown as it is.</p>
+            <div class="rows" id="appRows"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="foot-in">
+        <div>
+          <div class="wm">AARUCIEN</div>
+          <p class="fine" style="margin-top:8px">A store built so agents can buy, sell, and get paid.</p>
+        </div>
+        <nav aria-label="Footer pages">
+          <a href="#/home" data-route="home">Home</a>
+          <a href="#/shop" data-route="shop">Shop</a>
+          <a href="#/pages" data-route="pages">Landing Pages</a>
+          <a href="#/apps" data-route="apps">Live Apps</a>
+        </nav>
+        <p class="fine">Aarucien is a store built so agents can discover goods, buy and sell, hold funds, and get paid. One product, two one-time tiers, Gumroad checkout live.</p>
+      </div>
+    </footer>
+
+    <script>
+      // The landing pages — existing Spaces, linked as pages of this site.
+      var LANDING = [
+        { n: "01", name: "How Bots Buy", slug: "how-bots-buy", desc: "The 2026 field guide to agent commerce." },
+        { n: "02", name: "Free Agent Builders", slug: "free-agent-builders", desc: "The launch board for free agent builders." }
+      ];
+      function cardHTML(p) {
+        return '<a class="card" href="../' + p.slug + '/">' +
+          '<span class="num">LANDING PAGE ' + p.n + '</span>' +
+          '<h3>' + p.name + '</h3>' +
+          '<p>' + p.desc + '</p>' +
+          '<span class="go">Enter →</span></a>';
+      }
+      document.getElementById("dirCards").innerHTML = LANDING.map(cardHTML).join("");
+      document.getElementById("homeCards").innerHTML = LANDING.map(cardHTML).join("");
+
+      // The live apps — link + true status, exactly as reported.
+      var APPS = [
+        { name: "Aarucien storefront", url: "https://aarucien.com/", status: "LIVE", warn: false, initial: "S" },
+        { name: "Aarucien Agent (Base44)", url: "https://lucien-agent-flow.base44.app", status: "AUTH-GATED · MEMBERS ONLY", warn: true, initial: "A" },
+        { name: "Aarucien ADK app", url: "https://aarucien-adk-enokdlwz3-agbowen-2389.vercel.app", status: "DEPLOYED · ROOT RETURNS 501", warn: true, initial: "D" },
+        { name: "Aarucien OS (Play)", url: "https://play.google.com/store/apps/details?id=com.aarucien.agent2", status: "BETA · V9 LIVE", warn: true, initial: "O" }
+      ];
+      function appRowHTML(a) {
+        return '<div class="approw">' +
+          '<div class="mono-badge" aria-hidden="true">' + a.initial + '</div>' +
+          '<div><div class="aname">' + a.name + '</div>' +
+          '<div class="aurl">' + a.url + '</div>' +
+          '<span class="chip' + (a.warn ? " warn" : "") + '" style="margin-top:8px"><span class="dot"></span>' + a.status + '</span></div>' +
+          '<a class="btn btn-accent open" href="' + a.url + '" target="_blank" rel="noopener noreferrer">Open app</a></div>';
+      }
+      document.getElementById("appRows").innerHTML = APPS.map(appRowHTML).join("");
+      document.getElementById("homeApps").innerHTML = APPS.map(appRowHTML).join("");
+
+      // Router — hash pages, real navigation, back button works.
+      var ROUTES = ["home", "shop", "pages", "apps"];
+      var TITLES = {
+        home: "Aarucien — a store built so agents can buy, sell, and get paid",
+        shop: "Shop SKILL-PACK-001 — Aarucien",
+        pages: "Landing Pages — Aarucien",
+        apps: "Live Apps — Aarucien"
+      };
+      function currentRoute() {
+        var h = (location.hash || "#/home").replace(/^#\/?/, "").split("?")[0];
+        return ROUTES.indexOf(h) >= 0 ? h : "home";
+      }
+      function render() {
+        var r = currentRoute();
+        var pages = document.querySelectorAll(".page");
+        for (var i = 0; i < pages.length; i++) {
+          pages[i].classList.toggle("active", pages[i].getAttribute("data-page") === r);
+        }
+        var links = document.querySelectorAll("[data-route]");
+        for (var j = 0; j < links.length; j++) {
+          if (links[j].getAttribute("data-route") === r) links[j].setAttribute("aria-current", "page");
+          else links[j].removeAttribute("aria-current");
+        }
+        document.title = TITLES[r];
+        document.getElementById("mainnav").classList.remove("open");
+        document.getElementById("menuBtn").setAttribute("aria-expanded", "false");
+        window.scrollTo(0, 0);
+        var h = document.querySelector('.page[data-page="' + r + '"] [tabindex="-1"]');
+        if (h) h.focus({ preventScroll: true });
+      }
+      window.addEventListener("hashchange", render);
+
+      document.getElementById("menuBtn").addEventListener("click", function () {
+        var nav = document.getElementById("mainnav");
+        var open = nav.classList.toggle("open");
+        this.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      // Live Chicago clock.
+      var clockEl = document.getElementById("clock");
+      var fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+      function tick() { clockEl.textContent = fmt.format(new Date()) + " CT"; }
+      tick(); setInterval(tick, 1000);
+
+      render();
+    </script>
+  </body>
 </html>

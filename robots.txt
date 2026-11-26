@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /d/
+Allow: /
+
+Sitemap: https://aarucien.com/sitemap.xml
