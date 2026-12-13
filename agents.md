@@ -1,10 +1,9 @@
 # agents.md — LIVE (Phase 0, live at the GitHub Pages URL)
 
-> Status: LIVE, 2026-11-17. LIVE at
+> Status: LIVE. LIVE at
 > https://aarucien.com/agents.md
-> (GitHub Pages, $0 project site). The custom domain is not live:
-> aarucien.com currently shows a certificate error and nothing is
-> hosted behind it yet.
+> (GitHub Pages custom domain, live over HTTPS, verified
+> 2026-12-13). Earned $0 to date.
 >
 > Standing traps (do not smooth over):
 > - Vercel Hobby is NON-COMMERCIAL only. Selling needs Vercel Pro
