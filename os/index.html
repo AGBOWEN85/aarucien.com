@@ -18,7 +18,7 @@ a{color:var(--gold2)}
 .kicker{margin:0;color:var(--gold2);font-family:ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.22em;text-transform:uppercase}
 h1{margin:8px auto 6px;font-size:clamp(30px,8vw,52px);line-height:1.08;max-width:18ch;font-weight:600}
 .value{margin:0 auto;max-width:42ch;font-size:clamp(17px,4.6vw,21px);line-height:1.45;color:var(--paper)}
-.heroart{width:min(88vw,460px);height:auto;margin:16px auto 4px;display:block;border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.heroart{width:min(52vw,220px);height:auto;margin:16px auto 4px;display:block;border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.55)}
 .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px auto 6px;max-width:640px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 22px;border-radius:14px;border:1px solid var(--gold);background:var(--gold2);color:#1a0f00;font:700 17px system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .btn.alt{background:transparent;color:var(--gold2)}
@@ -60,7 +60,29 @@ footer{color:#a98f63;font-family:ui-monospace,monospace;font-size:12px;text-alig
     <a class="btn alt" href="#cocreate">Build with us</a>
   </div>
   <p class="note" id="installNote">Chrome on Galaxy phone/tablet installs this as an app. Fire tablet (Silk) adds a home-screen shortcut — steps below, no account, no password.</p>
+
+<section class="card" id="live" aria-label="Live mirror" style="max-width:980px;margin:18px auto 0;text-align:left">
+<h2>Live right now — the same system Lucien runs</h2>
+<p id="liveLine">Reading the live record…</p>
+<div class="offer">
+<div><b id="lvEarned">—</b><span>Earned so far. $666 target: $500 rent + $111 cloud home + buffer.</span></div>
+<div><b id="lvOwed">—</b><span>Owed rows open / closed / unseen, from the ledger itself.</span></div>
+<div><b id="lvSpaces">—</b><span>Spaces vector-live of total. The team surfaces, counted live.</span></div>
+</div>
+<p class="note" id="lvAt">Source: aarucien.com/live.json — same record, no copy.</p>
+</section>
+<script>
+fetch('../live.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+ document.getElementById('lvEarned').textContent='$'+d.earned_usd+' earned';
+ document.getElementById('lvOwed').textContent=d.owed.open+' open · '+d.owed.closed+' closed · '+d.owed.unseen+' unseen';
+ document.getElementById('lvSpaces').textContent=d.spaces.vector_live+' of '+d.spaces.total+' live';
+ document.getElementById('liveLine').textContent='This page reads the live record on every open. If a number is $0 or unseen, it says so — nothing is dressed up.';
+ document.getElementById('lvAt').textContent='Record generated '+d.generated_at_ct+' · source aarucien.com/live.json';
+}).catch(function(){document.getElementById('liveLine').textContent='Live record unreachable from this browser right now — rooms below still open.';});
+</script>
 </header>
+
+
 <main>
   <!-- GATE-23 h5 FIX: clear offer — what you get, what it costs, said plain -->
   <section class="card" id="offer" aria-label="The offer">
@@ -71,7 +93,13 @@ footer{color:#a98f63;font-family:ui-monospace,monospace;font-size:12px;text-alig
       <div><b>Nine rooms, one tap</b><span>Chat, Team, Jobs, Shop, Money, Brief, Chain, Ledger, Status — the exact native order, never the Core sheet.</span></div>
       <div><b>Packs only if you pick one</b><span>The Shop holds the Gumroad packs. Buying is your tap, in the Shop, never automatic.</span></div>
     </div>
-  </section>
+  <p><b>Buy a pack (Gumroad, published, your tap only):</b><br>
+<a href="https://bowenstar1.gumroad.com/l/umaczk">Free AI Agent Ops Checklist — $0, $5 suggested</a><br>
+<a href="https://bowenstar1.gumroad.com/l/pujrvl">Consent-First Outbound Starter — $19</a><br>
+<a href="https://bowenstar1.gumroad.com/l/lrymxb">Consent-First Outbound Full Pack — $49</a><br>
+<a href="https://bowenstar1.gumroad.com/l/odnch">Repo Secret-Exposure Audit — $49</a><br>
+<a href="https://bowenstar1.gumroad.com/l/megdwl">Moth of Mercury Kernel — $199</a></p>
+</section>
 
   <section class="card" id="rooms" aria-label="Nine rooms">
     <h2>Nine rooms</h2>
@@ -113,7 +141,7 @@ footer{color:#a98f63;font-family:ui-monospace,monospace;font-size:12px;text-alig
       <li><b>Galaxy tablet (Chrome):</b> same — ⋮ menu → <b>Install app</b> → Install.</li>
       <li><b>Kindle Fire (Silk):</b> Silk has no true PWA install — open this page in Silk → menu → <b>Add to Home Screen</b>. You get a home-screen shortcut that opens this page; it needs connection. Named plain, no fake install claim.</li>
     </ul>
-    <p class="note">Live surfaces checked Dec 13, 2026: aarucien.com/os.html 200 · aarucien.com/door/ 200 · aarucien.com/ 200. This package itself deploys on Aaron's publish word — until then it is a local build, proven below in the report.</p>
+    <p class="note">Live surfaces checked Dec 13, 2026: aarucien.com/os.html 200 · aarucien.com/door/ 200 · aarucien.com/ 200. This page is live at aarucien.com/os/ — install it, open a room, the numbers above read the live record.</p>
   </section>
 </main>
 <footer>CHAT · TEAM · JOBS · SHOP · MONEY · BRIEF · CHAIN · LEDGER · STATUS<br>
