@@ -354,4 +354,6 @@ cv.addEventListener('click',pick);
 <p><a href="https://bowenstar1.gumroad.com/l/lrymxb" style="color:#93c5fd">Full Pack — $49</a> (21 assets: everything in Starter plus joy-first creative skills, intelligence skills, working-pattern method, and worked exemplars)</p>
 <p>A free slice is coming for anyone who wants to read before buying.</p>
 </section>
+<section id="leg289-live" style="max-width:960px;margin:24px auto;padding:16px;font-family:monospace;color:#e5e7eb;background:#0b1119;border:1px solid #22d3ee;border-radius:12px"><h2>Live state — dynamic feed</h2><p id="leg289-live-body">Loading live.json… (if this stays, you are reading the static snapshot — labeled, not live)</p></section>
+<script>(function(){var el=document.getElementById('leg289-live-body');function tick(){fetch('live.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){el.textContent='LIVE '+d.generated_at_ct+' · Spaces '+d.spaces.total+' ('+d.spaces.vector_live+' vector-live, '+d.spaces.static+' static) · Owed open '+d.owed.open+' / closed '+d.owed.closed+' / unseen '+d.owed.unseen+' · Earned $'+d.earned_usd+' · last refresh '+d.last_spaces_refresh_log}).catch(function(){el.textContent='SNAPSHOT — live.json unreachable; numbers elsewhere in this file are frozen at build time.'})}tick();setInterval(tick,30000)})();</script>
 </body></html>

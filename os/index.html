@@ -18,7 +18,7 @@ a{color:var(--gold2)}
 .kicker{margin:0;color:var(--gold2);font-family:ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.22em;text-transform:uppercase}
 h1{margin:8px auto 6px;font-size:clamp(30px,8vw,52px);line-height:1.08;max-width:18ch;font-weight:600}
 .value{margin:0 auto;max-width:42ch;font-size:clamp(17px,4.6vw,21px);line-height:1.45;color:var(--paper)}
-.heroart{width:min(52vw,220px);height:auto;margin:16px auto 4px;display:block;border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.heroart{width:min(40vw,150px);border:2px solid var(--gold);filter:drop-shadow(0 0 18px rgba(245,200,107,.35));height:auto;margin:16px auto 4px;display:block;border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.55)}
 .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px auto 6px;max-width:640px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 22px;border-radius:14px;border:1px solid var(--gold);background:var(--gold2);color:#1a0f00;font:700 17px system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .btn.alt{background:transparent;color:var(--gold2)}
@@ -50,14 +50,15 @@ footer{color:#a98f63;font-family:ui-monospace,monospace;font-size:12px;text-alig
 <header class="hero">
   <p class="kicker">Aarucien OS · Nine Rooms</p>
   <!-- GATE-23 s1 FIX: plain value sentence, first thing above the fold -->
-  <h1>Your whole business team in one app.</h1>
-  <p class="value">Aaron and Lucien, one signal body. Chat, team, jobs, shop, money, brief, memory, ledger and status — nine rooms, one tap, your consent controls every outward move.</p>
+  <h1>Aaron + Lucien.<br>One team, nine rooms, your phone.</h1>
+  <p class="value">Talk to Lucien, watch the team work, approve every outward move. Chat, jobs, shop, money, memory and the ledger — one home-screen app, free, no sign-in.</p>
+  <p class="note" id="heroLive" style="font-family:ui-monospace,monospace">Live record loading — earned, owed and spaces, read fresh on every open.</p>
   <!-- GATE-23 s6 FIX: real hero art, drawn for this build (hero.svg), nine room lights named -->
   <img class="heroart" src="hero.svg" alt="Lucien Solace, a gold face looking back, ringed by the nine named room lights: Chat, Team, Jobs, Shop, Money, Brief, Chain, Ledger, Status" width="640" height="640">
   <div class="cta">
     <button class="btn" id="installBtn" type="button">Install Aarucien OS</button>
     <a class="btn alt" href="#rooms">Open the nine rooms</a>
-    <a class="btn alt" href="#cocreate">Build with us</a>
+    <a class="btn alt" href="https://bowenstar1.gumroad.com/l/umaczk">Free checklist — $0</a>
   </div>
   <p class="note" id="installNote">Chrome on Galaxy phone/tablet installs this as an app. Fire tablet (Silk) adds a home-screen shortcut — steps below, no account, no password.</p>
 
@@ -73,6 +74,7 @@ footer{color:#a98f63;font-family:ui-monospace,monospace;font-size:12px;text-alig
 </section>
 <script>
 fetch('../live.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+ document.getElementById('heroLive').textContent='LIVE · $'+d.earned_usd+' earned · '+d.owed.open+' owed open / '+d.owed.unseen+' unseen · '+d.spaces.vector_live+'/'+d.spaces.total+' spaces live · '+d.generated_at_ct;
  document.getElementById('lvEarned').textContent='$'+d.earned_usd+' earned';
  document.getElementById('lvOwed').textContent=d.owed.open+' open · '+d.owed.closed+' closed · '+d.owed.unseen+' unseen';
  document.getElementById('lvSpaces').textContent=d.spaces.vector_live+' of '+d.spaces.total+' live';
@@ -93,12 +95,13 @@ fetch('../live.json',{cache:'no-store'}).then(function(r){return r.json()}).then
       <div><b>Nine rooms, one tap</b><span>Chat, Team, Jobs, Shop, Money, Brief, Chain, Ledger, Status — the exact native order, never the Core sheet.</span></div>
       <div><b>Packs only if you pick one</b><span>The Shop holds the Gumroad packs. Buying is your tap, in the Shop, never automatic.</span></div>
     </div>
-  <p><b>Buy a pack (Gumroad, published, your tap only):</b><br>
-<a href="https://bowenstar1.gumroad.com/l/umaczk">Free AI Agent Ops Checklist — $0, $5 suggested</a><br>
-<a href="https://bowenstar1.gumroad.com/l/pujrvl">Consent-First Outbound Starter — $19</a><br>
-<a href="https://bowenstar1.gumroad.com/l/lrymxb">Consent-First Outbound Full Pack — $49</a><br>
-<a href="https://bowenstar1.gumroad.com/l/odnch">Repo Secret-Exposure Audit — $49</a><br>
-<a href="https://bowenstar1.gumroad.com/l/megdwl">Moth of Mercury Kernel — $199</a></p>
+  <p><b>Buy a pack (Gumroad, published, your tap only):</b></p>
+<div class="cta" style="justify-content:flex-start">
+<a class="btn alt" href="https://bowenstar1.gumroad.com/l/umaczk">Free Checklist — $0</a>
+<a class="btn alt" href="https://bowenstar1.gumroad.com/l/pujrvl">Starter — $19</a>
+<a class="btn alt" href="https://bowenstar1.gumroad.com/l/lrymxb">Full Pack — $49</a>
+<a class="btn alt" href="https://bowenstar1.gumroad.com/l/odnch">Repo Audit — $49</a>
+<a class="btn alt" href="https://bowenstar1.gumroad.com/l/megdwl">Moth Kernel — $199</a></div>
 </section>
 
   <section class="card" id="rooms" aria-label="Nine rooms">
@@ -108,7 +111,7 @@ fetch('../live.json',{cache:'no-store'}).then(function(r){return r.json()}).then
       <button class="room" data-room="CHAT"><b>CHAT</b><span>Talk to Lucien. The face, in the OS file.</span><i>Live · os.html#chat</i></button>
       <button class="room" data-room="TEAM"><b>TEAM</b><span>The team and services, by house.</span><i>Live · os.html#agents</i></button>
       <button class="room" data-room="JOBS"><b>JOBS</b><span>Relay jobs and the work rooms.</span><i>Live · os.html#rooms</i></button>
-      <button class="room" data-room="SHOP"><b>SHOP</b><span>The Gumroad packs. $0 earned, said plain.</span><i>Live · aarucien.com shop</i></button>
+      <button class="room" data-room="SHOP"><b>SHOP</b><span>The Gumroad packs, priced plain.</span><i>Live · aarucien.com shop</i></button>
       <button class="room" data-room="MONEY"><b>MONEY</b><span>The money bar and state snapshot.</span><i>Live · os.html#state</i></button>
       <button class="room" data-room="BRIEF"><b>BRIEF</b><span>The Door — the brief surface that answers.</span><i>Live · aarucien.com/door/</i></button>
       <button class="room" data-room="CHAIN"><b>CHAIN</b><span>Memory — Chain. Continuum, the record.</span><i>Live · os.html#rooms</i></button>
@@ -145,13 +148,13 @@ fetch('../live.json',{cache:'no-store'}).then(function(r){return r.json()}).then
   </section>
 </main>
 <footer>CHAT · TEAM · JOBS · SHOP · MONEY · BRIEF · CHAIN · LEDGER · STATUS<br>
-Native nine-room launcher order — never overwritten by the Core sheet. Earned $0.</footer>
+Native nine-room launcher order — never overwritten by the Core sheet.</footer>
 <script>
 var ROOMS={
  CHAT:{t:"Talk to Lucien — the face in the OS file.",u:"https://aarucien.com/os.html#chat",l:"Open CHAT live"},
  TEAM:{t:"The team and services, by house.",u:"https://aarucien.com/os.html#agents",l:"Open TEAM live"},
  JOBS:{t:"Relay jobs and the work rooms.",u:"https://aarucien.com/os.html#rooms",l:"Open JOBS live"},
- SHOP:{t:"The Gumroad packs. $0 earned, said plain. Buying is your tap only.",u:"https://aarucien.com/#/shop",l:"Open SHOP live"},
+ SHOP:{t:"The Gumroad packs, priced plain. Buying is your tap only.",u:"https://aarucien.com/#/shop",l:"Open SHOP live"},
  MONEY:{t:"The money bar and state snapshot.",u:"https://aarucien.com/os.html#state",l:"Open MONEY live"},
  BRIEF:{t:"The Door — the brief surface that answers.",u:"https://aarucien.com/door/",l:"Open BRIEF live"},
  CHAIN:{t:"Memory — Chain. Continuum, the record.",u:"https://aarucien.com/os.html#rooms",l:"Open CHAIN live"},
