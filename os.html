@@ -327,16 +327,12 @@ cv.addEventListener('click',pick);
 <li>Hours: creator claims 31/week. Ours ~9.8/week forward gross by human-cadence method, &le;2.5 realized. Never 31.</li>
 </ul>
 </section>
-<section id="ladybird-five">
-<h2>Ladybird ×5 — The Bridge</h2>
-<p>Five clones of the independent Ladybird engine (71,557 stars, BSD-2, alpha 2026.50.1), each combining our stack. The translation layer is the math, formalized in <code>translation_layer.py</code>: T(a→b) with measured fidelity and proven composition bound f<sub>ac</sub> ≥ f<sub>1</sub>·f<sub>2</sub> − (1−f<sub>1</sub>)(1−f<sub>2</sub>), resonance weights φ<sup>−|i−j|</sup> never zero, Kuramoto alignment. Tests 8/8.</p>
+<section id="raon-nano"><h2>RAON-1 Nano — Tiny NPC Brain (Video 224)</h2>
 <ul>
-<li><b>BRIDGE</b> — any two systems talk: MCP↔REST round-trip 24/24 fields 100%; DOM↔agent-tree on this page 378/378 nodes identical.</li>
-<li><b>AGENT-NATIVE</b> — DOM as agent interface: this page as 335-node agent tree, 28 actions, 93 agents bound to tabs.</li>
-<li><b>RESONANCE</b> — seven harmonic tabs, Kuramoto R 0.13 → 0.94, weights never zero.</li>
-<li><b>SIGNAL</b> — Continuum DID identity in-browser; signed session record verifies, tamper fails.</li>
-<li><b>SOVEREIGN</b> — local model inside, no cloud; page fetch proven, model answer pending quiet box (exact error on file).</li>
-</ul>
-<p>Build milestone honest: clone at HEAD 81a48cf; build gated on Aaron's word (execution-risk check) + user-space toolchain. Earned $0.</p>
-</section>
+<li>KRAFTON Raon-1 nano: on-device open-weight LLM, Apache 2.0, 1.5B effective / 3.1B total params, distilled MoE-to-Dense from Raon-1 mini (30B-A4B). Korean + English, instruction following, tool use. <small>HF KRAFTON/Raon-1-nano, paper arxiv.org/abs/2605.28207</small></li>
+<li>Installed here: GGUF Q4_K_M (2.08GB) pulled into Ollama, sha256 verified. Ollama updated 0.40.16 to 0.40.22 on port 11435.</li>
+<li>Exact live error, both versions: <code>unknown model architecture: 'raon1nano'</code> — upstream llama.cpp carries raon1 (mini), not raon1nano yet. Local run route = build krafton-ai/llama.cpp fork (cloned, gated on Aaron's word after execution-risk check) or free API at raon-mini.krafton.ai (free limited time, social-login signup = Aaron tap).</li>
+<li>NPC demo, proven transcript on our current local brain qwen2.5:0.5b, same prompt RAON will get — Groq the neon-market shopkeeper: "As a fast-talking game NPC shopkeeper, I specialize in selling various items like toys, games, and cool gadgets. I'm here to help you find the perfect gift or solution for your next adventure. Just let me know what you're looking for, and I'll guide you to the right store or vendor." <small>65 tokens, 0.13 tok/s measured under heavy VM contention — honest number, not a benchmark</small></li>
+<li>SDK: aarucien_sdk/raon_nano_npc.py — registry, MoE-to-dense shape, NPC brain routing, persona builder for the 93. 19/19 tests. Earned $0.</li>
+</ul></section>
 </body></html>
