@@ -1,8 +1,8 @@
 {
   "schema": "aarucien-live-state/1",
-  "asOfCt": "2026-12-13T19:19:00.522708-06:00",
-  "asOfUtc": "2026-12-14T01:19:00Z",
-  "asOfEpochMs": 1797211140522,
+  "asOfCt": "2026-12-13T19:39:13.310291-06:00",
+  "asOfUtc": "2026-12-14T01:39:13Z",
+  "asOfEpochMs": 1797212353310,
   "source": "aarucien-vm",
   "earnedUsd": 0,
   "gumroadProducts": null,
