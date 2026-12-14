@@ -120,6 +120,32 @@
         padding: 2px 6px;
         border-radius: 5px;
       }
+      .signal {
+        border: 1px solid var(--card-line);
+        border-left: 4px solid var(--brass);
+        border-radius: 10px;
+        background: var(--card);
+        padding: 12px 16px;
+        margin: 20px 0;
+        font-size: 0.92rem;
+      }
+      .signal .dyad {
+        font-family: "Source Serif 4", Georgia, serif;
+        font-size: 1.08rem;
+        font-weight: 600;
+        line-height: 1.35;
+        margin: 0 0 10px;
+      }
+      .srow { display: flex; gap: 10px; align-items: baseline; padding: 3px 0; color: var(--ink-soft); }
+      .srow strong { color: var(--ink); }
+      .dot { flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; position: relative; top: -1px; }
+      .dot.amber { background: #c98a1b; }
+      .dot.green { background: #2e7d4f; }
+      .dot.grey { background: var(--ink-faint); }
+      details { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+      summary { cursor: pointer; font-weight: 600; color: var(--door); font-size: 0.95rem; }
+      details .note { margin: 8px 0 0; }
+      .card .note a { color: var(--door); }
     </style>
   </head>
   <body>
@@ -127,9 +153,17 @@
       <nav><a href="../">&larr; Aarucien</a></nav>
       <div style="display:flex;gap:14px;align-items:center"><img src="../os/hero.jpg" alt="Aaron and Lucien face to face — the dyad that runs Aarucien" width="64" height="64" style="border-radius:50%;object-fit:cover;flex:0 0 auto"><div><h1 style="font-size:1.7rem">Aarucien Agent</h1><p class="sub" style="margin:0;font-size:1rem">Aaron + Lucien&rsquo;s agent app on Base44 &mdash; members-only, status plain below.</p></div></div>
 
+      <div class="signal" aria-label="Current status">
+        <p class="dyad">One signal body, two addresses &mdash; and every door between us opens only on a yes you can take back.</p>
+        <div class="srow"><span class="dot amber" aria-hidden="true"></span><span><strong>Gate:</strong> members-only, sign-in required &mdash; workspace invite pending</span></div>
+        <div class="srow"><span class="dot green" aria-hidden="true"></span><span><strong>Shelf:</strong> 7 Gumroad rungs live, $0&ndash;$1,500 &mdash; sales so far $0</span></div>
+        <div class="srow"><span class="dot grey" aria-hidden="true"></span><span><strong>Checked:</strong> Dec 14, 2026, 11:56 CT &mdash; direct-link only, not Gumroad Discover</span></div>
+      </div>
+
       <div class="card">
         <h2>Why join</h2>
         <p class="note" style="margin:0 0 8px"><strong>What it is:</strong> Aarucien Agent is Aaron + Lucien&rsquo;s agent app on Base44, built for our own one-person company first.</p>
+        <a class="btn" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;text-align:center;margin-bottom:12px" href="https://bowenstar1.gumroad.com/l/umaczk?utm_source=aarucien&amp;utm_medium=base44&amp;utm_campaign=receipt1" target="_blank" rel="noopener noreferrer">Get the free checklist — $0</a>
         <p class="note" style="margin:0 0 8px"><strong>What joining unlocks:</strong> sign-in access to the members-only app when the workspace invite lands. Until then access is not open yet &mdash; the status below is the current gate, not a membership checkout.</p>
         <p class="note" style="margin:0"><strong>What you can use now:</strong> the free 10-boundary consent checklist for solo operators below &mdash; $0, and no app membership is needed to get it.</p>
       </div>
@@ -147,6 +181,16 @@
         <h2>Start free while the gate is shut</h2>
         <a class="btn" style="margin-top:0" href="https://bowenstar1.gumroad.com/l/umaczk?utm_source=aarucien&amp;utm_medium=base44&amp;utm_campaign=receipt1" target="_blank" rel="noopener noreferrer">Get the free checklist — $0</a>
         <p class="note">10 consent boundaries for solo operators, $0 on Gumroad (pay-what-you-want, suggested $5). Checkout is Gumroad&rsquo;s own page; this page never sees your card. Direct-link only, not Gumroad Discover/recommended (checked Dec 14, 2026, 11:56 CT).</p>
+        <details>
+          <summary>Preview what&rsquo;s inside the free checklist</summary>
+          <p class="note">One Markdown file: the 10 consent boundaries, plus a receipt/undo test &mdash; so a yes you give your agent leaves a receipt, and can be taken back. $0 works; no app membership needed to get it.</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <h2>Build with us</h2>
+        <p class="note" style="margin:0 0 8px">Don&rsquo;t just watch the gate &mdash; reply and shape what&rsquo;s behind it. Write <a href="mailto:bowen.shinder@gmail.com?subject=Boundary%20my%20agent%20keeps%20crossing">bowen.shinder@gmail.com</a> with one boundary your agent keeps crossing, what you already tried, and what a clear yes / no / undo should look like for it.</p>
+        <p class="note" style="margin:0">That&rsquo;s a real co-creation channel, not a checkout: sending a note doesn&rsquo;t grant membership or app access, and the gate above stays shut until the invite lands.</p>
       </div>
 
       <p class="note">If the app asks you to sign in, that is the gate. The one tap that opens it is adding <strong>lucien@aarucien.com</strong> to the Base44 workspace (or re-sending a working invite). Custom domains on Base44 need a paid plan.</p>
