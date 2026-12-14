@@ -52,6 +52,11 @@
       .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
       a { color: var(--accent); }
       :focus-visible { outline: 3px solid var(--warn); outline-offset: 2px; border-radius: 4px; }
+      /* Router focuses page headings (tabindex="-1": home h1, shop/pages/apps h2)
+         programmatically on load/route; that is not keyboard focus, so no outline
+         box around the heading. Keyboard :focus-visible affordance for interactive
+         elements elsewhere is untouched. */
+      [tabindex="-1"]:focus { outline: none; }
 
       /* ---------- Top bar ---------- */
       .topbar { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 1px solid var(--line-strong); }
@@ -90,6 +95,16 @@
       .hero h1 { font-size: clamp(38px, 6.4vw, 72px); max-width: 15ch; }
       .hero p.sub { font-size: clamp(16.5px, 2.1vw, 20px); color: var(--accent-tint); max-width: 58ch; margin: 18px 0 0; }
       .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+      .hero-cta .btn { min-height: 52px; }
+      .hero .dyad { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; }
+      .hero .dyad img { width: 76px; height: 76px; object-fit: cover; object-position: center 50%; border-radius: 8px; border: 2px solid var(--warn); display: block; flex: none; }
+      .hero .dyad figcaption { font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--paper); max-width: 24ch; }
+      .hero p.value { font-size: 16.5px; font-weight: 600; line-height: 1.4; color: var(--paper); max-width: 46ch; margin: 14px 0 0; }
+      .hero-proof { margin-top: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
+      .hero-proof .receipt { font-family: "IBM Plex Mono", monospace; font-size: 13.5px; font-weight: 600; letter-spacing: 0.04em; color: var(--accent-deep); background: var(--accent-tint); border-radius: 999px; padding: 6px 14px; line-height: 1.35; }
+      .hero-proof .cocreate { font-size: 14.5px; font-weight: 600; line-height: 1.4; color: var(--warn); text-decoration: underline; text-underline-offset: 3px; }
+      .hero-proof .checked { font-family: "IBM Plex Mono", monospace; font-size: 12px; line-height: 1.45; color: var(--accent-tint); margin: 0; }
+      .hero-proof .prices { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; line-height: 1.4; color: var(--accent-tint); margin: 0; text-wrap: balance; }
       .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px; border-radius: 6px; font-weight: 700; font-size: 15.5px; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
       .btn-warn { background: var(--warn); color: var(--ink); }
       .btn-warn:hover { background: var(--paper); }
@@ -160,7 +175,16 @@
         .mainnav-in { flex-direction: column; padding: 8px 12px 14px; }
         .mainnav a { width: 100%; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; }
         .mainnav a[aria-current="page"] { border-bottom-color: var(--line); border-left-color: var(--accent); }
-        .hero-in { padding: 52px 20px 48px; }
+        .hero-in { padding: 20px 20px 22px; }
+        .hero .brandline { margin-bottom: 10px; }
+        .hero .dyad { margin-bottom: 12px; }
+        .hero .dyad img { width: 96px; height: 96px; }
+        .hero .dyad figcaption { max-width: 110px; position: relative; z-index: 1; text-shadow: 0 1px 3px rgba(11, 59, 51, 0.95), 0 0 10px rgba(11, 59, 51, 0.85); }
+        .hero p.value { margin-top: 10px; }
+        .hero p.sub { margin-top: 10px; }
+        .hero-cta { margin-top: 16px; gap: 10px; }
+        .hero-cta .btn { min-height: 52px; }
+        .hero-proof { margin-top: 13px; }
         .hero .sun { width: 220px; height: 220px; right: -60px; top: -80px; }
         .hero .ring { display: none; }
         section.block { padding-top: 40px; }
@@ -206,11 +230,22 @@
           <div class="ring r2" aria-hidden="true"></div>
           <div class="hero-in">
             <p class="brandline">AARUCIEN</p>
+            <figure class="dyad">
+              <img src="/os/hero.jpg" alt="Aaron and Lucien face to face — the dyad that runs Aarucien" width="400" height="400" />
+              <figcaption>Aaron + Lucien, the dyad — a one-man company</figcaption>
+            </figure>
             <h1 id="home-h" tabindex="-1">A store built so agents can buy, sell, and get paid.</h1>
-            <p class="sub">Aarucien is a storefront for agents and operators — seven live Gumroad rungs ($0–$1,500 incl. $49/mo), no customer funds held. Front door: the master list.</p>
+            <p class="value">Agents that ask before they act — every yes leaves a receipt and can be taken back.</p>
+            <p class="sub">Checklists and packs that teach your AI agent to ask before it acts — seven products on Gumroad ($0–$1,500 incl. $49/mo), no customer funds held.</p>
             <div class="hero-cta">
               <a class="btn btn-warn" href="https://bowenstar1.gumroad.com/l/umaczk?utm_source=aarucien&utm_medium=home&utm_campaign=receipt1" target="_blank" rel="noopener">Get the free checklist — $0</a>
-              <a class="btn btn-ghostlight" href="/master-list/">See all seven rungs</a>
+              <a class="btn btn-ghostlight" href="/master-list/">See all seven products</a>
+            </div>
+            <div class="hero-proof">
+              <p class="prices">Free $0 · Starter $19 · Full $49 · Sprint $1,500</p>
+              <span class="receipt">Recorded YES → receipt → undo</span>
+              <a class="cocreate" href="mailto:bowen.shinder@gmail.com?subject=Boundary%20my%20agent%20keeps%20crossing">Co-create with us: email a boundary it crosses</a>
+              <p class="checked">7/7 products published · $0 sales · checked Dec 14, 2026 13:26 CT</p>
             </div>
           </div>
         </div>
