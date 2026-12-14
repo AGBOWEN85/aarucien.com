@@ -1,15 +1,27 @@
 {
   "schema": "aarucien-live-state/1",
-  "asOfCt": "2026-12-13T19:40:08.121780-06:00",
-  "asOfUtc": "2026-12-14T01:40:08Z",
-  "asOfEpochMs": 1797212408121,
+  "asOfCt": "2026-12-14T07:26:00-06:00",
+  "asOfUtc": "2026-12-14T13:26:00Z",
+  "asOfEpochMs": 1797254760000,
   "source": "aarucien-vm",
   "earnedUsd": 0,
-  "gumroadProducts": null,
-  "gumroadSales": null,
+  "gumroadProducts": {
+    "published": 7,
+    "total": 7,
+    "permalinks": [
+      "umaczk",
+      "pujrvl",
+      "lrymxb",
+      "odnch",
+      "gfzud",
+      "megdwl",
+      "brqvve"
+    ]
+  },
+  "gumroadSales": [],
   "owed": {
-    "open": 233,
-    "closed": 36,
+    "open": 230,
+    "closed": 38,
     "unseen": 204,
     "total": 269
   },
