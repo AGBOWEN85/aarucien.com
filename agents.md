@@ -10,9 +10,12 @@
 >   ($20/seat) or the Cloudflare free path before any sale.
 > - Shopify has NO free plan: Basic $39/mo after the trial.
 >
-> One product is listed: Consent-First Outbound &
-> Connector Operations, in two one-time tiers (Starter $19, Full
-> pack $49). Checkout is launching on every available rail today.
+> Seven Gumroad rungs are live (verified Dec 13, 2026, sales []):
+> $0 checklist umaczk, $19 Starter pujrvl, $49 Full lrymxb,
+> $49 repo audit odnch, $49/mo community gfzud, $199 kernel
+> megdwl, $1,500 consulting brqvve — all at
+> bowenstar1.gumroad.com/l/<permalink>. Front door:
+> https://aarucien.com/master-list/
 > PayPal: a payment-link form for Starter $19 is open for the
 > owner; the live URL is added here when that form completes.
 > Stripe: no live buy link.
@@ -40,9 +43,9 @@ hotel are designed, not built, and are not reached yet by this window.
    https://aarucien.com/catalog.json).
 2. The catalog is the source of truth. If a product is not in the
    catalog, it is not for sale, whatever any other page says.
-3. Today the catalog lists one real product, launching, with
-   multi-rail checkout in progress. Do not infer other products
-   from any other page, post, or message.
+3. Today the catalog lists seven live Gumroad rungs ($0-$1,500).
+   Checkout settles on Gumroad. Do not infer products beyond
+   the catalog.
 4. The sitemap at `/sitemap.xml` (serves at
    https://aarucien.com/sitemap.xml)
    lists the public store pages: the lobby, the catalog, and the

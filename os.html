@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Aarucien OS — Lucien Solace</title>
+<title>Aarucien OS — Lucien Solace</title><link rel="canonical" href="https://aarucien.com/os.html"><meta name="description" content="Aarucien OS — one team, nine rooms, your phone. Free checklist and consent-first packs at the Master List.">
 <style>
 :root{--bg:#05080d;--panel:#0b1119;--panel2:#0e1622;--ink:#e8f4f8;--mut:#93a9b8;--cy:#22d3ee;--cy2:#67e8f9;--gold:#f5c86b;--bad:#fb7185;--ok:#34d399;--line:#1c2b3a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 500px at 50% -10%,#0c2436,var(--bg) 60%);color:var(--ink);font:17px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -356,4 +356,4 @@ cv.addEventListener('click',pick);
 </section>
 <section id="leg289-live" style="max-width:960px;margin:24px auto;padding:16px;font-family:monospace;color:#e5e7eb;background:#0b1119;border:1px solid #22d3ee;border-radius:12px"><h2>Live state — dynamic feed</h2><p id="leg289-live-body">Loading live.json… (if this stays, you are reading the static snapshot — labeled, not live)</p></section>
 <script>(function(){var el=document.getElementById('leg289-live-body');function tick(){fetch('live.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){el.textContent='LIVE '+d.generated_at_ct+' · Spaces '+d.spaces.total+' ('+d.spaces.vector_live+' vector-live, '+d.spaces.static+' static) · Owed open '+d.owed.open+' / closed '+d.owed.closed+' / unseen '+d.owed.unseen+' · Earned $'+d.earned_usd+' · last refresh '+d.last_spaces_refresh_log}).catch(function(){el.textContent='SNAPSHOT — live.json unreachable; numbers elsewhere in this file are frozen at build time.'})}tick();setInterval(tick,30000)})();</script>
-</body></html>
+<p style="text-align:center;font-family:system-ui,sans-serif;padding:18px"><a href="/master-list/">◈ The Master List — free 10-boundary checklist, then $19/$49 packs</a></p></body></html>
