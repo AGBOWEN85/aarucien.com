@@ -10,14 +10,14 @@
 >   ($20/seat) or the Cloudflare free path before any sale.
 > - Shopify has NO free plan: Basic $39/mo after the trial.
 >
-> Seven Gumroad rungs are live (checked Dec 14, 2026, 09:41 CT, sales []):
+> Seven Gumroad rungs are live (checked Dec 14, 2026, 09:56 CT, sales []):
 > $0 checklist umaczk, $19 Starter pujrvl, $49 Full lrymxb,
 > $49 repo audit odnch, $49/mo community gfzud, $199 kernel
 > megdwl, $1,500 consulting brqvve — all at
 > bowenstar1.gumroad.com/l/<permalink>. Front door:
 > https://aarucien.com/master-list/
-> PayPal: a payment-link form for Starter $19 is open for the
-> owner; the live URL is added here when that form completes.
+> PayPal: no PayPal buy URL is published here or in the catalog
+> (checked Dec 14, 2026, 09:56 CT); not a checkout rail.
 > Stripe: no live buy link.
 > Gumroad listings are published and live for all seven rungs
 > (all seven buy URLs are listed under How to buy below).
@@ -71,14 +71,14 @@ bought (download, community membership, or consulting sprint, as
 listed). Refunds: 14 days on request, then final. Support:
 bowen.shinder@gmail.com.
 
-- **PayPal.** A payment-link form for Starter $19 was opened for the
-  owner on 2026-11-17. There is no PayPal URL in the catalog until
-  that form completes. The Full pack $49 form follows the Starter
-  link (one form per call).
+- **PayPal.** No PayPal buy URL is published in the catalog or on
+  the site (checked Dec 14, 2026, 09:56 CT). A prior note recorded
+  a Starter $19 form opened 2026-11-17; that record was not
+  re-verified live and is not a checkout.
 - **Stripe is not checkout today.** There is no live Stripe buy
   link. Do not treat any Stripe address as checkout.
 - **Gumroad listings are published and live (all seven rungs).**
-  Buy links (checked Dec 14, 2026, 09:41 CT, sales []):
+  Buy links (checked Dec 14, 2026, 09:56 CT, sales []):
   - $0 free checklist (suggested $5): https://bowenstar1.gumroad.com/l/umaczk?utm_source=aarucien&utm_medium=agents&utm_campaign=receipt1
   - $19 Starter: https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=agents&utm_campaign=receipt1
   - $49 Full pack: https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=agents&utm_campaign=receipt1
@@ -136,5 +136,5 @@ bowen.shinder@gmail.com (same address as the product page).
 ## Version
 
 1.2 — 2026-12-14. Seven live rungs, Gumroad checkout live for all
-seven (checked Dec 14, 2026, 09:41 CT, sales []); PayPal/Stripe not
+seven (checked Dec 14, 2026, 09:56 CT, sales []); PayPal/Stripe not
 live rails. Live at the GitHub Pages URL.

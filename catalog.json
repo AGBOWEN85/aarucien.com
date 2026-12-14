@@ -1,19 +1,19 @@
 {
- "_status": "Seven Gumroad rungs live and published (checked Dec 14, 2026, 09:41 CT via Gumroad connector: 7/7 published, sales [] = $0 earned). Start free at https://aarucien.com/master-list/ . Checkout is Gumroad; no live Stripe buy link. Prices USD.",
+ "_status": "Seven Gumroad rungs live and published (checked Dec 14, 2026, 09:56 CT via Gumroad connector: 7/7 published, sales [] = $0 earned). Start free at https://aarucien.com/master-list/ . Checkout is Gumroad; no live Stripe buy link. Prices USD.",
  "_traps": [
   "Vercel Hobby is NON-COMMERCIAL only: selling needs Vercel Pro ($20/seat) or the Cloudflare free path before any sale.",
   "Shopify has NO free plan: Basic $39/mo after the trial."
  ],
  "catalog_url": "https://aarucien.com/catalog.json",
- "catalog_url_status": "live at https://aarucien.com/catalog.json (verified Dec 14, 2026, 07:11 CT)",
+ "catalog_url_status": "live at https://aarucien.com/catalog.json (verified Dec 14, 2026, 09:56 CT: HTTP 200, application/json; all 7 Gumroad checkout URLs also HTTP 200 same check)",
  "checkout": {
   "mode": "multi-rail",
   "live_rail": "gumroad",
-  "note": "Do not treat any Stripe address as checkout. Gumroad listings are published and live \u2014 the Gumroad URLs below are buyable. PayPal becomes checkout when the live link is written into this catalog and onto the product page.",
+  "note": "Do not treat any Stripe address as checkout. Gumroad listings are published and live \u2014 the Gumroad URLs below are buyable. No PayPal buy URL is published; PayPal becomes checkout only when a live link is written into this catalog and onto the product page.",
   "rails": {
    "gumroad": {
     "full_draft": "https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
-    "note": "Listings are published and live (verified Dec 14, 2026, 09:41 CT via the Gumroad connector: 7/7 published, sales [] = $0). The starter_draft/full_draft key names are retained for compatibility \u2014 these URLs are the live published listings, not drafts. Buy on Gumroad via the tier checkout_url values below.",
+    "note": "Listings are published and live (verified Dec 14, 2026, 09:56 CT via the Gumroad connector: 7/7 published, sales [] = $0). The starter_draft/full_draft key names are retained for compatibility \u2014 these URLs are the live published listings, not drafts. Buy on Gumroad via the tier checkout_url values below.",
     "starter_draft": "https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
     "starter_live": "https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
     "full_live": "https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
@@ -21,8 +21,8 @@
     "status": "live"
    },
    "paypal": {
-    "note": "A PayPal payment-link form for the Starter $19 tier was opened for Aaron on 2026-11-17. The live URL is written here when the form completes. The Full pack $49 form follows once the Starter link exists (the PayPal tool opens one form per call).",
-    "status": "form-opened-awaiting-owner-confirmation",
+    "note": "No PayPal buy URL is published in this catalog or on the site (checked Dec 14, 2026, 09:56 CT: no paypal.com/paypal.me link anywhere on the non-gated site). A prior catalog note recorded a Starter $19 payment-link form opened 2026-11-17; that record was not re-verified live and is not a checkout. Do not treat PayPal as a buy rail until a live URL is written here.",
+    "status": "not-live-no-url-published",
      "live": false
    },
    "stripe": {
@@ -35,7 +35,7 @@
  },
  "notes": [
   "Seven live Gumroad rungs across six catalog entries (skill pack entry carries Starter $19 + Full $49 tiers): $0 checklist, $19 Starter, $49 Full, $49 repo audit, $49/mo community, $199 kernel, $1,500 consulting sprint.",
-  "Master List page https://aarucien.com/master-list/ is the front door; every price there matches Gumroad (checked Dec 14, 2026, 09:41 CT)."
+  "Master List page https://aarucien.com/master-list/ is the front door; every price there matches Gumroad (checked Dec 14, 2026, 09:56 CT)."
  ],
  "product_count_real": 6,
  "products": [
@@ -74,7 +74,7 @@
     {
      "asset_count": 6,
      "billing": "one-time",
-     "checkout_note": "Live on Gumroad: https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1 \u2014 buyable now. PayPal Starter form opened for the owner; live URL pending form completion.",
+     "checkout_note": "Live on Gumroad: https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1 \u2014 buyable now. No PayPal buy link is published.",
      "checkout_url": "https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
      "contents": "Doctrine plan + 4 consent-first outbound skills (/aarucien:outbound-agent, /aarucien:enrich-linkedin-engagers, /aarucien:post-engagers, /aarucien:enrichment-tables) + brief template.",
      "id": "SKILL-PACK-001-STARTER",
@@ -85,7 +85,7 @@
     {
      "asset_count": 21,
      "billing": "one-time",
-     "checkout_note": "Live on Gumroad: https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1 \u2014 buyable now. Full pack PayPal form follows the Starter link. Stripe is not a live buy link (see checkout.rails.stripe).",
+     "checkout_note": "Live on Gumroad: https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1 \u2014 buyable now. No PayPal buy link is published. Stripe is not a live buy link (see checkout.rails.stripe).",
      "checkout_url": "https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
      "contents": "All 21 assets: doctrine plan, 12 skill notes, working-pattern method, brief template, 3 worked exemplars, 3 scheduled-job templates.",
      "id": "SKILL-PACK-001-FULL",
@@ -188,7 +188,7 @@
    "merchant-of-record (Paddle; Lemon Squeezy with migration plan noted in research)",
    "Shopify store mirror (both storefronts, per Aaron's decision)"
   ],
-  "settled_rail": "Gumroad is the settled rail: 7/7 listings published and live (re-verified Dec 14, 2026, 09:41 CT via Gumroad connector: sales [] = 0 sales, $0 earned). No live Stripe buy link. The catalog entry remains authoritative for where a sale settles."
+  "settled_rail": "Gumroad is the settled rail: 7/7 listings published and live (re-verified Dec 14, 2026, 09:56 CT via Gumroad connector: sales [] = 0 sales, $0 earned). No live Stripe buy link. The catalog entry remains authoritative for where a sale settles."
  },
  "sitemap_url": "https://aarucien.com/sitemap.xml",
  "store": {
