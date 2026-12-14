@@ -1,18 +1,18 @@
 {
- "_status": "Seven Gumroad rungs live and published (checked Dec 14, 2026, 06:11 CT via Gumroad connector: 7/7 published, sales [] = $0 earned). Start free at https://aarucien.com/master-list/ . Checkout is Gumroad; no live Stripe buy link. Prices USD.",
+ "_status": "Seven Gumroad rungs live and published (checked Dec 14, 2026, 07:11 CT via Gumroad connector: 7/7 published, sales [] = $0 earned). Start free at https://aarucien.com/master-list/ . Checkout is Gumroad; no live Stripe buy link. Prices USD.",
  "_traps": [
   "Vercel Hobby is NON-COMMERCIAL only: selling needs Vercel Pro ($20/seat) or the Cloudflare free path before any sale.",
   "Shopify has NO free plan: Basic $39/mo after the trial."
  ],
  "catalog_url": "https://aarucien.com/catalog.json",
- "catalog_url_status": "live at https://aarucien.com/catalog.json (verified Dec 14, 2026, 06:11 CT)",
+ "catalog_url_status": "live at https://aarucien.com/catalog.json (verified Dec 14, 2026, 07:11 CT)",
  "checkout": {
   "mode": "multi-rail",
   "note": "Do not treat any Stripe address as checkout. Gumroad listings are published and live \u2014 the Gumroad URLs below are buyable. PayPal becomes checkout when the live link is written into this catalog and onto the product page.",
   "rails": {
    "gumroad": {
     "full_draft": "https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
-    "note": "Listings are published and live (verified Dec 14, 2026, 06:11 CT via the Gumroad connector: 7/7 published, sales [] = $0). The starter_draft/full_draft key names are retained for compatibility \u2014 these URLs are the live published listings, not drafts. Buy on Gumroad via the tier checkout_url values below.",
+    "note": "Listings are published and live (verified Dec 14, 2026, 07:11 CT via the Gumroad connector: 7/7 published, sales [] = $0). The starter_draft/full_draft key names are retained for compatibility \u2014 these URLs are the live published listings, not drafts. Buy on Gumroad via the tier checkout_url values below.",
     "starter_draft": "https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
     "status": "live"
    },
@@ -29,7 +29,7 @@
  },
  "notes": [
   "Seven live Gumroad rungs across six catalog entries (skill pack entry carries Starter $19 + Full $49 tiers): $0 checklist, $19 Starter, $49 Full, $49 repo audit, $49/mo community, $199 kernel, $1,500 consulting sprint.",
-  "Master List page https://aarucien.com/master-list/ is the front door; every price there matches Gumroad (checked Dec 14, 2026, 06:11 CT)."
+  "Master List page https://aarucien.com/master-list/ is the front door; every price there matches Gumroad (checked Dec 14, 2026, 07:11 CT)."
  ],
  "product_count_real": 6,
  "products": [
@@ -38,13 +38,13 @@
     "note": "The twelve skill notes study the public agent skills of Graphed (graphed.com) from its public index, public pages, and one independent walkthrough, read November 16, 2026. No vendor prompt text is copied; capabilities are described in the author's own words, and inferences are labeled as unverified. Each note splits Part A (what Graphed's skill does, public, sourced) from Part B (the author's redesign). Nothing implies Graphed endorsement. The pack's commands use the /aarucien:* namespace, never the researched vendor's.",
     "researched_source": "Graphed (graphed.com)"
    },
-   "checkout_url": "https://aarucien.com/skill-pack",
-   "checkout_url_note": "Product page carries rail status and live Gumroad buy links: Starter https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1, Full pack https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1. PayPal first, then Stripe if a live account is authorized.",
+   "checkout_url": "https://bowenstar1.gumroad.com/l/pujrvl",
+   "checkout_url_note": "Top-level checkout_url is the Starter tier Gumroad checkout; the product page is the url field below and carries rail status and live Gumroad buy links: Starter https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1, Full pack https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1. PayPal first, then Stripe if a live account is authorized.",
    "delivery": {
     "deliverable_type": "ZIP download: Markdown documentation + method (24 files: 21 assets + README + MANIFEST + TERMS)",
-    "fulfillment_endpoint": "after-payment page on the storefront (unguessable path; not listed in this catalog)",
-    "method": "after-payment-redirect",
-    "method_note": "Each live payment link's after-payment redirect, where the rail supports it, goes to an unguessable storefront path that delivers the ZIP for that tier. The delivery pages are live and the ZIPs are being placed there. Until a ZIP is on the page, a buyer who has paid should write bowen.shinder@gmail.com with the payment receipt."
+    "fulfillment_endpoint": "Gumroad checkout delivery (instant download after payment, receipt by email)",
+    "method": "gumroad-download",
+    "method_note": "Gumroad delivers the tier ZIP as an instant download after checkout, with the receipt by email. No separate delivery page and no email step."
    },
    "description": "The 1-operator system for running many AI tools with recorded yeses. A one-time download of documentation and method: a doctrine plan, twelve skill notes in the /aarucien:* namespace, a working-pattern method, a brief template with three worked exemplars, and three scheduled-job templates. Markdown text only: no software, nothing to execute, no account access included. Research current as of November 16, 2026.",
    "eligibility": {
@@ -54,9 +54,10 @@
    },
    "id": "SKILL-PACK-001",
    "name": "Consent-First Outbound & Connector Operations \u2014 the 1-operator system for running many AI tools with recorded yeses.",
-   "price_amount": null,
+   "price_amount": 19,
    "price_currency": "USD",
-   "price_note": "Two one-time tiers: Starter $19 (6 assets), Full pack $49 (all 21 assets). See tiers. Prices are launch offer prices. Buy on Gumroad via the tier checkout_url values below.",
+   "price_from": 19,
+   "price_note": "price_amount and price_from are the Starter entry price. Two one-time tiers: Starter $19 (6 assets), Full pack $49 (all 21 assets). See tiers. Prices are launch offer prices. Buy on Gumroad via the tier checkout_url values below.",
    "status": "live",
    "tax": {
     "tax_code": null,
@@ -96,6 +97,9 @@
    "status": "live",
    "price_amount": 0,
    "price_currency": "USD",
+   "suggested_price": 5,
+   "suggested_price_currency": "USD",
+   "billing": "pay-what-you-want",
    "checkout_url": "https://bowenstar1.gumroad.com/l/umaczk?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
    "url": "https://aarucien.com/master-list/",
    "description": "1 Markdown file: 10 consent boundaries + receipt/undo test. Pay what you want, $0 works.",
@@ -120,15 +124,19 @@
   {
    "id": "OPERATORS-COMMUNITY-001",
    "name": "Skrell Operators Community",
-   "type": "digital",
+   "type": "membership",
    "status": "live",
    "price_amount": 49,
    "price_currency": "USD",
+   "billing": "monthly",
+   "recurring": true,
+   "billing_interval": "month",
    "checkout_url": "https://bowenstar1.gumroad.com/l/gfzud?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
    "url": "https://aarucien.com/master-list/",
    "description": "Monthly community membership, $49/mo.",
    "delivery": {
-    "method": "gumroad-download"
+    "method": "community-membership",
+    "note": "Membership access after Gumroad checkout; recurring monthly billing, not a file download."
    }
   },
   {
@@ -148,7 +156,7 @@
   {
    "id": "CONSULTING-SPRINT-001",
    "name": "Skrell Consulting Sprint (1 week)",
-   "type": "digital",
+   "type": "service",
    "status": "live",
    "price_amount": 1500,
    "price_currency": "USD",
@@ -156,7 +164,8 @@
    "url": "https://aarucien.com/master-list/",
    "description": "One-week consulting sprint.",
    "delivery": {
-    "method": "gumroad-download"
+    "method": "service-engagement",
+    "note": "One-week service engagement after Gumroad checkout; not a file download."
    }
   }
  ],
@@ -167,7 +176,7 @@
    "merchant-of-record (Paddle; Lemon Squeezy with migration plan noted in research)",
    "Shopify store mirror (both storefronts, per Aaron's decision)"
   ],
-  "settled_rail": "Multi-rail launch in progress on 2026-11-17: PayPal form opened; no live Stripe buy link; Gumroad published and live since Nov 17, 2026 (re-verified Nov 21, 2026, 0 sales). The catalog entry remains authoritative for where a sale settles."
+  "settled_rail": "Gumroad is the settled rail: 7/7 listings published and live (re-verified Dec 14, 2026, 07:11 CT via Gumroad connector: sales [] = 0 sales, $0 earned). No live Stripe buy link. The catalog entry remains authoritative for where a sale settles."
  },
  "sitemap_url": "https://aarucien.com/sitemap.xml",
  "store": {
@@ -176,6 +185,6 @@
   "name": "Aarucien"
  },
  "updated": "2026-12-14",
- "version": "1.2.0",
+ "version": "1.2.1",
  "rung_count_live": 7
 }
