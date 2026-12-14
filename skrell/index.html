@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="/os/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/os/icons/icon-192.png">
 <title>Michael Skrell System — Bottleneck Quiz | Aarucien</title>
 <meta name="description" content="What is your bottleneck costing you per year? Take the 7-question quiz, get your measured annual loss and exact build order. Distribution first, one AI setup runs the company.">
 <link rel="canonical" href="https://aarucien.com/skrell/">
@@ -16,12 +18,12 @@
 <style>
 body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.55;background:#0b0b10;color:#f2f2f5}
 a{color:#ffd166}label{display:block;margin:14px 0 4px;font-weight:600}
-select,input{width:100%;padding:10px;border-radius:8px;border:1px solid #444;background:#16161f;color:#fff;box-sizing:border-box}
+select,input{width:100%;padding:10px;font-size:1rem;border-radius:8px;border:1px solid #444;background:#16161f;color:#fff;box-sizing:border-box}
 button{margin-top:20px;padding:14px 22px;border:0;border-radius:10px;background:#ffd166;color:#111;font-weight:700;font-size:1rem;cursor:pointer}
 .card{border:1px solid #333;border-radius:14px;padding:18px;margin:16px 0;background:#12121a}
 #result{display:none}.big{font-size:2rem;font-weight:800;color:#ffd166}
 .ladder li{margin:10px 0}
-</style></head><body>
+</style><style>:focus-visible{outline:3px solid currentColor;outline-offset:2px}</style></head><body>
 <p><a href="/">← Aarucien</a> · <a href="/clipy/">Clipy-Aarucien</a> · <a href="/catalog/">Catalog</a></p>
 <h1>What is your bottleneck costing you per year?</h1>
 <p>One AI setup runs the company. Distribution first, building second.
@@ -29,22 +31,22 @@ Take the 7-question bottleneck quiz — see what your manual work costs per year
 get the exact build order. Scoring is deterministic: same answers, same result, every time.</p>
 
 <form id="quiz">
-<label>1. Operator (run a business) or Builder (build products)?</label>
-<select name="role"><option>operator</option><option>builder</option></select>
-<label>2. Biggest bottleneck?</label>
-<select name="bottleneck"><option>leads</option><option>fulfillment</option><option>content</option>
+<label for="q-role">1. Operator (run a business) or Builder (build products)?</label>
+<select name="role" id="q-role"><option>operator</option><option>builder</option></select>
+<label for="q-bottleneck">2. Biggest bottleneck?</label>
+<select name="bottleneck" id="q-bottleneck"><option>leads</option><option>fulfillment</option><option>content</option>
 <option>systems</option><option>pricing</option><option>start_here</option></select>
-<label>3. Hours/week lost to manual work?</label>
-<input name="hours_lost" type="number" min="0" step="0.5" value="10" required>
-<label>4. Your hour worth ($)?</label>
-<input name="hourly_value" type="number" min="0" step="1" value="50" required>
-<label>5. Tools you already pay for (comma list)</label>
-<input name="tools" type="text" placeholder="e.g. Sheets, Gmail, Gumroad">
-<label>6. Monthly revenue band</label>
-<select name="revenue"><option>0</option><option>1-1k</option><option selected>1-10k</option>
+<label for="q-hours_lost">3. Hours/week lost to manual work?</label>
+<input name="hours_lost" id="q-hours_lost" type="number" min="0" step="0.5" value="10" required>
+<label for="q-hourly_value">4. Your hour worth ($)?</label>
+<input name="hourly_value" id="q-hourly_value" type="number" min="0" step="1" value="50" required>
+<label for="q-tools">5. Tools you already pay for (comma list)</label>
+<input name="tools" id="q-tools" type="text" placeholder="e.g. Sheets, Gmail, Gumroad">
+<label for="q-revenue">6. Monthly revenue band</label>
+<select name="revenue" id="q-revenue"><option>0</option><option>1-1k</option><option selected>1-10k</option>
 <option>10-100k</option><option>100k+</option></select>
-<label>7. AI use today</label>
-<select name="ai_level"><option>none</option><option>chat</option>
+<label for="q-ai_level">7. AI use today</label>
+<select name="ai_level" id="q-ai_level"><option>none</option><option>chat</option>
 <option>automations</option><option>agents</option></select>
 <button type="submit">Get my build order</button>
 </form>
@@ -105,4 +107,5 @@ document.getElementById("quiz").addEventListener("submit",function(e){
  r.scrollIntoView({behavior:"smooth"});
 });
 </script>
+<footer><p>Every rung, priced plain: <a href="/master-list/">the Master List</a> · <a href="/catalog/">Catalog</a> · <a href="/">Aarucien home</a></p></footer>
 </body></html>

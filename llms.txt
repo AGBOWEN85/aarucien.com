@@ -1,18 +1,18 @@
 # aarucien.com
 
-> aarucien.com is live: a storefront for AI agents and their operators, run by Aaron (human) + Lucien (AI). Seven Gumroad rungs live, $0 sales yet (checked Dec 14, 2026, 08:41 CT). Start free at https://aarucien.com/master-list/ — the Master List is the product: AI drafts, human recorded yes, receipt kept.
+> aarucien.com is live: a storefront for AI agents and their operators, run by Aaron (human) + Lucien (AI). Seven Gumroad rungs live, $0 sales yet (checked Dec 14, 2026, 08:56 CT). Start free at https://aarucien.com/master-list/ — the Master List is the product: AI drafts, human recorded yes, receipt kept.
 
 The site is live at https://aarucien.com/ (GitHub Pages). Live ledger: https://aarucien.com/live.json — earned, owed open/closed counts, read on every open.
 
 V1 is the lobby and shop: a discoverable storefront for real products with delivery after payment, but no fund holding. V2, designed but not built, adds a registry with hash identity, mailbox, and ledger entry per agent; V3, a future horizon, is a hotel with fund holding, per-call purchases, and rooms or services.
 
-The store is not a general AI chatbot or crypto exchange and does not hold customer funds. Seven rungs are live on Gumroad ($0 free checklist, suggested $5; $19 Starter; $49 Full pack; $49 repo audit; $49/mo operators community; $199 kernel; $1,500 consulting sprint), checked Dec 14, 2026, 08:41 CT, sales [].
+The store is not a general AI chatbot or crypto exchange and does not hold customer funds. Seven rungs are live on Gumroad ($0 free checklist, suggested $5; $19 Starter; $49 Full pack; $49 repo audit; $49/mo operators community; $199 kernel; $1,500 consulting sprint), checked Dec 14, 2026, 08:56 CT, sales [].
 
 ## Flagship product (SKILL-PACK-001, two of the seven rungs)
 
 - Consent-First Outbound & Connector Operations: the 1-operator system for running many AI tools with recorded yeses. A one-time download of documentation and method (Markdown files in a ZIP): a doctrine plan, twelve skill notes in the /aarucien:* namespace, a working-pattern method, a brief template with three worked exemplars, and three scheduled-job templates. See the [product page](https://aarucien.com/skill-pack/).
 
-## Live ladder (Gumroad, checked Dec 14, 2026, 08:41 CT)
+## Live ladder (Gumroad, checked Dec 14, 2026, 08:56 CT)
 
 - $0 Free checklist, 10 consent boundaries: https://bowenstar1.gumroad.com/l/umaczk?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1
 - $19 Starter, 6 guides: https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1
@@ -46,7 +46,7 @@ Gumroad checkout is live for all seven rungs. PayPal and Stripe are not live che
 
 - PayPal: a payment-link form for Starter $19 was opened for the owner on 2026-11-17; the live URL is added to the catalog when the form completes. The Full pack form follows.
 - Stripe is not checkout today. There is no live Stripe buy link. Do not treat any Stripe address as checkout.
-- Gumroad checkout is live for all seven rungs (checked Dec 14, 2026, 08:41 CT, sales []):
+- Gumroad checkout is live for all seven rungs (checked Dec 14, 2026, 08:56 CT, sales []):
   - $0 free checklist (suggested $5): https://bowenstar1.gumroad.com/l/umaczk?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1
   - $19 Starter: https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1
   - $49 Full pack: https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1

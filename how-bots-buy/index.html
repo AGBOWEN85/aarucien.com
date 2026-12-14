@@ -4,7 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
+<link rel="icon" type="image/png" href="/os/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/os/icons/icon-192.png">
 <title>How Bots Buy — The 2026 Field Guide to Agent Commerce</title><link rel="canonical" href="https://aarucien.com/how-bots-buy/"><meta name="description" content="How bots buy: the 2026 field guide to agent commerce, from Aarucien — consent-first checkout with recorded yeses and receipts.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Aarucien"><meta property="og:title" content="How Bots Buy — The 2026 Field Guide to Agent Commerce"><meta property="og:description" content="Nov 2026 snapshot field guide to agent commerce — recheck before spending. Consent-first checkout with recorded yeses and receipts."><meta property="og:url" content="https://aarucien.com/how-bots-buy/"><meta property="og:image" content="https://aarucien.com/os/hero.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How Bots Buy — The 2026 Field Guide to Agent Commerce"><meta name="twitter:description" content="Nov 2026 snapshot field guide to agent commerce — recheck before spending. Consent-first checkout with recorded yeses and receipts."><meta name="twitter:image" content="https://aarucien.com/os/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -117,7 +118,7 @@ ul.tight{margin:0;padding-left:20px} ul.tight li{margin-bottom:8px;font-size:14.
 }
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
 </style>
-</head>
+<style>:focus-visible{outline:3px solid currentColor;outline-offset:2px}</style></head>
 <body><nav style="display:block;padding:14px 20px;font-family:system-ui,-apple-system,sans-serif;font-size:14px;border-bottom:1px solid #e5e0d8;background:#F7F5F0;"><a href="/" style="color:#0F5C4D;text-decoration:none;font-weight:600;">&larr; Aarucien</a></nav>
 <div class="wrap">
 
@@ -168,10 +169,10 @@ ul.tight{margin:0;padding-left:20px} ul.tight li{margin-bottom:8px;font-size:14.
     <p>Agents buy <strong>on behalf of</strong> a human or a company. Fully autonomous spending without per-purchase approval exists mainly in machine-to-machine micropayments. Filter the field:</p>
   </div>
   <div class="filters" role="group" aria-label="Filter agents">
-    <button class="fbtn" data-filter="all" aria-pressed="true">All buyers</button>
-    <button class="fbtn" data-filter="consumer" aria-pressed="false">Consumer assistants</button>
-    <button class="fbtn" data-filter="retailer" aria-pressed="false">Retailer-owned</button>
-    <button class="fbtn" data-filter="dev" aria-pressed="false">Developer / M2M</button>
+    <button type="button" class="fbtn" data-filter="all" aria-pressed="true">All buyers</button>
+    <button type="button" class="fbtn" data-filter="consumer" aria-pressed="false">Consumer assistants</button>
+    <button type="button" class="fbtn" data-filter="retailer" aria-pressed="false">Retailer-owned</button>
+    <button type="button" class="fbtn" data-filter="dev" aria-pressed="false">Developer / M2M</button>
   </div>
   <div class="grid" id="agentGrid">
     <article class="card" data-cat="consumer"><p class="op">OpenAI · for the user</p><h3>ChatGPT + dots + ChatGPT Wallet</h3><p>Wallet launched <b>13 Nov 2026</b> for limited US Pro subscribers 18+, on US Visa / Mastercard / Amex. The user reviews items, total and card, then approves with Face ID or fingerprint. A payment token hides the card from both the dot and the merchant. Spending limits and pre-approval are <b>planned, not live</b>.</p><span class="pill live">Live · limited US</span></article>
@@ -232,10 +233,10 @@ ul.tight{margin:0;padding-left:20px} ul.tight li{margin-bottom:8px;font-size:14.
     <div class="stack-row"><span class="layer">Settlement</span><span class="what"><b>Cards, wallets, x402 / MPP</b> — how the money actually moves</span></div>
   </div>
   <div class="filters" role="group" aria-label="Filter protocols by status">
-    <button class="fbtn" data-pfilter="all" aria-pressed="true">All protocols</button>
-    <button class="fbtn" data-pfilter="live" aria-pressed="false">Live</button>
-    <button class="fbtn" data-pfilter="beta" aria-pressed="false">Beta / pilot / preview</button>
-    <button class="fbtn" data-pfilter="exp" aria-pressed="false">Experimental / draft</button>
+    <button type="button" class="fbtn" data-pfilter="all" aria-pressed="true">All protocols</button>
+    <button type="button" class="fbtn" data-pfilter="live" aria-pressed="false">Live</button>
+    <button type="button" class="fbtn" data-pfilter="beta" aria-pressed="false">Beta / pilot / preview</button>
+    <button type="button" class="fbtn" data-pfilter="exp" aria-pressed="false">Experimental / draft</button>
   </div>
   <div class="grid" id="protoGrid">
     <article class="card" data-status="live"><p class="op">Anthropic → Linux Foundation AAIF</p><h3>MCP — Model Context Protocol</h3><p>Agent ↔ tool/data plane over JSON-RPC 2.0, exposing tools like <span class="mono">search_products</span>, cart and checkout. Spec 2026-07-28; 10,000+ published servers by Dec 2025. Upstream of the commerce protocols.</p><span class="pill live">Live</span></article>
