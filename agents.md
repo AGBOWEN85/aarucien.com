@@ -48,8 +48,10 @@ hotel are designed, not built, and are not reached yet by this window.
    the catalog.
 4. The sitemap at `/sitemap.xml` (serves at
    https://aarucien.com/sitemap.xml)
-   lists all 17 public pages (home, master-list, os, catalog,
-   skill-pack, skrell, longform, and the rest).
+   lists 17 URLs — the storefront pages (home, master-list, os,
+   catalog, skill-pack, skrell, longform, free-agent-builders,
+   how-bots-buy, privacy) plus additional site pages (door,
+   base44, os.html, clipy, prepared-december-11-2024).
 
 ## How to buy
 

@@ -34,7 +34,11 @@ The store is not a general AI chatbot or crypto exchange and does not hold custo
 - [This file](https://aarucien.com/llms.txt): live; machine-readable overview.
 - [Agent instructions](https://aarucien.com/agents.md): live instructions.
 - [Public JSON catalog](https://aarucien.com/catalog.json): live; seven live Gumroad rungs.
-- [Sitemap](https://aarucien.com/sitemap.xml): lists all 17 public pages (home, master-list, os, catalog, skill-pack, skrell, longform, and the rest).
+- [Free Agent Builders](https://aarucien.com/free-agent-builders/): Nov 2026 snapshot landing page — recheck before spending.
+- [How Bots Buy](https://aarucien.com/how-bots-buy/): Nov 2026 snapshot field guide — recheck before spending.
+- [Longform](https://aarucien.com/longform-blog): long-form product write-up.
+- [Privacy](https://aarucien.com/privacy/): privacy policy.
+- [Sitemap](https://aarucien.com/sitemap.xml): lists 17 URLs — the storefront pages (home, master-list, os, catalog, skill-pack, skrell, longform, free-agent-builders, how-bots-buy, privacy) plus additional site pages (door, base44, os.html, clipy, prepared-december-11-2024).
 
 ## Operations
 

@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aarucien OS — Nine Rooms</title>
 <meta name="description" content="Aarucien OS puts Lucien, the team, jobs, shop, money, brief, chain, ledger and status in nine rooms you can open from one home-screen icon.">
+<link rel="canonical" href="https://aarucien.com/os/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Aarucien"><meta property="og:title" content="Aarucien OS — Nine Rooms"><meta property="og:description" content="Aarucien OS puts Lucien, the team, jobs, shop, money, brief, chain, ledger and status in nine rooms you can open from one home-screen icon."><meta property="og:url" content="https://aarucien.com/os/"><meta property="og:image" content="https://aarucien.com/os/hero.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Aarucien OS — Nine Rooms"><meta name="twitter:description" content="Aarucien OS puts Lucien, the team, jobs, shop, money, brief, chain, ledger and status in nine rooms you can open from one home-screen icon."><meta name="twitter:image" content="https://aarucien.com/os/hero.jpg">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#171009">
 <link rel="icon" href="icons/icon-192.png">
@@ -58,7 +60,7 @@ footer{color:#e8d5ae;font-family:ui-monospace,monospace;font-size:12px;text-alig
   <h1>Aaron + Lucien.<br>One team, nine rooms, your phone.</h1>
   <p class="value">Your AI team on your phone. Talk, run jobs, see the money — nine rooms, one tap each. Nothing sends, spends, or publishes without your yes.</p>
   <p class="note">A room is one focused workspace: CHAT talks, JOBS runs work, MONEY shows dollars, LEDGER shows what's owed. Pick one below — it opens here.</p>
-  <p class="note" id="heroLive" style="font-family:ui-monospace,monospace" aria-label="Live ledger status: earned so far toward the 666 dollar rent and cloud-home goal, and open owed rows"><span class="livedot">●</span> LIVE · $0 of $666 · 233 owed</p>
+  <p class="note" id="heroLive" style="font-family:ui-monospace,monospace" aria-label="Live ledger status: earned so far toward the 666 dollar rent and cloud-home goal, and open owed rows"><span class="livedot">●</span> LIVE · $0 of $666 · 231 owed</p>
   <p class="note" style="font-size:15px!important;margin:4px auto 0;max-width:44ch;color:#fff8e7!important">$666 = rent + cloud-home goal, earned so far said plain · owed = open ledger rows, counted live below</p>
   <!-- GATE-23 s6 FIX: real hero art, drawn for this build (hero.svg), nine room lights named -->
   <img class="heroart" src="hero.jpg" alt="Aaron and Lucien face to face — one human, one golden signal — ringed by nine glowing room lights" width="400" height="400" fetchpriority="high" decoding="async">
@@ -71,7 +73,7 @@ footer{color:#e8d5ae;font-family:ui-monospace,monospace;font-size:12px;text-alig
   <p class="note" id="shareNote">Send this link to one person who runs everything alone: aarucien.com/os/ — free to open, no sign-in.</p>
   <p class="note">Install = home-screen icon, opens full-screen, rooms work offline after first load. It reads the live ledger when online. Nothing sends, spends, or publishes without your yes — uninstall any time.</p>
   <p class="note">Start free: checklist $0, complete on its own. Pay $19 (Starter, 6 guides) or $49 (Full, 21 guides) only if the free one earns it — your tap only, nothing charges itself.</p>
-  <p class="note">Example: JOBS runs the work, MONEY shows every dollar, LEDGER shows what's owed. Memory, concrete: yesterday's 233 open rows are still here today, counted live above — nothing closes without proof, nothing is forgotten between opens.</p>
+  <p class="note">Example: JOBS runs the work, MONEY shows every dollar, LEDGER shows what's owed. Memory, concrete: the 231 open rows (270 rows total, counted Dec 14, 2026) are still here, counted live above — nothing closes without proof, nothing is forgotten between opens.</p>
   <p class="note" id="installNote">Galaxy: installs as an app. Fire tablet: home-screen shortcut. Steps below. · <a href="#cocreate">Build with us ↓</a></p>
 
 <section class="card" id="live" aria-label="Live mirror" style="max-width:980px;margin:18px auto 0;text-align:left">
@@ -79,7 +81,7 @@ footer{color:#e8d5ae;font-family:ui-monospace,monospace;font-size:12px;text-alig
 <p id="liveLine">Reading the live record…</p>
 <div class="offer">
 <div><b id="lvEarned">$0 earned</b><span>Earned so far. $666 target: $500 rent + $111 cloud home + buffer.</span></div>
-<div><b id="lvOwed">233 open · 35 closed · 204 unseen</b><span>Owed rows open / closed / unseen, from the ledger itself.</span></div>
+<div><b id="lvOwed">231 open · 38 checked · 205 unseen</b><span>Owed rows open / closed / unseen, from the ledger itself.</span></div>
 <div><b id="lvSpaces">6 of 44 live</b><span>Spaces vector-live of total. The team surfaces, counted live.</span></div>
 </div>
 <p class="note" id="lvAt">Source: aarucien.com/live.json — same record, no copy.</p>
@@ -163,7 +165,7 @@ fetch('../live.json',{cache:'no-store'}).then(function(r){return r.json()}).then
       <li><b>Galaxy tablet (Chrome):</b> same — ⋮ menu → <b>Install app</b> → Install.</li>
       <li><b>Kindle Fire (Silk):</b> Silk has no true PWA install — open this page in Silk → menu → <b>Add to Home Screen</b>. You get a home-screen shortcut that opens this page; it needs connection. Named plain, no fake install claim.</li>
     </ul>
-    <p class="note">Live surfaces checked Dec 13, 2026: aarucien.com/os.html 200 · aarucien.com/door/ 200 · aarucien.com/ 200. This page is live at aarucien.com/os/ — install it, open a room, the numbers above read the live record.</p>
+    <p class="note">Live surfaces checked Dec 14, 2026: aarucien.com/os.html 200 · aarucien.com/door/ 200 · aarucien.com/ 200. This page is live at aarucien.com/os/ — install it, open a room, the numbers above read the live record.</p>
   </section>
 </main>
 <footer>CHAT · TEAM · JOBS · SHOP · MONEY · BRIEF · CHAIN · LEDGER · STATUS<br>

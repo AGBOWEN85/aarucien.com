@@ -1,7 +1,7 @@
 {
   "schema": "aarucien-live-state/1",
-  "asOfCt": "2026-12-14T07:26:00-06:00",
-  "asOfUtc": "2026-12-14T13:26:00Z",
+  "asOfCt": "2026-12-14T08:11:00-06:00",
+  "asOfUtc": "2026-12-14T14:11:00Z",
   "asOfEpochMs": 1797254760000,
   "source": "aarucien-vm",
   "earnedUsd": 0,
@@ -20,10 +20,10 @@
   },
   "gumroadSales": [],
   "owed": {
-    "open": 230,
+    "open": 231,
     "closed": 38,
-    "unseen": 204,
-    "total": 269
+    "unseen": 205,
+    "total": 270
   },
   "agentsMoving": 39,
   "agentsTotal": 41,
