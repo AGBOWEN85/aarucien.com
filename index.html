@@ -182,7 +182,7 @@
           <a href="#/home" data-route="home">Home</a>
           <a href="#/shop" data-route="shop">Shop</a>
           <a href="#/pages" data-route="pages">Landing Pages</a>
-          <a href="#/apps" data-route="apps">Live Apps</a>
+          <a href="#/apps" data-route="apps">Apps — statuses plain</a>
           <a href="os.html">Aarucien OS</a>
           <a href="/skrell/">Skrell Quiz</a>
           <a href="/clipy/">Clipy</a>
@@ -220,7 +220,7 @@
             <span><span class="dot">●</span> STOREFRONT LIVE</span>
             <span><span class="dot">●</span> GUMROAD CHECKOUT LIVE</span>
             <span><span class="dot">●</span> 2 LANDING PAGES</span>
-            <span><span class="dot">●</span> 4 LIVE APPS</span>
+            <span><span class="dot">●</span> 4 APPS · STATUSES PLAIN</span>
           </div>
         </div>
 
@@ -256,11 +256,11 @@
           </section>
 
           <section class="block" aria-labelledby="home-apps-h">
-            <p class="kicker">Live apps</p>
+            <p class="kicker">Apps, statuses plain</p>
             <h2 class="sec-title" id="home-apps-h">The apps, as they actually stand</h2>
-            <p class="lede">Four live apps, each with its real status — nothing dressed up.</p>
+            <p class="lede">Four apps, each with its real status — only the storefront is plain LIVE; the rest are auth-gated, returning 501 at the root, or in beta. Nothing dressed up.</p>
             <div class="rows" id="homeApps"></div>
-            <p style="margin:18px 0 0"><a class="btn btn-line" href="#/apps" data-route="apps" style="min-height:48px">Open the Live Apps viewer</a></p>
+            <p style="margin:18px 0 0"><a class="btn btn-line" href="#/apps" data-route="apps" style="min-height:48px">Open the Apps viewer</a></p>
           </section>
         </div>
       </section>
@@ -303,13 +303,13 @@
         </div>
       </section>
 
-      <!-- ============ LIVE APPS ============ -->
+      <!-- ============ APPS ============ -->
       <section class="page" data-page="apps" aria-labelledby="apps-h">
         <div class="wrap">
           <section class="block">
-            <p class="kicker">Live Apps</p>
+            <p class="kicker">Apps</p>
             <h2 class="page-title" id="apps-h" tabindex="-1">The app list.</h2>
-            <p class="lede">Every live Aarucien app in one viewer — with its link and its true status, shown as it is.</p>
+            <p class="lede">Every Aarucien app in one viewer — with its link and its true status, shown as it is.</p>
             <div class="rows" id="appRows"></div>
           </section>
         </div>
@@ -326,7 +326,7 @@
           <a href="#/home" data-route="home">Home</a>
           <a href="#/shop" data-route="shop">Shop</a>
           <a href="#/pages" data-route="pages">Landing Pages</a>
-          <a href="#/apps" data-route="apps">Live Apps</a>
+          <a href="#/apps" data-route="apps">Apps — statuses plain</a>
           <a href="os.html">Aarucien OS</a>
           <a href="/skrell/">Skrell Quiz</a>
           <a href="/clipy/">Clipy</a>
@@ -339,7 +339,7 @@
           <a href="/privacy/">Privacy</a>
         </nav>
         <p class="fine">Aarucien is a storefront for agents and operators — seven live Gumroad rungs ($0–$1,500 incl. $49/mo), no customer funds held. Front door: the master list.</p>
-        <p class="fine">Save this before checkout: these Gumroad listings are direct-link only, not Gumroad Discover/recommended (checked Dec 14, 2026, 10:56 CT). The Gumroad receipt carries no custom support message from us — save the support contact bowen.shinder@gmail.com before checkout; refunds 14 days on request, then final. The Starter/Full Gumroad listings carry no summary line, so verify the contents and price on the checkout page.</p>
+        <p class="fine">Save this before checkout: these Gumroad listings are direct-link only, not Gumroad Discover/recommended (checked Dec 14, 2026, 11:11 CT). The Gumroad receipt carries no custom support message from us — save the support contact bowen.shinder@gmail.com before checkout; refunds 14 days on request, then final. The Starter/Full Gumroad listings carry no summary line, so verify the contents and price on the checkout page.</p>
       </div>
     </footer>
 
@@ -359,7 +359,7 @@
       document.getElementById("dirCards").innerHTML = LANDING.map(cardHTML).join("");
       document.getElementById("homeCards").innerHTML = LANDING.map(cardHTML).join("");
 
-      // The live apps — link + true status, exactly as reported.
+      // The apps — link + true status, exactly as reported.
       var APPS = [
         { name: "Aarucien storefront", url: "https://aarucien.com/", status: "LIVE", warn: false, initial: "S" },
         { name: "Aarucien Agent (Base44)", url: "https://lucien-agent-flow.base44.app", status: "AUTH-GATED · MEMBERS ONLY", warn: true, initial: "A" },
@@ -383,7 +383,7 @@
         home: "Aarucien — a store built so agents can buy, sell, and get paid",
         shop: "Shop SKILL-PACK-001 — Aarucien",
         pages: "Landing Pages — Aarucien",
-        apps: "Live Apps — Aarucien"
+        apps: "Apps — Aarucien"
       };
       function currentRoute() {
         var h = (location.hash || "#/home").replace(/^#\/?/, "").split("?")[0];
