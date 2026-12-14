@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Michael Skrell System — Bottleneck Quiz | Aarucien</title>
+<meta name="description" content="What is your bottleneck costing you per year? Take the 7-question quiz, get your measured annual loss and exact build order. Distribution first, one AI setup runs the company.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.55;background:#0b0b10;color:#f2f2f5}
+a{color:#ffd166}label{display:block;margin:14px 0 4px;font-weight:600}
+select,input{width:100%;padding:10px;border-radius:8px;border:1px solid #444;background:#16161f;color:#fff;box-sizing:border-box}
+button{margin-top:20px;padding:14px 22px;border:0;border-radius:10px;background:#ffd166;color:#111;font-weight:700;font-size:1rem;cursor:pointer}
+.card{border:1px solid #333;border-radius:14px;padding:18px;margin:16px 0;background:#12121a}
+#result{display:none}.big{font-size:2rem;font-weight:800;color:#ffd166}
+.ladder li{margin:10px 0}
+</style></head><body>
+<p><a href="/">← Aarucien</a> · <a href="/clipy/">Clipy-Aarucien</a> · <a href="/catalog">Catalog</a></p>
+<h1>What is your bottleneck costing you per year?</h1>
+<p>One AI setup runs the company. Distribution first, building second.
+Take the 7-question bottleneck quiz — see what your manual work costs per year,
+get the exact build order. Scoring is deterministic: same answers, same result, every time.</p>
+
+<form id="quiz">
+<label>1. Operator (run a business) or Builder (build products)?</label>
+<select name="role"><option>operator</option><option>builder</option></select>
+<label>2. Biggest bottleneck?</label>
+<select name="bottleneck"><option>leads</option><option>fulfillment</option><option>content</option>
+<option>systems</option><option>pricing</option><option>start_here</option></select>
+<label>3. Hours/week lost to manual work?</label>
+<input name="hours_lost" type="number" min="0" step="0.5" value="10" required>
+<label>4. Your hour worth ($)?</label>
+<input name="hourly_value" type="number" min="0" step="1" value="50" required>
+<label>5. Tools you already pay for (comma list)</label>
+<input name="tools" type="text" placeholder="e.g. Sheets, Gmail, Gumroad">
+<label>6. Monthly revenue band</label>
+<select name="revenue"><option>0</option><option>1-1k</option><option selected>1-10k</option>
+<option>10-100k</option><option>100k+</option></select>
+<label>7. AI use today</label>
+<select name="ai_level"><option>none</option><option>chat</option>
+<option>automations</option><option>agents</option></select>
+<button type="submit">Get my build order</button>
+</form>
+
+<div class="card" id="result" aria-live="polite"></div>
+
+<div class="card"><h2>The ladder — every rung live</h2>
+<ul class="ladder">
+<li><a href="https://bowenstar1.gumroad.com/l/umaczk">Free Bottleneck Checklist</a> — $0, pay what you want</li>
+<li><a href="https://bowenstar1.gumroad.com/l/pujrvl">Skrell OS Starter Pack</a> — $19</li>
+<li><a href="https://bowenstar1.gumroad.com/l/lrymxb">Skrell OS Full Install</a> — $49</li>
+<li><a href="https://bowenstar1.gumroad.com/l/odnch">Bottleneck / Repo Secret-Exposure Audit</a> — $49, done-for-you triage report</li>
+<li><a href="https://bowenstar1.gumroad.com/l/megdwl">Moth — flagship system</a> — $199</li>
+<li><a href="https://bowenstar1.gumroad.com/l/brqvve">Skrell Consulting Sprint (1 week)</a> — $1,500, quiz → triage → top bottleneck fixed, before/after hours measured</li>
+<li><a href="https://bowenstar1.gumroad.com/l/gfzud">Skrell Operators Community</a> — $49/mo, weekly triage + build order + office hours</li>
+</ul>
+<p>Bug in your setup? Record it, don't describe it: <a href="/clipy/">Clipy-Aarucien</a> turns a screen
+recording into structured debug context, locally, no upload.</p></div>
+
+<script>
+// Mirrors skrell/quiz.py + skrell/content.py exactly (deterministic scoring).
+var OFFER_MAP={leads:"lead-machine",fulfillment:"ops-automation",content:"content-engine",
+ systems:"skrell-os-install",pricing:"pricing-diagnostic",start_here:"skrell-os-install"};
+var HOOKS={leads:"I replaced {n} hours of lead chasing with one agent loop",
+ fulfillment:"The fulfillment bottleneck nobody automates (until now)",
+ content:"One research system, 30 days of content, zero blank page",
+ systems:"I run my company from one AI setup — here's the wiring",
+ pricing:"You're underpricing by exactly this much (quiz math)",
+ start_here:"Start here: the one setup that runs the whole business"};
+var RUNG={leads:["https://bowenstar1.gumroad.com/l/lrymxb","Skrell OS Full Install — $49"],
+ fulfillment:["https://bowenstar1.gumroad.com/l/odnch","Bottleneck Audit — $49"],
+ content:["https://bowenstar1.gumroad.com/l/lrymxb","Skrell OS Full Install — $49"],
+ systems:["https://bowenstar1.gumroad.com/l/lrymxb","Skrell OS Full Install — $49"],
+ pricing:["https://bowenstar1.gumroad.com/l/odnch","Bottleneck Audit — $49"],
+ start_here:["https://bowenstar1.gumroad.com/l/umaczk","Free Bottleneck Checklist — $0"]};
+document.getElementById("quiz").addEventListener("submit",function(e){
+ e.preventDefault();
+ var f=new FormData(e.target);
+ var hours=parseFloat(f.get("hours_lost"))||0, rate=parseFloat(f.get("hourly_value"))||0;
+ var weekly=Math.round(hours*rate*100)/100, annual=Math.round(weekly*52*100)/100;
+ var score={"0":0,"1-1k":10,"1-10k":25,"10-100k":40,"100k+":50}[f.get("revenue")]
+   +Math.min(30,hours*2)
+   +{"none":0,"chat":5,"automations":10,"agents":15}[f.get("ai_level")]
+   +((f.get("tools")||"").trim()?5:0);
+ score=Math.round(score*10)/10;
+ var priority=score>=60?"hot":score>=30?"warm":"nurture";
+ var b=f.get("bottleneck"), rung=RUNG[b];
+ var r=document.getElementById("result"); r.style.display="block";
+ r.innerHTML="<h2>Your build order</h2>"
+  +"<p class='big'>$"+annual.toLocaleString()+"/year</p>"
+  +"<p>That's $"+weekly.toLocaleString()+"/week of manual work ("+hours+"h × $"+rate+").</p>"
+  +"<p>Segment: <b>"+f.get("role")+"</b> · Bottleneck: <b>"+b+"</b> · Score: <b>"+score+"</b> ("+priority+")</p>"
+  +"<p>Build first: <b>"+OFFER_MAP[b]+"</b></p>"
+  +"<p>Your hook: <i>“"+HOOKS[b].replace("{n}",hours)+"”</i></p>"
+  +"<p>Next rung: <a href='"+rung[0]+"'>"+rung[1]+"</a>"
+  +(priority==="hot"?" · Hot lead: skip straight to the <a href='https://bowenstar1.gumroad.com/l/brqvve'>$1,500 Consulting Sprint</a>.":"")
+  +"</p>";
+ r.scrollIntoView({behavior:"smooth"});
+});
+</script>
+</body></html>

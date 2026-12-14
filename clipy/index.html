@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clipy-Aarucien — Show the bug, locally | Aarucien</title>
+<meta name="description" content="Screen recording to structured debug context for Claude Code: frames, clicks, timestamps, local transcription. No upload. Local only.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.55;background:#0b0b10;color:#f2f2f5}
+a{color:#ffd166}code,pre{background:#16161f;border-radius:8px}pre{padding:14px;overflow-x:auto}
+.card{border:1px solid #333;border-radius:14px;padding:18px;margin:16px 0;background:#12121a}
+li{margin:10px 0}
+</style></head><body>
+<p><a href="/">← Aarucien</a> · <a href="/skrell/">Michael Skrell System quiz</a> · <a href="/catalog">Catalog</a></p>
+<h1>Clipy-Aarucien — show the bug, locally</h1>
+<p>Stop describing bugs. Record them. Clipy-Aarucien turns a screen recording into
+structured debug context your coding agent can act on: frames + clicks/pointer/timestamps +
+local transcription (FFmpeg + faster-whisper), merged into one deterministic timeline
+with sha256 provenance. <b>No upload. Local only.</b></p>
+
+<div class="card"><h2>Use it</h2>
+<pre>python3 -m clipy recording.mp4 --events events.arec.json --out out --fps 1
+# -&gt; out/DEBUG-CONTEXT.md   (paste into Claude Code)
+# -&gt; out/debug-context.json, out/frames/*.png, out/audio.wav</pre>
+<p>Events sidecar (AREC shape):
+<code>{"events":[{"t_ms":1500,"type":"click","x":100,"y":80,"label":"Save"}]}</code></p>
+<p>Honest transcript-engine labeling: the output names exactly which engine produced
+the transcript — never a silent guess.</p></div>
+
+<div class="card"><h2>Get it / get help</h2>
+<ul>
+<li><a href="https://bowenstar1.gumroad.com/l/umaczk">Free AI Agent Ops Checklist</a> — $0, start here</li>
+<li><a href="/skrell/">Bottleneck quiz</a> — what is the bug costing you per year?</li>
+<li><a href="https://bowenstar1.gumroad.com/l/odnch">Repo Secret-Exposure Audit + bug-context pack</a> — $49</li>
+<li><a href="https://bowenstar1.gumroad.com/l/megdwl">Moth — flagship deep debug/audit</a> — $199</li>
+<li><a href="https://bowenstar1.gumroad.com/l/brqvve">Skrell Consulting Sprint</a> — $1,500: you record the bugs, we return fixes with debug-context receipts</li>
+<li><a href="https://bowenstar1.gumroad.com/l/gfzud">Skrell Operators Community</a> — $49/mo</li>
+</ul></div>
+</body></html>
