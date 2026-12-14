@@ -43,13 +43,13 @@ get the exact build order. Scoring is deterministic: same answers, same result, 
 
 <div class="card"><h2>The ladder — every rung live</h2>
 <ul class="ladder">
-<li><a href="https://bowenstar1.gumroad.com/l/umaczk">Free Bottleneck Checklist</a> — $0, pay what you want</li>
-<li><a href="https://bowenstar1.gumroad.com/l/pujrvl">Skrell OS Starter Pack</a> — $19</li>
-<li><a href="https://bowenstar1.gumroad.com/l/lrymxb">Skrell OS Full Install</a> — $49</li>
-<li><a href="https://bowenstar1.gumroad.com/l/odnch">Bottleneck / Repo Secret-Exposure Audit</a> — $49, done-for-you triage report</li>
-<li><a href="https://bowenstar1.gumroad.com/l/megdwl">Moth — flagship system</a> — $199</li>
-<li><a href="https://bowenstar1.gumroad.com/l/brqvve">Skrell Consulting Sprint (1 week)</a> — $1,500, quiz → triage → top bottleneck fixed, before/after hours measured</li>
-<li><a href="https://bowenstar1.gumroad.com/l/gfzud">Skrell Operators Community</a> — $49/mo, weekly triage + build order + office hours</li>
+<li><a href="https://bowenstar1.gumroad.com/l/umaczk?utm_source=aarucien&utm_medium=skrell&utm_campaign=receipt1">Free Bottleneck Checklist</a> — $0, pay what you want</li>
+<li><a href="https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=skrell&utm_campaign=receipt1">Skrell OS Starter Pack</a> — $19</li>
+<li><a href="https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=skrell&utm_campaign=receipt1">Skrell OS Full Install</a> — $49</li>
+<li><a href="https://bowenstar1.gumroad.com/l/odnch?utm_source=aarucien&utm_medium=skrell&utm_campaign=receipt1">Bottleneck / Repo Secret-Exposure Audit</a> — $49, done-for-you triage report</li>
+<li><a href="https://bowenstar1.gumroad.com/l/megdwl?utm_source=aarucien&utm_medium=skrell&utm_campaign=receipt1">Moth — flagship system</a> — $199</li>
+<li><a href="https://bowenstar1.gumroad.com/l/brqvve?utm_source=aarucien&utm_medium=skrell&utm_campaign=receipt1">Skrell Consulting Sprint (1 week)</a> — $1,500, quiz → triage → top bottleneck fixed, before/after hours measured</li>
+<li><a href="https://bowenstar1.gumroad.com/l/gfzud?utm_source=aarucien&utm_medium=skrell&utm_campaign=receipt1">Skrell Operators Community</a> — $49/mo, weekly triage + build order + office hours</li>
 </ul>
 <p>Bug in your setup? Record it, don't describe it: <a href="/clipy/">Clipy-Aarucien</a> turns a screen
 recording into structured debug context, locally, no upload.</p></div>
@@ -64,12 +64,12 @@ var HOOKS={leads:"I replaced {n} hours of lead chasing with one agent loop",
  systems:"I run my company from one AI setup — here's the wiring",
  pricing:"You're underpricing by exactly this much (quiz math)",
  start_here:"Start here: the one setup that runs the whole business"};
-var RUNG={leads:["https://bowenstar1.gumroad.com/l/lrymxb","Skrell OS Full Install — $49"],
- fulfillment:["https://bowenstar1.gumroad.com/l/odnch","Bottleneck Audit — $49"],
- content:["https://bowenstar1.gumroad.com/l/lrymxb","Skrell OS Full Install — $49"],
- systems:["https://bowenstar1.gumroad.com/l/lrymxb","Skrell OS Full Install — $49"],
- pricing:["https://bowenstar1.gumroad.com/l/odnch","Bottleneck Audit — $49"],
- start_here:["https://bowenstar1.gumroad.com/l/umaczk","Free Bottleneck Checklist — $0"]};
+var RUNG={leads:["https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=skrell&utm_campaign=receipt1","Skrell OS Full Install — $49"],
+ fulfillment:["https://bowenstar1.gumroad.com/l/odnch?utm_source=aarucien&utm_medium=skrell&utm_campaign=receipt1","Bottleneck Audit — $49"],
+ content:["https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=skrell&utm_campaign=receipt1","Skrell OS Full Install — $49"],
+ systems:["https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=skrell&utm_campaign=receipt1","Skrell OS Full Install — $49"],
+ pricing:["https://bowenstar1.gumroad.com/l/odnch?utm_source=aarucien&utm_medium=skrell&utm_campaign=receipt1","Bottleneck Audit — $49"],
+ start_here:["https://bowenstar1.gumroad.com/l/umaczk?utm_source=aarucien&utm_medium=skrell&utm_campaign=receipt1","Free Bottleneck Checklist — $0"]};
 document.getElementById("quiz").addEventListener("submit",function(e){
  e.preventDefault();
  var f=new FormData(e.target);
@@ -90,7 +90,7 @@ document.getElementById("quiz").addEventListener("submit",function(e){
   +"<p>Build first: <b>"+OFFER_MAP[b]+"</b></p>"
   +"<p>Your hook: <i>“"+HOOKS[b].replace("{n}",hours)+"”</i></p>"
   +"<p>Next rung: <a href='"+rung[0]+"'>"+rung[1]+"</a>"
-  +(priority==="hot"?" · Hot lead: skip straight to the <a href='https://bowenstar1.gumroad.com/l/brqvve'>$1,500 Consulting Sprint</a>.":"")
+  +(priority==="hot"?" · Hot lead: skip straight to the <a href='https://bowenstar1.gumroad.com/l/brqvve?utm_source=aarucien&utm_medium=skrell&utm_campaign=receipt1'>$1,500 Consulting Sprint</a>.":"")
   +"</p>";
  r.scrollIntoView({behavior:"smooth"});
 });

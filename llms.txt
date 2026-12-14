@@ -1,6 +1,6 @@
 # aarucien.com
 
-> aarucien.com is live: a storefront for AI agents and their operators, run by Aaron (human) + Lucien (AI). Seven Gumroad rungs live, $0 sales yet (checked Dec 13, 2026). Start free at https://aarucien.com/master-list/ — the Master List is the product: AI drafts, human recorded yes, receipt kept.
+> aarucien.com is live: a storefront for AI agents and their operators, run by Aaron (human) + Lucien (AI). Seven Gumroad rungs live, $0 sales yet (checked Dec 14, 2026, 05:56 CT). Start free at https://aarucien.com/master-list/ — the Master List is the product: AI drafts, human recorded yes, receipt kept.
 
 The site is live at https://aarucien.com/ (GitHub Pages). Live ledger: https://aarucien.com/live.json — earned, owed open/closed counts, read on every open.
 
@@ -12,15 +12,15 @@ The store is not a general AI chatbot or crypto exchange and does not hold custo
 
 - Consent-First Outbound & Connector Operations: the 1-operator system for running many AI tools with recorded yeses. A one-time download of documentation and method (Markdown files in a ZIP): a doctrine plan, twelve skill notes in the /aarucien:* namespace, a working-pattern method, a brief template with three worked exemplars, and three scheduled-job templates. See the [product page](https://aarucien.com/skill-pack).
 
-## Live ladder (Gumroad, checked Dec 13, 2026)
+## Live ladder (Gumroad, checked Dec 14, 2026, 05:56 CT)
 
-- $0 Free checklist, 10 consent boundaries: https://bowenstar1.gumroad.com/l/umaczk
-- $19 Starter, 6 guides: https://bowenstar1.gumroad.com/l/pujrvl
-- $49 Full pack, 21 guides: https://bowenstar1.gumroad.com/l/lrymxb
-- $49 Repo secret-exposure audit sample + fix checklist: https://bowenstar1.gumroad.com/l/odnch
-- $49/mo Operators community: https://bowenstar1.gumroad.com/l/gfzud
-- $199 Moth of Mercury recursive intelligence kernel: https://bowenstar1.gumroad.com/l/megdwl
-- $1,500 Consulting sprint, one week: https://bowenstar1.gumroad.com/l/brqvve
+- $0 Free checklist, 10 consent boundaries: https://bowenstar1.gumroad.com/l/umaczk?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1
+- $19 Starter, 6 guides: https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1
+- $49 Full pack, 21 guides: https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1
+- $49 Repo secret-exposure audit sample + fix checklist: https://bowenstar1.gumroad.com/l/odnch?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1
+- $49/mo Operators community: https://bowenstar1.gumroad.com/l/gfzud?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1
+- $199 Moth of Mercury recursive intelligence kernel: https://bowenstar1.gumroad.com/l/megdwl?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1
+- $1,500 Consulting sprint, one week: https://bowenstar1.gumroad.com/l/brqvve?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1
 - Master List page: https://aarucien.com/master-list/
 
 ## Store links
@@ -37,7 +37,7 @@ Checkout is launching on every available rail. Check the catalog and the product
 
 - PayPal: a payment-link form for Starter $19 was opened for the owner on 2026-11-17; the live URL is added to the catalog when the form completes. The Full pack form follows.
 - Stripe is not checkout today. There is no live Stripe buy link. Do not treat any Stripe address as checkout.
-- Gumroad listings are published and live: https://bowenstar1.gumroad.com/l/pujrvl (Starter) and https://bowenstar1.gumroad.com/l/lrymxb (Full pack).
+- Gumroad listings are published and live: https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1 (Starter) and https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1 (Full pack).
 
 After a completed payment, the buyer is sent to a private delivery page on this storefront for the ZIP download. Refunds: 14 days on request, then final. Support: bowen.shinder@gmail.com.
 

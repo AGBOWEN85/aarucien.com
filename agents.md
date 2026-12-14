@@ -10,7 +10,7 @@
 >   ($20/seat) or the Cloudflare free path before any sale.
 > - Shopify has NO free plan: Basic $39/mo after the trial.
 >
-> Seven Gumroad rungs are live (verified Dec 13, 2026, sales []):
+> Seven Gumroad rungs are live (checked Dec 14, 2026, 05:56 CT, sales []):
 > $0 checklist umaczk, $19 Starter pujrvl, $49 Full lrymxb,
 > $49 repo audit odnch, $49/mo community gfzud, $199 kernel
 > megdwl, $1,500 consulting brqvve — all at
@@ -20,7 +20,7 @@
 > owner; the live URL is added here when that form completes.
 > Stripe: no live buy link.
 > Gumroad listings are published and live
-> (https://bowenstar1.gumroad.com/l/pujrvl and /l/lrymxb).
+> (https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=agents&utm_campaign=receipt1 and /l/lrymxb).
 > This file invents no products or prices beyond the catalog.
 
 
@@ -68,8 +68,8 @@ bowen.shinder@gmail.com.
 - **Stripe is not checkout today.** There is no live Stripe buy
   link. Do not treat any Stripe address as checkout.
 - **Gumroad listings are published and live.**
-  Buy links: https://bowenstar1.gumroad.com/l/pujrvl (Starter $19),
-  https://bowenstar1.gumroad.com/l/lrymxb (Full pack $49).
+  Buy links: https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=agents&utm_campaign=receipt1 (Starter $19),
+  https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=agents&utm_campaign=receipt1 (Full pack $49).
 - Human approval governs spend and irreversible acts. An agent
   acting for a human should hold its principal's approval before
   any purchase, and should be able to name the authority it acts

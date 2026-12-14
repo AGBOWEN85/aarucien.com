@@ -1,5 +1,5 @@
 {
- "_status": "Seven Gumroad rungs live and published (verified Dec 13, 2026 via Gumroad connector: 7/7 published, sales [] = $0 earned). Start free at https://aarucien.com/master-list/ . Checkout is Gumroad; no live Stripe buy link. Prices USD.",
+ "_status": "Seven Gumroad rungs live and published (checked Dec 14, 2026, 05:56 CT via Gumroad connector: 7/7 published, sales [] = $0 earned). Start free at https://aarucien.com/master-list/ . Checkout is Gumroad; no live Stripe buy link. Prices USD.",
  "_traps": [
   "Vercel Hobby is NON-COMMERCIAL only: selling needs Vercel Pro ($20/seat) or the Cloudflare free path before any sale.",
   "Shopify has NO free plan: Basic $39/mo after the trial."
@@ -11,9 +11,9 @@
   "note": "Do not treat any Stripe address as checkout. Gumroad listings are published and live \u2014 the Gumroad URLs below are buyable. PayPal becomes checkout when the live link is written into this catalog and onto the product page.",
   "rails": {
    "gumroad": {
-    "full_draft": "https://bowenstar1.gumroad.com/l/lrymxb",
+    "full_draft": "https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
     "note": "Listings are published and live (verified Nov 21, 2026 via the Gumroad connector: both published: true, 0 sales). The starter_draft/full_draft key names are retained for compatibility \u2014 these URLs are the live published listings, not drafts. Buy on Gumroad via the tier checkout_url values below.",
-    "starter_draft": "https://bowenstar1.gumroad.com/l/pujrvl",
+    "starter_draft": "https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
     "status": "live"
    },
    "paypal": {
@@ -39,7 +39,7 @@
     "researched_source": "Graphed (graphed.com)"
    },
    "checkout_url": "https://aarucien.com/skill-pack",
-   "checkout_url_note": "Product page carries rail status and live Gumroad buy links: Starter https://bowenstar1.gumroad.com/l/pujrvl, Full pack https://bowenstar1.gumroad.com/l/lrymxb. PayPal first, then Stripe if a live account is authorized.",
+   "checkout_url_note": "Product page carries rail status and live Gumroad buy links: Starter https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1, Full pack https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1. PayPal first, then Stripe if a live account is authorized.",
    "delivery": {
     "deliverable_type": "ZIP download: Markdown documentation + method (24 files: 21 assets + README + MANIFEST + TERMS)",
     "fulfillment_endpoint": "after-payment page on the storefront (unguessable path; not listed in this catalog)",
@@ -66,8 +66,8 @@
     {
      "asset_count": 6,
      "billing": "one-time",
-     "checkout_note": "Live on Gumroad: https://bowenstar1.gumroad.com/l/pujrvl \u2014 buyable now. PayPal Starter form opened for the owner; live URL pending form completion.",
-     "checkout_url": "https://bowenstar1.gumroad.com/l/pujrvl",
+     "checkout_note": "Live on Gumroad: https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1 \u2014 buyable now. PayPal Starter form opened for the owner; live URL pending form completion.",
+     "checkout_url": "https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
      "contents": "Doctrine plan + 4 consent-first outbound skills (/aarucien:outbound-agent, /aarucien:enrich-linkedin-engagers, /aarucien:post-engagers, /aarucien:enrichment-tables) + brief template.",
      "id": "SKILL-PACK-001-STARTER",
      "name": "Starter",
@@ -77,8 +77,8 @@
     {
      "asset_count": 21,
      "billing": "one-time",
-     "checkout_note": "Live on Gumroad: https://bowenstar1.gumroad.com/l/lrymxb \u2014 buyable now. Full pack PayPal form follows the Starter link. Stripe is blocked (see checkout.rails.stripe).",
-     "checkout_url": "https://bowenstar1.gumroad.com/l/lrymxb",
+     "checkout_note": "Live on Gumroad: https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1 \u2014 buyable now. Full pack PayPal form follows the Starter link. Stripe is blocked (see checkout.rails.stripe).",
+     "checkout_url": "https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
      "contents": "All 21 assets: doctrine plan, 12 skill notes, working-pattern method, brief template, 3 worked exemplars, 3 scheduled-job templates.",
      "id": "SKILL-PACK-001-FULL",
      "name": "Full pack",
@@ -96,7 +96,7 @@
    "status": "live",
    "price_amount": 0,
    "price_currency": "USD",
-   "checkout_url": "https://bowenstar1.gumroad.com/l/umaczk",
+   "checkout_url": "https://bowenstar1.gumroad.com/l/umaczk?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
    "url": "https://aarucien.com/master-list/",
    "description": "1 Markdown file: 10 consent boundaries + receipt/undo test. Pay what you want, $0 works.",
    "delivery": {
@@ -110,7 +110,7 @@
    "status": "live",
    "price_amount": 49,
    "price_currency": "USD",
-   "checkout_url": "https://bowenstar1.gumroad.com/l/odnch",
+   "checkout_url": "https://bowenstar1.gumroad.com/l/odnch?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
    "url": "https://aarucien.com/master-list/",
    "description": "Sample report + fix checklist (Markdown).",
    "delivery": {
@@ -124,7 +124,7 @@
    "status": "live",
    "price_amount": 49,
    "price_currency": "USD",
-   "checkout_url": "https://bowenstar1.gumroad.com/l/gfzud",
+   "checkout_url": "https://bowenstar1.gumroad.com/l/gfzud?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
    "url": "https://aarucien.com/master-list/",
    "description": "Monthly community membership, $49/mo.",
    "delivery": {
@@ -138,7 +138,7 @@
    "status": "live",
    "price_amount": 199,
    "price_currency": "USD",
-   "checkout_url": "https://bowenstar1.gumroad.com/l/megdwl",
+   "checkout_url": "https://bowenstar1.gumroad.com/l/megdwl?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
    "url": "https://aarucien.com/master-list/",
    "description": "Recursive intelligence kernel package (ZIP).",
    "delivery": {
@@ -152,7 +152,7 @@
    "status": "live",
    "price_amount": 1500,
    "price_currency": "USD",
-   "checkout_url": "https://bowenstar1.gumroad.com/l/brqvve",
+   "checkout_url": "https://bowenstar1.gumroad.com/l/brqvve?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
    "url": "https://aarucien.com/master-list/",
    "description": "One-week consulting sprint.",
    "delivery": {
