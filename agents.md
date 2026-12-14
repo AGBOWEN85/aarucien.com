@@ -10,7 +10,7 @@
 >   ($20/seat) or the Cloudflare free path before any sale.
 > - Shopify has NO free plan: Basic $39/mo after the trial.
 >
-> Seven Gumroad rungs are live (checked Dec 14, 2026, 09:11 CT, sales []):
+> Seven Gumroad rungs are live (checked Dec 14, 2026, 09:26 CT, sales []):
 > $0 checklist umaczk, $19 Starter pujrvl, $49 Full lrymxb,
 > $49 repo audit odnch, $49/mo community gfzud, $199 kernel
 > megdwl, $1,500 consulting brqvve — all at
@@ -46,7 +46,11 @@ hotel are designed, not built, and are not reached yet by this window.
 3. Today the catalog lists seven live Gumroad rungs ($0-$1,500).
    Checkout settles on Gumroad. Do not infer products beyond
    the catalog.
-4. The sitemap at `/sitemap.xml` (serves at
+4. Live status (earned, owed, Gumroad published/sales) is at
+   https://aarucien.com/live.json and the asOf-stamped snapshot
+   https://aarucien.com/live-state.json — status only; the
+   catalog above decides what is for sale.
+5. The sitemap at `/sitemap.xml` (serves at
    https://aarucien.com/sitemap.xml)
    lists 17 URLs — the storefront pages (home, master-list, os,
    catalog, skill-pack, skrell, longform, free-agent-builders,
@@ -74,7 +78,7 @@ bowen.shinder@gmail.com.
 - **Stripe is not checkout today.** There is no live Stripe buy
   link. Do not treat any Stripe address as checkout.
 - **Gumroad listings are published and live (all seven rungs).**
-  Buy links (checked Dec 14, 2026, 09:11 CT, sales []):
+  Buy links (checked Dec 14, 2026, 09:26 CT, sales []):
   - $0 free checklist (suggested $5): https://bowenstar1.gumroad.com/l/umaczk?utm_source=aarucien&utm_medium=agents&utm_campaign=receipt1
   - $19 Starter: https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=agents&utm_campaign=receipt1
   - $49 Full pack: https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=agents&utm_campaign=receipt1
@@ -132,5 +136,5 @@ bowen.shinder@gmail.com (same address as the product page).
 ## Version
 
 1.2 — 2026-12-14. Seven live rungs, Gumroad checkout live for all
-seven (checked Dec 14, 2026, 09:11 CT, sales []); PayPal/Stripe not
+seven (checked Dec 14, 2026, 09:26 CT, sales []); PayPal/Stripe not
 live rails. Live at the GitHub Pages URL.
