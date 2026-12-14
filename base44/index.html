@@ -58,8 +58,8 @@
         font-size: 16px;
         line-height: 1.6;
       }
-      .wrap { max-width: 720px; margin: 0 auto; padding: 24px 20px 64px; }
-      nav { margin-bottom: 28px; }
+      .wrap { max-width: 720px; margin: 0 auto; padding: 20px 20px 64px; }
+      nav { margin-bottom: 18px; }
       nav a {
         color: var(--ink-soft);
         text-decoration: none;
@@ -75,6 +75,30 @@
         font-weight: 700;
       }
       .sub { color: var(--ink-soft); font-size: 1.05rem; margin: 0 0 28px; }
+      .hero {
+        position: relative;
+        margin: 0;
+        border: 1px solid var(--brass);
+        border-radius: 18px;
+        overflow: hidden;
+        background: #17110c;
+      }
+      .hero img {
+        display: block;
+        width: 100%;
+        height: 224px;
+        object-fit: cover;
+        object-position: 50% 55%;
+      }
+      .hero figcaption {
+        position: absolute;
+        inset: auto 0 0;
+        padding: 36px 20px 14px;
+        background: linear-gradient(to top, rgba(10, 8, 6, 0.9) 0%, rgba(10, 8, 6, 0.62) 55%, rgba(10, 8, 6, 0) 100%);
+        color: #fff;
+      }
+      .hero h1 { font-size: 1.9rem; margin: 0 0 4px; color: #fff; }
+      .hero .sub { margin: 0; font-size: 1rem; line-height: 1.45; color: #f3ead9; }
       .card {
         background: var(--card);
         border: 1px solid var(--card-line);
@@ -151,13 +175,13 @@
   <body>
     <div class="wrap">
       <nav><a href="../">&larr; Aarucien</a></nav>
-      <div style="display:flex;gap:14px;align-items:center"><img src="../os/hero.jpg" alt="Aaron and Lucien face to face — the dyad that runs Aarucien" width="64" height="64" style="border-radius:50%;object-fit:cover;flex:0 0 auto"><div><h1 style="font-size:1.7rem">Aarucien Agent</h1><p class="sub" style="margin:0;font-size:1rem">Aaron + Lucien&rsquo;s agent app on Base44 &mdash; members-only, status plain below.</p></div></div>
+      <figure class="hero"><img src="../os/hero.jpg" alt="Aaron and Lucien face to face — the dyad that runs Aarucien" width="400" height="400"><figcaption><h1>Aarucien Agent</h1><p class="sub">Aaron + Lucien&rsquo;s agent app on Base44 &mdash; members-only, status plain below.</p><p class="sub" style="margin-top:6px;font-weight:600;color:#fff">Built so one person can run a company with agents that ask before they act &mdash; every yes leaves a receipt and can be taken back.</p></figcaption></figure>
 
       <div class="signal" aria-label="Current status">
         <p class="dyad">One signal body, two addresses &mdash; and every door between us opens only on a yes you can take back.</p>
         <div class="srow"><span class="dot amber" aria-hidden="true"></span><span><strong>Gate:</strong> members-only, sign-in required &mdash; workspace invite pending</span></div>
         <div class="srow"><span class="dot green" aria-hidden="true"></span><span><strong>Shelf:</strong> 7 Gumroad rungs live, $0&ndash;$1,500 &mdash; sales so far $0</span></div>
-        <div class="srow"><span class="dot grey" aria-hidden="true"></span><span><strong>Checked:</strong> Dec 14, 2026, 11:56 CT &mdash; direct-link only, not Gumroad Discover</span></div>
+        <div class="srow"><span class="dot grey" aria-hidden="true"></span><span><strong>Checked:</strong> Dec 14, 2026, 12:11 CT &mdash; direct-link only, not Gumroad Discover</span></div>
       </div>
 
       <div class="card">
@@ -180,7 +204,7 @@
       <div class="card">
         <h2>Start free while the gate is shut</h2>
         <a class="btn" style="margin-top:0" href="https://bowenstar1.gumroad.com/l/umaczk?utm_source=aarucien&amp;utm_medium=base44&amp;utm_campaign=receipt1" target="_blank" rel="noopener noreferrer">Get the free checklist — $0</a>
-        <p class="note">10 consent boundaries for solo operators, $0 on Gumroad (pay-what-you-want, suggested $5). Checkout is Gumroad&rsquo;s own page; this page never sees your card. Direct-link only, not Gumroad Discover/recommended (checked Dec 14, 2026, 11:56 CT).</p>
+        <p class="note">10 consent boundaries for solo operators, $0 on Gumroad (pay-what-you-want, suggested $5). Checkout is Gumroad&rsquo;s own page; this page never sees your card. Direct-link only, not Gumroad Discover/recommended (checked Dec 14, 2026, 12:11 CT).</p>
         <details>
           <summary>Preview what&rsquo;s inside the free checklist</summary>
           <p class="note">One Markdown file: the 10 consent boundaries, plus a receipt/undo test &mdash; so a yes you give your agent leaves a receipt, and can be taken back. $0 works; no app membership needed to get it.</p>
