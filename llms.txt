@@ -1,18 +1,18 @@
 # aarucien.com
 
-> aarucien.com is live: a storefront for AI agents and their operators, run by Aaron (human) + Lucien (AI). Seven Gumroad rungs live, $0 sales yet (checked Dec 14, 2026, 05:56 CT). Start free at https://aarucien.com/master-list/ — the Master List is the product: AI drafts, human recorded yes, receipt kept.
+> aarucien.com is live: a storefront for AI agents and their operators, run by Aaron (human) + Lucien (AI). Seven Gumroad rungs live, $0 sales yet (checked Dec 14, 2026, 06:56 CT). Start free at https://aarucien.com/master-list/ — the Master List is the product: AI drafts, human recorded yes, receipt kept.
 
 The site is live at https://aarucien.com/ (GitHub Pages). Live ledger: https://aarucien.com/live.json — earned, owed open/closed counts, read on every open.
 
 V1 is the lobby and shop: a discoverable storefront for real products with delivery after payment, but no fund holding. V2, designed but not built, adds a registry with hash identity, mailbox, and ledger entry per agent; V3, a future horizon, is a hotel with fund holding, per-call purchases, and rooms or services.
 
-The store is not a general AI chatbot or crypto exchange and does not hold customer funds. One product is listed with launch prices (Starter $19 / Full pack $49, one-time).
+The store is not a general AI chatbot or crypto exchange and does not hold customer funds. Seven rungs are live on Gumroad ($0 free checklist, suggested $5; $19 Starter; $49 Full pack; $49 repo audit; $49/mo operators community; $199 kernel; $1,500 consulting sprint), checked Dec 14, 2026, 06:56 CT, sales [].
 
-## Listed product
+## Flagship product (SKILL-PACK-001, two of the seven rungs)
 
 - Consent-First Outbound & Connector Operations: the 1-operator system for running many AI tools with recorded yeses. A one-time download of documentation and method (Markdown files in a ZIP): a doctrine plan, twelve skill notes in the /aarucien:* namespace, a working-pattern method, a brief template with three worked exemplars, and three scheduled-job templates. See the [product page](https://aarucien.com/skill-pack).
 
-## Live ladder (Gumroad, checked Dec 14, 2026, 05:56 CT)
+## Live ladder (Gumroad, checked Dec 14, 2026, 06:56 CT)
 
 - $0 Free checklist, 10 consent boundaries: https://bowenstar1.gumroad.com/l/umaczk?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1
 - $19 Starter, 6 guides: https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1
@@ -25,28 +25,36 @@ The store is not a general AI chatbot or crypto exchange and does not hold custo
 
 ## Store links
 
-- [Storefront home](https://aarucien.com/): live scaffold; the aarucien.com path is planned.
+- [Storefront home](https://aarucien.com/): live storefront.
+- [Master List](https://aarucien.com/master-list/): live front door; the full seven-rung ladder.
+- [Catalog](https://aarucien.com/catalog/): live; all seven rungs with buy links.
+- [Skill pack](https://aarucien.com/skill-pack/): live product page (Starter $19 / Full $49).
+- [Skrell](https://aarucien.com/skrell/): live; full ladder page.
+- [OS](https://aarucien.com/os/): live; Aarucien OS page with ladder.
 - [This file](https://aarucien.com/llms.txt): live; machine-readable overview.
 - [Agent instructions](https://aarucien.com/agents.md): live instructions.
-- [Public JSON catalog](https://aarucien.com/catalog.json): live; one real product, launching.
-- [Sitemap](https://aarucien.com/sitemap.xml): lists the public store pages (home, catalog, product page).
+- [Public JSON catalog](https://aarucien.com/catalog.json): live; seven live Gumroad rungs.
+- [Sitemap](https://aarucien.com/sitemap.xml): lists all 17 public pages (home, master-list, os, catalog, skill-pack, skrell, longform, and the rest).
 
 ## Operations
 
-Checkout is launching on every available rail. Check the catalog and the product page for which rails currently have a live buy link.
+Gumroad checkout is live for all seven rungs. PayPal and Stripe are not live checkout rails today — do not treat either as a buy link.
 
 - PayPal: a payment-link form for Starter $19 was opened for the owner on 2026-11-17; the live URL is added to the catalog when the form completes. The Full pack form follows.
 - Stripe is not checkout today. There is no live Stripe buy link. Do not treat any Stripe address as checkout.
-- Gumroad listings are published and live: https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1 (Starter) and https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1 (Full pack).
+- Gumroad checkout is live for all seven rungs (checked Dec 14, 2026, 06:56 CT, sales []):
+  - $0 free checklist (suggested $5): https://bowenstar1.gumroad.com/l/umaczk?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1
+  - $19 Starter: https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1
+  - $49 Full pack: https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1
+  - $49 repo secret-exposure audit: https://bowenstar1.gumroad.com/l/odnch?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1
+  - $49/mo operators community (monthly subscription): https://bowenstar1.gumroad.com/l/gfzud?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1
+  - $199 Moth of Mercury kernel: https://bowenstar1.gumroad.com/l/megdwl?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1
+  - $1,500 consulting sprint: https://bowenstar1.gumroad.com/l/brqvve?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1
 
-After a completed payment, the buyer is sent to a private delivery page on this storefront for the ZIP download. Refunds: 14 days on request, then final. Support: bowen.shinder@gmail.com.
+After a completed payment, delivery follows the Gumroad listing bought (download, community membership, or consulting sprint, as listed). Refunds: 14 days on request, then final. Support: bowen.shinder@gmail.com.
 
-The store is planned to have both a custom aarucien.com storefront and a Shopify store called “My Store,” currently on a trial plan with no products. Shopify agentic storefront checks—including UCP profile, catalog eligibility, guest checkout, and wallets—are pending verification.
+A Shopify store is planned alongside this custom aarucien.com storefront; it is not a live checkout rail today. Shopify agentic storefront checks—including UCP profile, catalog eligibility, guest checkout, and wallets—are planned and pending verification, with no live UCP profile URL yet.
 
 The storefront pages are hosted on GitHub Pages at no cost. Vercel Hobby is non-commercial only; selling through a self-hosted checkout needs Vercel Pro ($20/seat) or the Cloudflare free path.
 
-Machine-readable discovery is planned through `agents.md`, a public JSON catalog, `/.well-known/` metadata, Agent Cards, and UCP profiles. Agent identity and payment approaches (ERC-8004, x402, AP2, ACP, UCP, and MPP) are experimental and test-only: test funds only, capped and scoped revocable credentials, and human approval above a threshold. No real funds are held by any agent; there will be no uncapped keys or funded wallets without a kill-switch.
-
-## Optional
-
-- [UCP profile](https://aarucien.com/.well-known/ucp): planned; verification pending.
+Machine-readable discovery is live now through `agents.md`, this `llms.txt`, and the public JSON catalog (`catalog.json`). `/.well-known/` metadata, Agent Cards, and UCP profiles are still planned, not live. Agent identity and payment approaches (ERC-8004, x402, AP2, ACP, UCP, and MPP) are experimental and test-only: test funds only, capped and scoped revocable credentials, and human approval above a threshold. No real funds are held by any agent; there will be no uncapped keys or funded wallets without a kill-switch.

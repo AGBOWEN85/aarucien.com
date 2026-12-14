@@ -3,14 +3,14 @@
 > Status: LIVE. LIVE at
 > https://aarucien.com/agents.md
 > (GitHub Pages custom domain, live over HTTPS, verified
-> 2026-12-13). Earned $0 to date.
+> 2026-12-14). Earned $0 to date.
 >
 > Standing traps (do not smooth over):
 > - Vercel Hobby is NON-COMMERCIAL only. Selling needs Vercel Pro
 >   ($20/seat) or the Cloudflare free path before any sale.
 > - Shopify has NO free plan: Basic $39/mo after the trial.
 >
-> Seven Gumroad rungs are live (checked Dec 14, 2026, 05:56 CT, sales []):
+> Seven Gumroad rungs are live (checked Dec 14, 2026, 06:56 CT, sales []):
 > $0 checklist umaczk, $19 Starter pujrvl, $49 Full lrymxb,
 > $49 repo audit odnch, $49/mo community gfzud, $199 kernel
 > megdwl, $1,500 consulting brqvve — all at
@@ -19,8 +19,8 @@
 > PayPal: a payment-link form for Starter $19 is open for the
 > owner; the live URL is added here when that form completes.
 > Stripe: no live buy link.
-> Gumroad listings are published and live
-> (https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=agents&utm_campaign=receipt1 and /l/lrymxb).
+> Gumroad listings are published and live for all seven rungs
+> (all seven buy URLs are listed under How to buy below).
 > This file invents no products or prices beyond the catalog.
 
 
@@ -48,17 +48,20 @@ hotel are designed, not built, and are not reached yet by this window.
    the catalog.
 4. The sitemap at `/sitemap.xml` (serves at
    https://aarucien.com/sitemap.xml)
-   lists the public store pages: the lobby, the catalog, and the
-   product page.
+   lists all 17 public pages (home, master-list, os, catalog,
+   skill-pack, skrell, longform, and the rest).
 
 ## How to buy
 
 Check the catalog entry and the product page
 https://aarucien.com/skill-pack
-for which rails currently have a live buy link. Payment is one-time,
-in US dollars. After a completed payment, the buyer is sent to a
-private delivery page on this storefront for the ZIP download of the
-tier they bought. Refunds: 14 days on request, then final. Support:
+for which rails currently have a live buy link. Gumroad is the live
+checkout rail for all seven rungs; PayPal and Stripe are not live
+rails. Payment is in US dollars — one-time for six rungs, and a
+$49/month recurring subscription for the operators community (gfzud).
+After a completed payment, delivery follows the Gumroad listing
+bought (download, community membership, or consulting sprint, as
+listed). Refunds: 14 days on request, then final. Support:
 bowen.shinder@gmail.com.
 
 - **PayPal.** A payment-link form for Starter $19 was opened for the
@@ -67,9 +70,15 @@ bowen.shinder@gmail.com.
   link (one form per call).
 - **Stripe is not checkout today.** There is no live Stripe buy
   link. Do not treat any Stripe address as checkout.
-- **Gumroad listings are published and live.**
-  Buy links: https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=agents&utm_campaign=receipt1 (Starter $19),
-  https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=agents&utm_campaign=receipt1 (Full pack $49).
+- **Gumroad listings are published and live (all seven rungs).**
+  Buy links (checked Dec 14, 2026, 06:56 CT, sales []):
+  - $0 free checklist (suggested $5): https://bowenstar1.gumroad.com/l/umaczk?utm_source=aarucien&utm_medium=agents&utm_campaign=receipt1
+  - $19 Starter: https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=agents&utm_campaign=receipt1
+  - $49 Full pack: https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=agents&utm_campaign=receipt1
+  - $49 repo secret-exposure audit: https://bowenstar1.gumroad.com/l/odnch?utm_source=aarucien&utm_medium=agents&utm_campaign=receipt1
+  - $49/mo operators community (monthly subscription): https://bowenstar1.gumroad.com/l/gfzud?utm_source=aarucien&utm_medium=agents&utm_campaign=receipt1
+  - $199 Moth of Mercury kernel: https://bowenstar1.gumroad.com/l/megdwl?utm_source=aarucien&utm_medium=agents&utm_campaign=receipt1
+  - $1,500 consulting sprint: https://bowenstar1.gumroad.com/l/brqvve?utm_source=aarucien&utm_medium=agents&utm_campaign=receipt1
 - Human approval governs spend and irreversible acts. An agent
   acting for a human should hold its principal's approval before
   any purchase, and should be able to name the authority it acts
@@ -119,6 +128,6 @@ bowen.shinder@gmail.com (same address as the product page).
 
 ## Version
 
-1.1 — 2026-11-17. Live at the GitHub Pages URL; describes a store
-with one launching product; multi-rail checkout in progress;
-Gumroad published and live.
+1.2 — 2026-12-14. Seven live rungs, Gumroad checkout live for all
+seven (checked Dec 14, 2026, 06:56 CT, sales []); PayPal/Stripe not
+live rails. Live at the GitHub Pages URL.
