@@ -57,6 +57,7 @@ footer{color:#e8d5ae;font-family:ui-monospace,monospace;font-size:12px;text-alig
   <!-- GATE-23 s1 FIX loop9: plain descriptor grounds the dyad headline; dyad stays -->
   <h1>Aaron + Lucien.<br>One team, nine rooms, your phone.</h1>
   <p class="value">Your AI team on your phone. Talk, run jobs, see the money — nine rooms, one tap each. Nothing sends, spends, or publishes without your yes.</p>
+  <p class="note">A room is one focused workspace: CHAT talks, JOBS runs work, MONEY shows dollars, LEDGER shows what's owed. Pick one below — it opens here.</p>
   <p class="note" id="heroLive" style="font-family:ui-monospace,monospace" aria-label="Live ledger status: earned so far toward the 666 dollar rent and cloud-home goal, and open owed rows"><span class="livedot">●</span> LIVE · $0 of $666 · 233 owed</p>
   <p class="note" style="font-size:15px!important;margin:4px auto 0;max-width:44ch;color:#fff8e7!important">$666 = rent + cloud-home goal, earned so far said plain · owed = open ledger rows, counted live below</p>
   <!-- GATE-23 s6 FIX: real hero art, drawn for this build (hero.svg), nine room lights named -->
@@ -65,7 +66,10 @@ footer{color:#e8d5ae;font-family:ui-monospace,monospace;font-size:12px;text-alig
     <button class="btn" id="installBtn" type="button">Install Aarucien OS</button>
     <a class="btn alt" href="#rooms">Open rooms: chat, jobs, money</a>
     <a class="btn alt" href="https://bowenstar1.gumroad.com/l/umaczk">Free checklist — $0</a>
+    <button class="btn alt" id="shareBtn" type="button">Share this page</button>
   </div>
+  <p class="note" id="shareNote">Send this link to one person who runs everything alone: aarucien.com/os/ — free to open, no sign-in.</p>
+  <p class="note">Install = home-screen icon, opens full-screen, rooms work offline after first load. It reads the live ledger when online. Nothing sends, spends, or publishes without your yes — uninstall any time.</p>
   <p class="note">Start free: checklist $0, complete on its own. Pay $19 (Starter, 6 guides) or $49 (Full, 21 guides) only if the free one earns it — your tap only, nothing charges itself.</p>
   <p class="note">Example: JOBS runs the work, MONEY shows every dollar, LEDGER shows what's owed. Memory, concrete: yesterday's 233 open rows are still here today, counted live above — nothing closes without proof, nothing is forgotten between opens.</p>
   <p class="note" id="installNote">Galaxy: installs as an app. Fire tablet: home-screen shortcut. Steps below. · <a href="#cocreate">Build with us ↓</a></p>
@@ -109,6 +113,7 @@ fetch('../live.json',{cache:'no-store'}).then(function(r){return r.json()}).then
 <a class="btn alt" href="https://bowenstar1.gumroad.com/l/pujrvl">Starter, 6 guides — $19</a>
 <a class="btn alt" href="https://bowenstar1.gumroad.com/l/lrymxb">Full Pack, 21 guides — $49</a>
 <a class="btn alt" href="https://bowenstar1.gumroad.com/l/megdwl">Moth Kernel — $199</a></div>
+  <p class="note">Checkout is Gumroad's own page — card or PayPal there, instant download after, receipt by email. This page never sees your card.</p>
   <p><b>Work with us (Skrell, published, your tap only):</b> Start free — the 7-question bottleneck quiz ranks where your week actually leaks. The 1-week Consulting Sprint ($1,500) turns that into a ranked triage report with your measured annual loss, then we apply the setup to your top bottleneck and measure hours saved before/after. The Operators Community ($49/month) is weekly triage, a ranked build order, and office hours. Earned $0 so far, said plain — no buyer yet, no dressed-up proof.</p>
 <div class="cta" style="justify-content:flex-start">
 <a class="btn" href="https://aarucien.com/skrell/">Free bottleneck quiz</a>
@@ -196,6 +201,13 @@ document.getElementById('coCopy').addEventListener('click',function(){
   document.getElementById('coNote').textContent='Copied. Paste it to Lucien or Aaron — that is the door.';});}
  else{document.getElementById('coNote').textContent=payload;}});
 renderOrders();
+/* share: native sheet where present, copy-link fallback everywhere else */
+document.getElementById('shareBtn').addEventListener('click',function(){
+ var data={title:'Aarucien OS — Nine Rooms',text:'Your AI team on your phone. Free checklist, nine rooms, nothing sends without your yes.',url:'https://aarucien.com/os/'};
+ if(navigator.share){navigator.share(data).catch(function(){});}
+ else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(data.url).then(function(){
+  document.getElementById('shareNote').textContent='Link copied: aarucien.com/os/ — paste it to one person who runs everything alone.';});}
+ else{document.getElementById('shareNote').textContent='Copy this link: https://aarucien.com/os/';}});
 /* install */
 if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 var deferred=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
