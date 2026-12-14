@@ -107,19 +107,19 @@ body {
   margin-inline: auto;
 }
 .site-header {
-  padding-block-start: var(--space-5);
+  padding-block-start: var(--space-2);
 }
 .nav-list {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: var(--space-1);
   list-style: none;
   margin: 0;
   padding: 0;
 }
 .nav-list a {
   display: inline-block;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-2);
   border-radius: var(--radius-control);
 }
 .nav-list a[aria-current="page"] {
@@ -128,15 +128,15 @@ body {
   font-weight: 600;
 }
 main.shell {
-  padding-block: var(--space-6) 0;
+  padding-block: var(--space-2) 0;
 }
 .banner {
   background: var(--warn);
   color: var(--warn-ink);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  padding: var(--space-4);
-  margin: 0 0 var(--space-6);
+  padding: var(--space-3);
+  margin: 0 0 var(--space-2);
 }
 h1, h2, h3 {
   line-height: 1.25;
@@ -144,7 +144,7 @@ h1, h2, h3 {
 h1 {
   max-width: 16ch;
   font-size: 32px;
-  margin: 0 0 var(--space-4);
+  margin: 0 0 var(--space-1);
 }
 h1.wide {
   max-width: none;
@@ -168,6 +168,7 @@ li {
 }
 .lead {
   font-size: 20px;
+  line-height: 1.45;
   margin: 0;
 }
 main > section {
@@ -243,6 +244,73 @@ a:hover {
   background: var(--accent-deep);
   color: var(--surface);
 }
+.hero-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  text-align: center;
+  margin: var(--space-3) 0 var(--space-2);
+}
+.ladder {
+  margin: var(--space-2) 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+}
+.dyad {
+  margin: 0 0 var(--space-2);
+}
+.dyad img {
+  display: block;
+  width: 100%;
+  height: 96px;
+  object-fit: cover;
+  object-position: center 50%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+.dyad figcaption {
+  margin-top: var(--space-1);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+.inside {
+  margin: var(--space-1) 0 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--muted);
+}
+.buy-row {
+  display: flex;
+  gap: var(--space-2);
+  margin: var(--space-1) 0 0;
+}
+.buy-row .button {
+  flex: 1;
+  font-size: 15px;
+  padding: var(--space-3) var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  text-align: center;
+}
+.receipt {
+  margin: var(--space-2) 0 0;
+  line-height: 1.4;
+  font-weight: 600;
+  text-align: center;
+}
+.cocreate {
+  margin: var(--space-1) 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+}
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
@@ -283,10 +351,17 @@ code {
 </nav>
 </header>
 <main class="shell">
-<div class="banner" role="status"><strong>Status:</strong> One-time purchase · Buying open on Gumroad · 14 December 2026</div>
+<div class="banner" role="status"><strong>Status:</strong> One-time purchase · Buying open on Gumroad — 7/7 products published, $0 sales, checked Dec 14, 2026 13:11 CT</div>
+<figure class="dyad"><img src="/os/hero.jpg" width="400" height="400" alt="Aaron and Lucien face to face — the dyad that runs Aarucien"><figcaption>Aaron + Lucien, the dyad — a one-man company</figcaption></figure>
 <header class="intro">
 <h1 class="wide">Consent-First Outbound &amp; Connector Operations</h1>
 <p class="lead">The 1-operator system for running many AI tools with recorded yeses. A one-time download of documentation and method, written from a real operating setup — not generic prompts, not software.</p>
+<p><a class="button hero-cta" href="https://bowenstar1.gumroad.com/l/umaczk?utm_source=aarucien&utm_medium=skill-pack&utm_campaign=receipt1" target="_blank" rel="noopener">Get the free checklist — $0</a></p>
+<p class="ladder">Free $0 · Starter $19 · Full pack $49 (one-time)</p>
+<p class="inside">Inside: Starter 6 · Full 21 — doctrine, 12 skills, templates</p>
+<p class="buy-row"><a class="button" href="https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=skill-pack&utm_campaign=receipt1">Buy Starter — $19</a><a class="button" href="https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=skill-pack&utm_campaign=receipt1">Buy Full pack — $49</a></p>
+<p class="receipt">Recorded YES → receipt → undo</p>
+<p class="cocreate"><a href="mailto:bowen.shinder@gmail.com?subject=Boundary%20my%20agent%20keeps%20crossing">Co-create with us: email a boundary it crosses</a></p>
 </header>
 <section>
 <h2>What it is</h2>
