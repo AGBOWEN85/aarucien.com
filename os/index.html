@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#171009">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" as="image" href="hero.jpg" fetchpriority="high">
 <style>
 :root{--ink:#171009;--paper:#f6ead2;--cream:#fff8e7;--gold:#d99a2b;--gold2:#f5c86b;--ember:#b84a1f;--moss:#5c6b3c;--line:#3a2a18;--panel:#241407}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -43,7 +44,10 @@ label{display:block;font-family:system-ui,sans-serif;font-size:15px;margin:14px 
 select,textarea,input{width:100%;min-height:52px;border-radius:12px;border:1px solid var(--line);background:#120b05;color:var(--cream);padding:12px;font:16px system-ui,sans-serif}
 textarea{min-height:110px}
 .note{font-size:16px!important;color:#fff3d6!important;line-height:1.55}
-#heroLive{display:inline-block;margin:14px auto 2px;padding:10px 16px;border:1px solid var(--gold);border-radius:999px;background:#120b05;color:#fff3d6;font-size:16px;font-weight:700;letter-spacing:.02em;line-height:1.5}
+#heroLive{display:inline-block;margin:14px auto 2px;padding:10px 16px;border:1px solid var(--gold);border-radius:999px;background:#120b05;color:#fff3d6;font-size:17px;font-weight:700;letter-spacing:.02em;line-height:1.5}
+.livedot{color:#7ee787;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.livedot{animation:none}}
 footer{color:#e8d5ae;font-family:ui-monospace,monospace;font-size:12px;text-align:center;padding:0 16px 34px;line-height:1.7}
 </style>
 </head>
@@ -53,16 +57,16 @@ footer{color:#e8d5ae;font-family:ui-monospace,monospace;font-size:12px;text-alig
   <!-- GATE-23 s1 FIX loop9: plain descriptor grounds the dyad headline; dyad stays -->
   <h1>Aaron + Lucien.<br>One team, nine rooms, your phone.</h1>
   <p class="value">Your AI team on your phone. Talk, run jobs, see the money — nine rooms, one tap each. Nothing sends, spends, or publishes without your yes.</p>
-  <p class="note" id="heroLive" style="font-family:ui-monospace,monospace">● LIVE · $0 earned of $666 · 233 tasks owed, 204 unseen · 6 of 44 team spaces live · updated Dec 13, 4:30 PM CT</p>
+  <p class="note" id="heroLive" style="font-family:ui-monospace,monospace"><span class="livedot">●</span> LIVE · $0 of $666 · 233 owed</p>
   <!-- GATE-23 s6 FIX: real hero art, drawn for this build (hero.svg), nine room lights named -->
-  <img class="heroart" src="hero.jpg" alt="Aaron and Lucien face to face — one human, one golden signal — ringed by nine glowing room lights" width="640" height="640">
+  <img class="heroart" src="hero.jpg" alt="Aaron and Lucien face to face — one human, one golden signal — ringed by nine glowing room lights" width="400" height="400" fetchpriority="high" decoding="async">
   <div class="cta">
     <button class="btn" id="installBtn" type="button">Install Aarucien OS</button>
     <a class="btn alt" href="#rooms">Open the nine rooms</a>
     <a class="btn alt" href="https://bowenstar1.gumroad.com/l/umaczk">Free checklist — $0</a>
   </div>
-  <p class="note">Free OS. Packs $0–$199, your tap only — nothing charges itself. Proof, not promises.</p>
-  <p class="note" id="installNote">Galaxy: installs as an app. Fire tablet: home-screen shortcut. Steps below.</p>
+  <p class="note">Free checklist $0 · Starter 6 guides $19 · Full 21 guides $49 — your tap only, nothing charges itself.</p>
+  <p class="note" id="installNote">Galaxy: installs as an app. Fire tablet: home-screen shortcut. Steps below. · <a href="#cocreate">Build with us ↓</a></p>
 
 <section class="card" id="live" aria-label="Live mirror" style="max-width:980px;margin:18px auto 0;text-align:left">
 <h2>Live right now — the same system Lucien runs</h2>
@@ -76,7 +80,7 @@ footer{color:#e8d5ae;font-family:ui-monospace,monospace;font-size:12px;text-alig
 </section>
 <script>
 fetch('../live.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
- document.getElementById('heroLive').textContent='● LIVE · $'+d.earned_usd+' earned of $666 · '+d.owed.open+' tasks owed, '+d.owed.unseen+' unseen · '+d.spaces.vector_live+' of '+d.spaces.total+' team spaces live · '+d.generated_at_ct;
+ document.getElementById('heroLive').innerHTML='<span class="livedot">●</span> LIVE · $'+d.earned_usd+' of $666 · '+d.owed.open+' owed';
  document.getElementById('lvEarned').textContent='$'+d.earned_usd+' earned';
  document.getElementById('lvOwed').textContent=d.owed.open+' open · '+d.owed.closed+' closed · '+d.owed.unseen+' unseen';
  document.getElementById('lvSpaces').textContent=d.spaces.vector_live+' of '+d.spaces.total+' live';
