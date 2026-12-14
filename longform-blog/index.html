@@ -245,6 +245,25 @@ code {
     scroll-behavior: auto !important;
   }
 }
+
+.door{border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface);padding:var(--space-4);margin:0 0 var(--space-5)}
+.door .dyad{display:flex;align-items:center;gap:var(--space-3);margin:0 0 var(--space-3)}
+.door .dyad img{width:72px;height:72px;object-fit:cover;object-position:center 50%;border-radius:8px;border:1px solid var(--border);display:block;flex:none}
+.door .dyad figcaption{font-size:15px;font-weight:600;line-height:1.35}
+.door .channel{margin:0 0 var(--space-2);font-size:15px;color:var(--muted);line-height:1.45}
+.door .value{margin:0 0 var(--space-3);font-size:20px;font-weight:700;line-height:1.35}
+.door .hero-cta{display:flex;align-items:center;justify-content:center;min-height:52px;text-align:center;margin:0 0 var(--space-2)}
+.door .ladder{margin:0;font-size:15px;font-weight:600;text-align:center;line-height:1.45}
+.door .buy-row{display:flex;gap:var(--space-2);margin:var(--space-2) 0 0}
+.door .buy-row .button{flex:1;font-size:15px;padding:var(--space-3) var(--space-2);display:flex;align-items:center;justify-content:center;min-height:52px;text-align:center}
+.door .guarantee{margin:var(--space-2) 0 0;font-size:14.5px;font-weight:700;text-align:center;line-height:1.4}
+.door .receipt{margin:var(--space-1) 0 0;font-weight:600;text-align:center;line-height:1.4}
+.door .cocreate{margin:var(--space-1) 0 0;font-size:15px;text-align:center;line-height:1.4}
+.door .stamp{margin:var(--space-2) 0 0;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.4}
+.nav-list{flex-wrap:nowrap;gap:var(--space-1)}
+.nav-list a{padding:var(--space-2);white-space:nowrap;font-size:15px}
+main.shell{padding-block-start:var(--space-5)}
+.door .button{text-decoration:none}
 </style>
 </head>
 <body>
@@ -258,6 +277,18 @@ code {
 </nav>
 </header>
 <main class="shell">
+<section class="door" aria-label="Start here">
+<figure class="dyad"><img src="/os/hero.jpg" width="400" height="400" alt="Aaron and Lucien face to face — the dyad that runs Aarucien"><figcaption>Aaron + Lucien Solace, the dyad — a one-man company</figcaption></figure>
+<p class="channel">Reading this on the blog? Start with the free checklist, then read the full story below.</p>
+<p class="value">Agents that ask before they act — every yes leaves a receipt and can be taken back.</p>
+<p style="margin:0"><a class="button hero-cta" href="https://bowenstar1.gumroad.com/l/umaczk?utm_source=aarucien&utm_medium=longform-blog&utm_campaign=receipt1" target="_blank" rel="noopener">Get the free checklist — $0</a></p>
+<p class="ladder">Free $0 · Starter $19 · Full $49 — one-time</p>
+<p class="buy-row"><a class="button" href="https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=longform-blog&utm_campaign=receipt1">Starter — $19</a><a class="button" href="https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=longform-blog&utm_campaign=receipt1">Full pack — $49</a></p>
+<p class="guarantee">✓ 14-day refund on request, then final.</p>
+<p class="receipt">Recorded YES → receipt → undo</p>
+<p class="cocreate"><a href="mailto:bowen.shinder@gmail.com?subject=Boundary%20my%20agent%20keeps%20crossing">Co-create with us: email a boundary it crosses</a></p>
+<p class="stamp">7/7 products published · $0 sales · checked Dec 14, 2026 14:01 CT</p>
+</section>
 <article>
 <h1 class="wide">Consent-First Outbound &amp; Connector Operations is live</h1>
 <p>Aarucien&#x27;s first product is out: Consent-First Outbound &amp; Connector Operations — the 1-operator system for running many AI tools with recorded yeses.</p>
