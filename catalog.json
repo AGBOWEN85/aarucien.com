@@ -1,5 +1,5 @@
 {
- "_status": "Seven Gumroad rungs live and published (checked Dec 14, 2026, 09:26 CT via Gumroad connector: 7/7 published, sales [] = $0 earned). Start free at https://aarucien.com/master-list/ . Checkout is Gumroad; no live Stripe buy link. Prices USD.",
+ "_status": "Seven Gumroad rungs live and published (checked Dec 14, 2026, 09:41 CT via Gumroad connector: 7/7 published, sales [] = $0 earned). Start free at https://aarucien.com/master-list/ . Checkout is Gumroad; no live Stripe buy link. Prices USD.",
  "_traps": [
   "Vercel Hobby is NON-COMMERCIAL only: selling needs Vercel Pro ($20/seat) or the Cloudflare free path before any sale.",
   "Shopify has NO free plan: Basic $39/mo after the trial."
@@ -13,7 +13,7 @@
   "rails": {
    "gumroad": {
     "full_draft": "https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
-    "note": "Listings are published and live (verified Dec 14, 2026, 09:26 CT via the Gumroad connector: 7/7 published, sales [] = $0). The starter_draft/full_draft key names are retained for compatibility \u2014 these URLs are the live published listings, not drafts. Buy on Gumroad via the tier checkout_url values below.",
+    "note": "Listings are published and live (verified Dec 14, 2026, 09:41 CT via the Gumroad connector: 7/7 published, sales [] = $0). The starter_draft/full_draft key names are retained for compatibility \u2014 these URLs are the live published listings, not drafts. Buy on Gumroad via the tier checkout_url values below.",
     "starter_draft": "https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
     "starter_live": "https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
     "full_live": "https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
@@ -35,7 +35,7 @@
  },
  "notes": [
   "Seven live Gumroad rungs across six catalog entries (skill pack entry carries Starter $19 + Full $49 tiers): $0 checklist, $19 Starter, $49 Full, $49 repo audit, $49/mo community, $199 kernel, $1,500 consulting sprint.",
-  "Master List page https://aarucien.com/master-list/ is the front door; every price there matches Gumroad (checked Dec 14, 2026, 09:26 CT)."
+  "Master List page https://aarucien.com/master-list/ is the front door; every price there matches Gumroad (checked Dec 14, 2026, 09:41 CT)."
  ],
  "product_count_real": 6,
  "products": [
@@ -65,6 +65,7 @@
    "price_from": 19,
    "price_note": "price_amount and price_from are the Starter entry price. Two one-time tiers: Starter $19 (6 assets), Full pack $49 (all 21 assets). See tiers. Prices are launch offer prices. Buy on Gumroad via the tier checkout_url values below.",
    "status": "live",
+   "availability": "in_stock",
    "tax": {
     "tax_code": null,
     "tax_code_note": "Digital-goods tax codes + automatic tax on sessions are Phase 1 work (Tax Basic; Illinois registration at least). Null until set."
@@ -101,6 +102,7 @@
    "name": "Free AI Agent Ops Checklist: 10 Consent Boundaries for Solo Operators",
    "type": "digital",
    "status": "live",
+   "availability": "in_stock",
    "price_amount": 0,
    "price_currency": "USD",
    "suggested_price": 5,
@@ -118,6 +120,7 @@
    "name": "Repo Secret-Exposure Audit - Sample Report + Fix Checklist",
    "type": "digital",
    "status": "live",
+   "availability": "in_stock",
    "price_amount": 49,
    "price_currency": "USD",
    "checkout_url": "https://bowenstar1.gumroad.com/l/odnch?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
@@ -132,6 +135,7 @@
    "name": "Skrell Operators Community",
    "type": "membership",
    "status": "live",
+   "availability": "in_stock",
    "price_amount": 49,
    "price_currency": "USD",
    "billing": "monthly",
@@ -150,6 +154,7 @@
    "name": "Moth of Mercury \u2014 Recursive Intelligence Kernel",
    "type": "digital",
    "status": "live",
+   "availability": "in_stock",
    "price_amount": 199,
    "price_currency": "USD",
    "checkout_url": "https://bowenstar1.gumroad.com/l/megdwl?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
@@ -164,6 +169,7 @@
    "name": "Skrell Consulting Sprint (1 week)",
    "type": "service",
    "status": "live",
+   "availability": "in_stock",
    "price_amount": 1500,
    "price_currency": "USD",
    "checkout_url": "https://bowenstar1.gumroad.com/l/brqvve?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
@@ -182,7 +188,7 @@
    "merchant-of-record (Paddle; Lemon Squeezy with migration plan noted in research)",
    "Shopify store mirror (both storefronts, per Aaron's decision)"
   ],
-  "settled_rail": "Gumroad is the settled rail: 7/7 listings published and live (re-verified Dec 14, 2026, 09:26 CT via Gumroad connector: sales [] = 0 sales, $0 earned). No live Stripe buy link. The catalog entry remains authoritative for where a sale settles."
+  "settled_rail": "Gumroad is the settled rail: 7/7 listings published and live (re-verified Dec 14, 2026, 09:41 CT via Gumroad connector: sales [] = 0 sales, $0 earned). No live Stripe buy link. The catalog entry remains authoritative for where a sale settles."
  },
  "sitemap_url": "https://aarucien.com/sitemap.xml",
  "store": {
@@ -192,5 +198,7 @@
  },
  "updated": "2026-12-14",
  "version": "1.2.1",
- "rung_count_live": 7
+ "rung_count_live": 7,
+ "refund_policy": "14 days on request, then final (same terms as llms.txt/agents.md).",
+ "support_email": "bowen.shinder@gmail.com"
 }

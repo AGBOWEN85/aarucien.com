@@ -25,11 +25,13 @@
     "closed": 38,
     "unseen": 205,
     "source": "OWED.md",
-    "checked_ct": "2026-12-14T09:26:00-06:00"
+    "checked_ct": "2026-12-14T09:41:00-06:00",
+    "total": 270,
+    "partial": 1
   },
   "os_html": {
-    "bytes": 78861,
-    "mtime": "2026-12-14T09:28:54.764653-06:00"
+    "bytes": 79108,
+    "mtime": "2026-12-14T09:42:53.343685-06:00"
   },
   "last_spaces_refresh_log": "refresh-2026-12-13-132200.json",
   "earned_usd": 0,
@@ -47,6 +49,6 @@
     ],
     "sales": [],
     "earned_usd": 0,
-    "checked_ct": "2026-12-14T09:26:00-06:00"
+    "checked_ct": "2026-12-14T09:41:00-06:00"
   }
 }

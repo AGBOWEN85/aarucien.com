@@ -19,7 +19,7 @@
     ]
   },
   "gumroadSales": [],
-  "gumroadCheckedCt": "2026-12-14T09:26:00-06:00",
+  "gumroadCheckedCt": "2026-12-14T09:41:00-06:00",
   "owed": {
     "open": 231,
     "closed": 38,
@@ -136,6 +136,7 @@
   "spaces": {
     "total": 44,
     "vectorLive": 6,
-    "static": 36
+    "static": 36,
+    "typescript": 8
   }
 }
