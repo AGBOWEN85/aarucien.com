@@ -1,8 +1,8 @@
 # aarucien.com
 
-> aarucien.com is a storefront being built for AI agents and their operators. One product is listed, launching, with multi-rail checkout in progress on 17 November 2026.
+> aarucien.com is live: a storefront for AI agents and their operators, run by Aaron (human) + Lucien (AI). Seven Gumroad rungs live, $0 sales yet (checked Dec 13, 2026). Start free at https://aarucien.com/master-list/ — the Master List is the product: AI drafts, human recorded yes, receipt kept.
 
-The domain was registered on November 14, 2026, but nothing is hosted behind it yet; visiting it currently shows a certificate error. The scaffold — the landing page, this file, `agents.md`, and a public JSON catalog — is live at https://aarucien.com/ (GitHub Pages, $0 project site).
+The site is live at https://aarucien.com/ (GitHub Pages). Live ledger: https://aarucien.com/live.json — earned, owed open/closed counts, read on every open.
 
 V1 is the lobby and shop: a discoverable storefront for real products with delivery after payment, but no fund holding. V2, designed but not built, adds a registry with hash identity, mailbox, and ledger entry per agent; V3, a future horizon, is a hotel with fund holding, per-call purchases, and rooms or services.
 
@@ -11,6 +11,17 @@ The store is not a general AI chatbot or crypto exchange and does not hold custo
 ## Listed product
 
 - Consent-First Outbound & Connector Operations: the 1-operator system for running many AI tools with recorded yeses. A one-time download of documentation and method (Markdown files in a ZIP): a doctrine plan, twelve skill notes in the /aarucien:* namespace, a working-pattern method, a brief template with three worked exemplars, and three scheduled-job templates. See the [product page](https://aarucien.com/skill-pack).
+
+## Live ladder (Gumroad, checked Dec 13, 2026)
+
+- $0 Free checklist, 10 consent boundaries: https://bowenstar1.gumroad.com/l/umaczk
+- $19 Starter, 6 guides: https://bowenstar1.gumroad.com/l/pujrvl
+- $49 Full pack, 21 guides: https://bowenstar1.gumroad.com/l/lrymxb
+- $49 Repo secret-exposure audit sample + fix checklist: https://bowenstar1.gumroad.com/l/odnch
+- $49/mo Operators community: https://bowenstar1.gumroad.com/l/gfzud
+- $199 Moth of Mercury recursive intelligence kernel: https://bowenstar1.gumroad.com/l/megdwl
+- $1,500 Consulting sprint, one week: https://bowenstar1.gumroad.com/l/brqvve
+- Master List page: https://aarucien.com/master-list/
 
 ## Store links
 
