@@ -21,11 +21,11 @@
     ]
   },
   "owed": {
-    "open": 231,
-    "closed": 38,
+    "open": 229,
+    "closed": 40,
     "unseen": 205,
     "source": "OWED.md",
-    "checked_ct": "2026-12-14T10:41:00-06:00",
+    "checked_ct": "2026-12-14T15:26:00-06:00",
     "total": 270,
     "partial": 1
   },
@@ -49,10 +49,13 @@
     ],
     "sales": [],
     "earned_usd": 0,
-    "checked_ct": "2026-12-14T10:41:00-06:00",
+    "checked_ct": "2026-12-14T15:26:00-06:00",
     "discover_eligible": false,
     "receipt_message": null,
-    "summary_null_permalinks": ["pujrvl", "lrymxb"]
+    "summary_null_permalinks": [
+      "pujrvl",
+      "lrymxb"
+    ]
   },
   "freshness_note": "generated_at_ct and the spaces block are the 2026-12-14T08:11-06:00 generator snapshot, not re-verified since. owed, gumroad and earned_usd were re-checked 2026-12-14T10:41-06:00 (Gumroad connector 7/7 published, sales [], discover_eligible=false, receipt_message null on all 7, Starter/Full summary null; OWED.md recount 270 rows, 205 unseen). os_html bytes/mtime are the working-tree stat at that check. Full regeneration is generator-owned."
 }
