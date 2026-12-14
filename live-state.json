@@ -19,7 +19,10 @@
     ]
   },
   "gumroadSales": [],
-  "gumroadCheckedCt": "2026-12-14T10:11:00-06:00",
+  "gumroadCheckedCt": "2026-12-14T10:26:00-06:00",
+  "gumroadDiscoverEligible": false,
+  "gumroadReceiptMessage": null,
+  "gumroadSummaryNullPermalinks": ["pujrvl", "lrymxb"],
   "owed": {
     "open": 231,
     "closed": 38,
@@ -140,5 +143,5 @@
     "static": 36,
     "typescript": 8
   },
-  "freshnessNote": "asOfCt/asOfUtc/asOfEpochMs and the council, services, crons, chain, jobs, brief, spaces, agentsMoving/agentsTotal fields are the 2026-12-14T08:11-06:00 generator snapshot, not re-verified since. earnedUsd, gumroadProducts, gumroadSales and owed were re-checked 2026-12-14T10:11-06:00 (Gumroad connector 7/7 published, sales []; OWED.md recount 270 rows). Full regeneration is generator-owned."
+  "freshnessNote": "asOfCt/asOfUtc/asOfEpochMs and the council, services, crons, chain, jobs, brief, spaces, agentsMoving/agentsTotal fields are the 2026-12-14T08:11-06:00 generator snapshot, not re-verified since. earnedUsd, gumroadProducts, gumroadSales and owed were re-checked 2026-12-14T10:26-06:00 (Gumroad connector 7/7 published, sales [], discover_eligible=false, receipt_message null on all 7, Starter/Full summary null; OWED.md recount 270 rows, 205 unseen). Full regeneration is generator-owned."
 }

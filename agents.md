@@ -21,6 +21,15 @@
 > Stripe: no live buy link.
 > Gumroad listings are published and live for all seven rungs
 > (all seven buy URLs are listed under How to buy below).
+> Channel truth (checked Dec 14, 2026, 10:26 CT): account
+> discover_eligible=false — no Gumroad Discover listing or
+> recommendation traffic; direct links from this site/catalog
+> are the channel. receipt_message is null on all 7 listings,
+> so the Gumroad receipt carries no custom support/refund
+> message from us: save the support email and refund terms
+> below before checkout. Starter/Full listings carry no
+> summary line (summary null); catalog contents/prices are
+> the truth to verify on the checkout page.
 > This file invents no products or prices beyond the catalog.
 
 
@@ -71,7 +80,11 @@ $49/month recurring subscription for the operators community (gfzud).
 After a completed payment, delivery follows the Gumroad listing
 bought (download, community membership, or consulting sprint, as
 listed). Refunds: 14 days on request, then final. Support:
-bowen.shinder@gmail.com.
+bowen.shinder@gmail.com. The Gumroad receipt itself carries
+no custom support/refund message from us (receipt_message
+null on all 7, checked Dec 14, 2026, 10:26 CT) — record the
+support email and refund terms from this file before checkout
+and keep the payment receipt.
 
 - **PayPal.** No PayPal buy URL is published in the catalog or on
   the site (checked Dec 14, 2026, 10:11 CT). A prior note recorded
@@ -100,7 +113,10 @@ discoverable on one surface does not say which rail settles the
 sale. Do not assume that a product discovered via Shopify Catalog,
 an agent directory, or any other surface settles on that surface's
 checkout. The catalog entry is authoritative for where and how a
-sale settles. The Shopify side of this split is under verification
+sale settles. Gumroad specifically: discover_eligible=false
+(checked Dec 14, 2026, 10:26 CT), so do not present these
+listings as Gumroad Discover/recommended products; agents
+find them here and settle by direct Gumroad link. The Shopify side of this split is under verification
 as a falsification test; its outcome is not reached yet by this
 window.
 

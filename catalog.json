@@ -1,5 +1,5 @@
 {
- "_status": "Seven Gumroad rungs live and published (checked Dec 14, 2026, 10:11 CT via Gumroad connector: 7/7 published, sales [] = $0 earned). Start free at https://aarucien.com/master-list/ . Checkout is Gumroad; no live Stripe buy link. Prices USD.",
+ "_status": "Seven Gumroad rungs live and published (checked Dec 14, 2026, 10:26 CT via Gumroad connector: 7/7 published, sales [] = $0 earned; account discover_eligible=false, so Gumroad Discover/recommendation traffic is NOT a channel \u2014 direct links from this site/catalog are). Start free at https://aarucien.com/master-list/ . Checkout is Gumroad; no live Stripe buy link. Prices USD.",
  "_traps": [
   "Vercel Hobby is NON-COMMERCIAL only: selling needs Vercel Pro ($20/seat) or the Cloudflare free path before any sale.",
   "Shopify has NO free plan: Basic $39/mo after the trial."
@@ -18,7 +18,12 @@
     "starter_live": "https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
     "full_live": "https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
     "live": true,
-    "status": "live"
+    "status": "live",
+    "discover_eligible": false,
+    "discover_note": "Account discover_eligible=false (checked Dec 14, 2026, 10:26 CT): listings are buyable by direct link only; do not expect Gumroad Discover listing or recommendation traffic. This site and catalog are the discovery channel.",
+    "receipt_message": null,
+    "receipt_note": "receipt_message is null and additional_details is [] on all 7 listings (checked Dec 14, 2026, 10:26 CT): the Gumroad receipt carries no custom support/refund/next-step message from us. Buyers/agents must save support_email and refund_policy from this catalog before checkout and keep the payment receipt.",
+    "summary_note": "Starter (pujrvl) and Full (lrymxb) listings carry no summary line (summary null, checked Dec 14, 2026, 10:26 CT); contents and prices in this catalog are the truth to verify against the checkout page, not a quoted Gumroad summary."
    },
    "paypal": {
     "note": "No PayPal buy URL is published in this catalog or on the site (checked Dec 14, 2026, 10:11 CT: no paypal.com/paypal.me link anywhere on the non-gated site). A prior catalog note recorded a Starter $19 payment-link form opened 2026-11-17; that record was not re-verified live and is not a checkout. Do not treat PayPal as a buy rail until a live URL is written here.",
@@ -50,7 +55,7 @@
     "deliverable_type": "ZIP download: Markdown documentation + method (24 files: 21 assets + README + MANIFEST + TERMS)",
     "fulfillment_endpoint": "Gumroad listing delivery after checkout",
     "method": "gumroad-download",
-    "method_note": "Delivery follows the Gumroad listing bought. If anything is missing after checkout, write bowen.shinder@gmail.com with your payment receipt and the household will send the file; refunds are 14 days on request, then final."
+    "method_note": "Delivery follows the Gumroad listing bought. The Gumroad receipt carries no custom support message from us (receipt_message null on all 7, checked Dec 14, 2026, 10:26 CT), so save this before checkout: if anything is missing after checkout, write bowen.shinder@gmail.com with your payment receipt and the household will send the file; refunds are 14 days on request, then final."
    },
    "description": "The 1-operator system for running many AI tools with recorded yeses. A one-time download of documentation and method: a doctrine plan, twelve skill notes in the /aarucien:* namespace, a working-pattern method, a brief template with three worked exemplars, and three scheduled-job templates. Markdown text only: no software, nothing to execute, no account access included. Research current as of November 16, 2026.",
    "eligibility": {
@@ -197,7 +202,7 @@
   "name": "Aarucien"
  },
  "updated": "2026-12-14",
- "version": "1.2.1",
+ "version": "1.2.2",
  "rung_count_live": 7,
  "refund_policy": "14 days on request, then final (same terms as llms.txt/agents.md).",
  "support_email": "bowen.shinder@gmail.com"

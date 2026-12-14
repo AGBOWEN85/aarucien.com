@@ -6,7 +6,7 @@ The site is live at https://aarucien.com/ (GitHub Pages). Live ledger: https://a
 
 V1 is the lobby and shop: a discoverable storefront for real products with delivery after payment, but no fund holding. V2, designed but not built, adds a registry with hash identity, mailbox, and ledger entry per agent; V3, a future horizon, is a hotel with fund holding, per-call purchases, and rooms or services.
 
-The store is not a general AI chatbot or crypto exchange and does not hold customer funds. Seven rungs are live on Gumroad ($0 free checklist, suggested $5; $19 Starter; $49 Full pack; $49 repo audit; $49/mo operators community; $199 kernel; $1,500 consulting sprint), checked Dec 14, 2026, 10:11 CT, sales [].
+The store is not a general AI chatbot or crypto exchange and does not hold customer funds. Seven rungs are live on Gumroad ($0 free checklist, suggested $5; $19 Starter; $49 Full pack; $49 repo audit; $49/mo operators community; $199 kernel; $1,500 consulting sprint), checked Dec 14, 2026, 10:26 CT, sales []. Account discover_eligible=false: no Gumroad Discover/recommendation channel — direct links from this site are the channel. Starter/Full listings carry no summary line (summary null); catalog contents/prices are the truth to verify at checkout.
 
 ## Flagship product (SKILL-PACK-001, two of the seven rungs)
 
@@ -55,7 +55,7 @@ Gumroad checkout is live for all seven rungs. PayPal and Stripe are not live che
   - $199 Moth of Mercury kernel: https://bowenstar1.gumroad.com/l/megdwl?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1
   - $1,500 consulting sprint: https://bowenstar1.gumroad.com/l/brqvve?utm_source=aarucien&utm_medium=llms&utm_campaign=receipt1
 
-After a completed payment, delivery follows the Gumroad listing bought (download, community membership, or consulting sprint, as listed). Refunds: 14 days on request, then final. Support: bowen.shinder@gmail.com.
+After a completed payment, delivery follows the Gumroad listing bought (download, community membership, or consulting sprint, as listed). Refunds: 14 days on request, then final. Support: bowen.shinder@gmail.com. The Gumroad receipt carries no custom support/refund message from us (receipt_message null on all 7, checked Dec 14, 2026, 10:26 CT) — save the support email and refund terms from this file before checkout and keep the payment receipt.
 
 A Shopify store is planned alongside this custom aarucien.com storefront; it is not a live checkout rail today. Shopify agentic storefront checks—including UCP profile, catalog eligibility, guest checkout, and wallets—are planned and pending verification, with no live UCP profile URL yet.
 
