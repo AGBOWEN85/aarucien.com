@@ -2,7 +2,7 @@
   "schema": "aarucien-live-state/1",
   "asOfCt": "2026-12-14T08:11:00-06:00",
   "asOfUtc": "2026-12-14T14:11:00Z",
-  "asOfEpochMs": 1797254760000,
+  "asOfEpochMs": 1797257460000,
   "source": "aarucien-vm",
   "earnedUsd": 0,
   "gumroadProducts": {
@@ -19,12 +19,13 @@
     ]
   },
   "gumroadSales": [],
-  "gumroadCheckedCt": "2026-12-14T09:56:00-06:00",
+  "gumroadCheckedCt": "2026-12-14T10:11:00-06:00",
   "owed": {
     "open": 231,
     "closed": 38,
     "unseen": 205,
-    "total": 270
+    "total": 270,
+    "partial": 1
   },
   "agentsMoving": 39,
   "agentsTotal": 41,
@@ -138,5 +139,6 @@
     "vectorLive": 6,
     "static": 36,
     "typescript": 8
-  }
+  },
+  "freshnessNote": "asOfCt/asOfUtc/asOfEpochMs and the council, services, crons, chain, jobs, brief, spaces, agentsMoving/agentsTotal fields are the 2026-12-14T08:11-06:00 generator snapshot, not re-verified since. earnedUsd, gumroadProducts, gumroadSales and owed were re-checked 2026-12-14T10:11-06:00 (Gumroad connector 7/7 published, sales []; OWED.md recount 270 rows). Full regeneration is generator-owned."
 }

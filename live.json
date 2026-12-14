@@ -25,13 +25,13 @@
     "closed": 38,
     "unseen": 205,
     "source": "OWED.md",
-    "checked_ct": "2026-12-14T09:56:00-06:00",
+    "checked_ct": "2026-12-14T10:11:00-06:00",
     "total": 270,
     "partial": 1
   },
   "os_html": {
-    "bytes": 79108,
-    "mtime": "2026-12-14T09:42:53.343685-06:00"
+    "bytes": 79176,
+    "mtime": "2026-12-14T10:13:08.718505-06:00"
   },
   "last_spaces_refresh_log": "refresh-2026-12-13-132200.json",
   "earned_usd": 0,
@@ -49,6 +49,7 @@
     ],
     "sales": [],
     "earned_usd": 0,
-    "checked_ct": "2026-12-14T09:56:00-06:00"
-  }
+    "checked_ct": "2026-12-14T10:11:00-06:00"
+  },
+  "freshness_note": "generated_at_ct and the spaces block are the 2026-12-14T08:11-06:00 generator snapshot, not re-verified since. owed, gumroad and earned_usd were re-checked 2026-12-14T10:11-06:00 (Gumroad connector 7/7 published, sales []; OWED.md recount 270 rows). os_html bytes/mtime are the working-tree stat at that check. Full regeneration is generator-owned."
 }
