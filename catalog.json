@@ -1,5 +1,5 @@
 {
- "_status": "Seven Gumroad rungs live and published (checked Dec 14, 2026, 07:11 CT via Gumroad connector: 7/7 published, sales [] = $0 earned). Start free at https://aarucien.com/master-list/ . Checkout is Gumroad; no live Stripe buy link. Prices USD.",
+ "_status": "Seven Gumroad rungs live and published (checked Dec 14, 2026, 08:26 CT via Gumroad connector: 7/7 published, sales [] = $0 earned). Start free at https://aarucien.com/master-list/ . Checkout is Gumroad; no live Stripe buy link. Prices USD.",
  "_traps": [
   "Vercel Hobby is NON-COMMERCIAL only: selling needs Vercel Pro ($20/seat) or the Cloudflare free path before any sale.",
   "Shopify has NO free plan: Basic $39/mo after the trial."
@@ -12,7 +12,7 @@
   "rails": {
    "gumroad": {
     "full_draft": "https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
-    "note": "Listings are published and live (verified Dec 14, 2026, 07:11 CT via the Gumroad connector: 7/7 published, sales [] = $0). The starter_draft/full_draft key names are retained for compatibility \u2014 these URLs are the live published listings, not drafts. Buy on Gumroad via the tier checkout_url values below.",
+    "note": "Listings are published and live (verified Dec 14, 2026, 08:26 CT via the Gumroad connector: 7/7 published, sales [] = $0). The starter_draft/full_draft key names are retained for compatibility \u2014 these URLs are the live published listings, not drafts. Buy on Gumroad via the tier checkout_url values below.",
     "starter_draft": "https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
     "status": "live"
    },
@@ -29,7 +29,7 @@
  },
  "notes": [
   "Seven live Gumroad rungs across six catalog entries (skill pack entry carries Starter $19 + Full $49 tiers): $0 checklist, $19 Starter, $49 Full, $49 repo audit, $49/mo community, $199 kernel, $1,500 consulting sprint.",
-  "Master List page https://aarucien.com/master-list/ is the front door; every price there matches Gumroad (checked Dec 14, 2026, 07:11 CT)."
+  "Master List page https://aarucien.com/master-list/ is the front door; every price there matches Gumroad (checked Dec 14, 2026, 08:26 CT)."
  ],
  "product_count_real": 6,
  "products": [
@@ -88,7 +88,7 @@
     }
    ],
    "type": "digital",
-   "url": "https://aarucien.com/skill-pack"
+   "url": "https://aarucien.com/skill-pack/"
   },
   {
    "id": "FREE-CHECKLIST-001",
@@ -176,7 +176,7 @@
    "merchant-of-record (Paddle; Lemon Squeezy with migration plan noted in research)",
    "Shopify store mirror (both storefronts, per Aaron's decision)"
   ],
-  "settled_rail": "Gumroad is the settled rail: 7/7 listings published and live (re-verified Dec 14, 2026, 07:11 CT via Gumroad connector: sales [] = 0 sales, $0 earned). No live Stripe buy link. The catalog entry remains authoritative for where a sale settles."
+  "settled_rail": "Gumroad is the settled rail: 7/7 listings published and live (re-verified Dec 14, 2026, 08:26 CT via Gumroad connector: sales [] = 0 sales, $0 earned). No live Stripe buy link. The catalog entry remains authoritative for where a sale settles."
  },
  "sitemap_url": "https://aarucien.com/sitemap.xml",
  "store": {
