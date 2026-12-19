@@ -1,5 +1,5 @@
 {
- "_status": "Seven Gumroad rungs live and published (checked Dec 14, 2026, 10:26 CT via Gumroad connector: 7/7 published, sales [] = $0 earned; account discover_eligible=false, so Gumroad Discover/recommendation traffic is NOT a channel \u2014 direct links from this site/catalog are). Start free at https://aarucien.com/master-list/ . Checkout is Gumroad; no live Stripe buy link. Prices USD.",
+ "_status": "Six of seven Gumroad rungs published; Moth of Mercury ($199, megdwl) is unpublished (checked Dec 18, 2026, 19:07 CT from public Gumroad listing data: 6/7 published; Dec 14 record was 7/7 published, sales [] = $0 earned; account discover_eligible=false, so Gumroad Discover/recommendation traffic is NOT a channel \u2014 direct links from this site/catalog are). Start free at https://aarucien.com/master-list/ . Checkout is Gumroad; no live Stripe buy link. Prices USD.",
  "_traps": [
   "Vercel Hobby is NON-COMMERCIAL only: selling needs Vercel Pro ($20/seat) or the Cloudflare free path before any sale.",
   "Shopify has NO free plan: Basic $39/mo after the trial."
@@ -13,7 +13,7 @@
   "rails": {
    "gumroad": {
     "full_draft": "https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
-    "note": "Listings are published and live (verified Dec 14, 2026, 10:11 CT via the Gumroad connector: 7/7 published, sales [] = $0). The starter_draft/full_draft key names are retained for compatibility \u2014 these URLs are the live published listings, not drafts. Buy on Gumroad via the tier checkout_url values below.",
+    "note": "Listings are published and live (verified Dec 14, 2026, 10:11 CT via the Gumroad connector: 6/7 published as of Dec 18, 2026, 19:07 CT; Moth of Mercury is unpublished). The starter_draft/full_draft key names are retained for compatibility \u2014 these URLs are the live published listings, not drafts. Buy on Gumroad via the tier checkout_url values below.",
     "starter_draft": "https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
     "starter_live": "https://bowenstar1.gumroad.com/l/pujrvl?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
     "full_live": "https://bowenstar1.gumroad.com/l/lrymxb?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
@@ -158,8 +158,8 @@
    "id": "MOTH-OF-MERCURY-001",
    "name": "Moth of Mercury \u2014 Recursive Intelligence Kernel",
    "type": "digital",
-   "status": "live",
-   "availability": "in_stock",
+   "status": "unpublished",
+   "availability": "unavailable_unpublished",
    "price_amount": 199,
    "price_currency": "USD",
    "checkout_url": "https://bowenstar1.gumroad.com/l/megdwl?utm_source=aarucien&utm_medium=catalog-json&utm_campaign=receipt1",
@@ -193,7 +193,7 @@
    "merchant-of-record (Paddle; Lemon Squeezy with migration plan noted in research)",
    "Shopify store mirror (both storefronts, per Aaron's decision)"
   ],
-  "settled_rail": "Gumroad is the settled rail: 7/7 listings published and live (re-verified Dec 14, 2026, 10:11 CT via Gumroad connector: sales [] = 0 sales, $0 earned). No live Stripe buy link. The catalog entry remains authoritative for where a sale settles."
+  "settled_rail": "Gumroad is the settled rail: 6/7 listings published and live; Moth of Mercury ($199, megdwl) is unpublished (checked Dec 18, 2026, 19:07 CT; re-verified Dec 14, 2026, 10:11 CT as 7/7 via Gumroad connector: sales [] = 0 sales, $0 earned). No live Stripe buy link. The catalog entry remains authoritative for where a sale settles."
  },
  "sitemap_url": "https://aarucien.com/sitemap.xml",
  "store": {
@@ -203,7 +203,9 @@
  },
  "updated": "2026-12-14",
  "version": "1.2.2",
- "rung_count_live": 7,
+ "rung_count_live": 6,
+ "rung_count_total": 7,
+ "rungs_unpublished": ["MOTH-OF-MERCURY-001 (megdwl, $199)"],
  "refund_policy": "14 days on request, then final (same terms as llms.txt/agents.md).",
  "support_email": "bowen.shinder@gmail.com"
 }
