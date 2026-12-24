@@ -38,6 +38,7 @@
   "gumroad": {
     "published": 6,
     "total": 7,
+    "publication_checked_ct": "2026-12-18T19:07:00-06:00",
     "permalinks": [
       "umaczk",
       "pujrvl",
@@ -57,5 +58,5 @@
       "lrymxb"
     ]
   },
-  "freshness_note": "generated_at_ct and the spaces block are the 2026-12-14T08:11-06:00 generator snapshot, not re-verified since. owed, gumroad and earned_usd were re-checked 2026-12-14T10:41-06:00 (Gumroad connector 7/7 published, sales [], discover_eligible=false, receipt_message null on all 7, Starter/Full summary null; OWED.md recount 270 rows, 205 unseen). os_html bytes/mtime are the working-tree stat at that check. Full regeneration is generator-owned."
+  "freshness_note": "generated_at_ct and the spaces block are the 2026-12-14T08:11-06:00 generator snapshot, not re-verified since. Gumroad publication status was checked 2026-12-18T19:07-06:00: 6/7 published, Moth of Mercury unpublished. owed, Gumroad sales and account details, and earned_usd were re-checked 2026-12-14T10:41-06:00 (Gumroad connector then reported 7/7 published, sales [], discover_eligible=false, receipt_message null on all 7, Starter/Full summary null; OWED.md recount 270 rows, 205 unseen). os_html bytes/mtime are the working-tree stat at that check. Full regeneration is generator-owned."
 }
