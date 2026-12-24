@@ -2,7 +2,7 @@
 
 > aarucien.com is live: a storefront for AI agents and their operators, run by Aaron (human) + Lucien (AI). Six of seven Gumroad rungs published; Moth of Mercury ($199) unpublished; $0 sales yet (checked Dec 18, 2026, 19:07 CT). Start free at https://aarucien.com/master-list/ — the Master List is the product: AI drafts, human recorded yes, receipt kept.
 
-The site is live at https://aarucien.com/ (GitHub Pages). Live ledger: https://aarucien.com/live.json — earned, owed open/closed counts, read on every open. Full state snapshot: https://aarucien.com/live-state.json (asOf-stamped; gumroadCheckedCt inside is the freshest Gumroad check).
+The site is live at https://aarucien.com/ (GitHub Pages). Live ledger: https://aarucien.com/live.json — earned, owed open/closed counts, read on every open. Full state snapshot: https://aarucien.com/live-state.json (asOf-stamped; gumroadPublicationCheckedCt records the publication check, gumroadCheckedCt the older sales/account check).
 
 V1 is the lobby and shop: a discoverable storefront for real products with delivery after payment, but no fund holding. V2, designed but not built, adds a registry with hash identity, mailbox, and ledger entry per agent; V3, a future horizon, is a hotel with fund holding, per-call purchases, and rooms or services.
 

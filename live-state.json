@@ -18,6 +18,7 @@
       "brqvve"
     ]
   },
+  "gumroadPublicationCheckedCt": "2026-12-18T19:07:00-06:00",
   "gumroadSales": [],
   "gumroadCheckedCt": "2026-12-14T10:41:00-06:00",
   "gumroadDiscoverEligible": false,
@@ -143,5 +144,5 @@
     "static": 36,
     "typescript": 8
   },
-  "freshnessNote": "asOfCt/asOfUtc/asOfEpochMs and the council, services, crons, chain, jobs, brief, spaces, agentsMoving/agentsTotal fields are the 2026-12-14T08:11-06:00 generator snapshot, not re-verified since. earnedUsd, gumroadProducts, gumroadSales and owed were re-checked 2026-12-14T10:41-06:00 (Gumroad connector 7/7 published, sales [], discover_eligible=false, receipt_message null on all 7, Starter/Full summary null; OWED.md recount 270 rows, 205 unseen). Full regeneration is generator-owned."
+  "freshnessNote": "asOfCt/asOfUtc/asOfEpochMs and the council, services, crons, chain, jobs, brief, spaces, agentsMoving/agentsTotal fields are the 2026-12-14T08:11-06:00 generator snapshot, not re-verified since. Gumroad publication status was checked 2026-12-18T19:07-06:00: 6/7 published, Moth of Mercury unpublished. earnedUsd, gumroadSales, Gumroad account details and owed were re-checked 2026-12-14T10:41-06:00 (Gumroad connector then reported 7/7 published, sales [], discover_eligible=false, receipt_message null on all 7, Starter/Full summary null; OWED.md recount 270 rows, 205 unseen). Full regeneration is generator-owned."
 }
